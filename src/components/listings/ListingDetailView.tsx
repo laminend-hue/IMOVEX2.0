@@ -53,7 +53,7 @@ export const ListingDetailView: React.FC<ListingDetailViewProps> = ({
     : 'typeApartment';
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 transition-colors">
+    <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 pt-4 sm:pt-6 pb-24 lg:pb-6 transition-colors">
       
       {/* Bouton retour et barre d'actions supérieure */}
       <div className="flex items-center justify-between mb-5">
@@ -148,7 +148,7 @@ export const ListingDetailView: React.FC<ListingDetailViewProps> = ({
             </h1>
 
             {/* Rangée métriques d'espace */}
-            <div className="grid grid-cols-3 sm:grid-cols-4 gap-3 mt-5 p-3.5 bg-slate-50 dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 transition-colors">
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-5 p-3.5 bg-slate-50 dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 transition-colors">
               <div>
                 <div className="text-[11px] text-slate-400 font-semibold uppercase">{t('cardBedrooms')}</div>
                 <div className="text-base font-bold text-slate-900 dark:text-white flex items-center gap-1.5 mt-0.5">
@@ -336,8 +336,8 @@ export const ListingDetailView: React.FC<ListingDetailViewProps> = ({
 
       </div>
 
-      {/* Barre d'action collante pour téléphone mobile (Sticky Mobile Action Bar) */}
-      <div className="fixed bottom-14 sm:hidden inset-x-0 z-30 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-t border-slate-200 dark:border-slate-800 px-4 py-2.5 shadow-[0_-4px_16px_rgba(0,0,0,0.08)] flex items-center justify-between gap-3 transition-colors">
+      {/* Barre d'action collante pour téléphone et tablette (Sticky Mobile/Tablet Action Bar) */}
+      <div className="fixed bottom-16 lg:hidden inset-x-0 z-30 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-t border-slate-200 dark:border-slate-800 px-4 py-2.5 shadow-[0_-4px_16px_rgba(0,0,0,0.08)] flex items-center justify-between gap-3 transition-colors">
         <div className="min-w-0">
           <div className="text-[10px] uppercase font-bold text-slate-400 truncate">
             {listing.chargesIncluded ? t('cardChargesIncluded') : t('cardPerMonth')}

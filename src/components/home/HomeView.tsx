@@ -28,18 +28,18 @@ export const HomeView: React.FC<HomeViewProps> = ({
   const popularNeighborhoods = neighborhoods.filter((n) => n.isPopular).slice(0, 8);
 
   return (
-    <div className="space-y-16 pb-12 transition-colors">
+    <div className="space-y-10 sm:space-y-16 pb-10 sm:pb-12 transition-colors">
       
       {/* 1. Accueil et recherche */}
       <section className="relative isolate overflow-hidden bg-[#0b162c] text-white">
         <div className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_72%_28%,rgba(14,165,122,0.18),transparent_38%)]" />
-        <div className="mx-auto grid max-w-7xl items-center gap-8 px-4 pb-12 pt-12 sm:px-6 sm:pb-16 sm:pt-16 lg:grid-cols-[1.05fr_0.95fr] lg:gap-12 lg:px-8 lg:py-20">
+        <div className="mx-auto grid max-w-7xl items-center gap-8 px-4 pb-10 pt-8 sm:px-6 sm:pb-16 sm:pt-14 lg:grid-cols-[1.05fr_0.95fr] lg:gap-12 lg:px-8 lg:py-20">
           <div className="relative z-10">
             <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-emerald-300/25 bg-emerald-300/10 px-3 py-1.5 text-xs font-semibold text-emerald-200">
               <MapPin className="h-3.5 w-3.5" />
               <span>{t('dakarSenegal')}</span>
             </div>
-            <h1 className="max-w-2xl text-4xl font-bold leading-[1.08] tracking-[-0.04em] text-balance sm:text-5xl lg:text-6xl">
+            <h1 className="max-w-2xl text-3xl font-bold leading-[1.08] tracking-[-0.04em] text-balance sm:text-5xl lg:text-6xl">
               {t('heroTitle')}
             </h1>
             <p className="mt-5 max-w-xl text-sm leading-7 text-slate-300 sm:text-base">
@@ -120,7 +120,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
       </section>
 
       {/* 3. QUARTIERS POPULAIRES DE DAKAR */}
-      <section className="bg-white dark:bg-slate-900/60 py-12 border-y border-slate-200 dark:border-slate-800 transition-colors">
+      <section className="bg-white dark:bg-slate-900/60 py-10 sm:py-12 border-y border-slate-200 dark:border-slate-800 transition-colors">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-2xl mx-auto mb-8">
             <div className="text-xs font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
@@ -165,7 +165,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
 
       {/* 4. ENGAGEMENT & PRINCIPE DE FONCTIONNEMENT */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="bg-slate-900 dark:bg-slate-950 rounded-3xl text-white p-8 sm:p-12 border border-slate-800 transition-colors shadow-sm">
+        <div className="bg-slate-900 dark:bg-slate-950 rounded-2xl sm:rounded-3xl text-white p-6 sm:p-10 lg:p-12 border border-slate-800 transition-colors shadow-sm">
           <div className="max-w-3xl">
             <div className="inline-flex items-center gap-2 bg-emerald-500/20 text-emerald-400 text-xs font-bold px-3 py-1 rounded-md mb-4">
               <ShieldCheck className="w-4 h-4" />

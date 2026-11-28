@@ -34,7 +34,7 @@ export const Header: React.FC<HeaderProps> = ({ currentView, onNavigate, onOpenT
 
   return (
     <header className="sticky top-0 z-40 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 transition-colors">
-      <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
+      <div className="max-w-7xl mx-auto px-2.5 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-14 sm:h-16 gap-2 sm:gap-4">
           
           {/* Zone 1: Logo & Titre */}
@@ -150,7 +150,7 @@ export const Header: React.FC<HeaderProps> = ({ currentView, onNavigate, onOpenT
 
               {proDropdownOpen && (
                 <div 
-                  className={`absolute mt-2 w-72 rounded-2xl shadow-xl border p-2 z-50 animate-in fade-in zoom-in-95 duration-150 ${
+                  className={`absolute mt-2 w-[calc(100vw-1.5rem)] max-w-72 rounded-2xl shadow-xl border p-2 z-50 animate-in fade-in zoom-in-95 duration-150 ${
                     isRTL ? 'left-0' : 'right-0'
                   } ${
                     theme === 'dark'

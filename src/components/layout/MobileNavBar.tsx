@@ -27,9 +27,9 @@ export const MobileNavBar: React.FC<MobileNavBarProps> = ({
   return (
     <nav
       aria-label="Navigation mobile"
-      className="fixed bottom-0 inset-x-0 z-40 md:hidden bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-t border-slate-200 dark:border-slate-800 shadow-[0_-4px_20px_rgba(0,0,0,0.06)] dark:shadow-[0_-4px_20px_rgba(0,0,0,0.4)] pb-[max(0.5rem,env(safe-area-inset-bottom,0.5rem))] pt-1 transition-colors"
+      className="fixed bottom-0 inset-x-0 z-40 lg:hidden bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-t border-slate-200 dark:border-slate-800 shadow-[0_-4px_20px_rgba(0,0,0,0.06)] dark:shadow-[0_-4px_20px_rgba(0,0,0,0.4)] pb-[max(0.5rem,env(safe-area-inset-bottom,0.5rem))] pt-1 transition-colors"
     >
-      <div className="grid grid-cols-5 h-14 max-w-md mx-auto items-center px-1">
+      <div className="grid grid-cols-5 h-14 max-w-lg mx-auto items-center px-1 sm:px-3">
         
         {/* 1. ACCUEIL */}
         <button

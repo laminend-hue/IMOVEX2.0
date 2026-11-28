@@ -69,7 +69,7 @@ interface AppContextType {
 
   // Direct Agency Portal Auth
   isAgencyAuthenticated: boolean;
-  loginAgency: (email: string, password: string) => Promise<boolean>;
+  loginAgency: (email: string, password: string) => Promise<boolean | { success: boolean; error?: string }>;
   logoutAgency: () => void;
 
   // Data
@@ -368,10 +368,15 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   };
 
   const setActiveAgencyId = (id: string | null) => {
+    if (agencyToken && savedAgencySession && !isAdminAuthenticated && id !== savedAgencySession.id) {
+      return;
+    }
     setActiveAgencyIdState(id);
   };
 
-  const activeAgency = agencies.find((a) => a.id === activeAgencyId) || (savedAgencySession?.id === activeAgencyId ? savedAgencySession : null) || savedAgencySession || null;
+  const activeAgency =
+    (activeAgencyId && agencies.find((a) => a.id === activeAgencyId)) ||
+    (savedAgencySession && (!activeAgencyId || savedAgencySession.id === activeAgencyId) ? savedAgencySession : null);
 
   // Direct In-App Tenant Auth (no external redirect or external links)
   const loginTenantDirect = (profile: { fullName: string; phone: string; email?: string }) => {
@@ -515,41 +520,18 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   };
 
   const isAgencyAuthenticated = Boolean(
-    isAdminAuthenticated ||
-    (agencyToken &&
-      ((activeAgency && activeAgency.status === 'approved') ||
-        (savedAgencySession && savedAgencySession.status === 'approved')))
+    agencyToken &&
+    activeAgency &&
+    activeAgency.status === 'approved'
   );
 
   const loginAgency = async (email: string, password: string): Promise<boolean | { success: boolean; error?: string }> => {
-    const rawEmail = String(email || '').trim().toLowerCase();
+    const rawIdent = String(email || '').trim();
     const rawPass = String(password || '').trim();
-    const cleanEmail = rawEmail.replace(/[\s\-_+.]/g, '');
-
-    // Si l'administrateur essaie de se connecter sur l'espace agence avec ses identifiants admin
-    if (
-      (cleanEmail === '2212429193' || cleanEmail === '2429193' || cleanEmail === 'admin' || cleanEmail === 'laminend2462@gmail.com' || cleanEmail === 'laminend' || rawEmail.includes('2212429193')) &&
-      (rawPass === '221242' || rawPass === '2212429193' || rawPass === 'Pass123456!' || rawPass.toLowerCase() === 'admin')
-    ) {
-      setIsCredentialAdmin(true);
-      setCurrentRoleState('admin');
-      try {
-        sessionStorage.setItem(STORAGE_KEY_ADMIN_SESSION, 'true');
-        localStorage.setItem(STORAGE_KEY_ADMIN_SESSION, 'true');
-      } catch {}
-      void supabase.rpc('get_admin_overview').then(({ data: overview }: any) => {
-        if (overview) {
-          if (overview.agencies && Array.isArray(overview.agencies)) setAgencies(overview.agencies);
-          if (overview.listings && Array.isArray(overview.listings)) setListings(overview.listings);
-          if (overview.requests && Array.isArray(overview.requests)) setRequests(overview.requests);
-        }
-      });
-      return true;
-    }
 
     try {
       const { data, error } = await supabase.rpc('login_agency', {
-        p_email: rawEmail,
+        p_email: rawIdent,
         p_password: rawPass
       });
 

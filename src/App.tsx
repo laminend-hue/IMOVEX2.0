@@ -174,7 +174,7 @@ function MainApp() {
       />
 
       {/* Contenu principal selon la vue active */}
-      <main className="flex-1 pb-20 md:pb-0">
+      <main className="flex-1 pb-24 lg:pb-0">
         {currentView === 'home' && (
           <HomeView
             onSearch={handleHeroSearch}

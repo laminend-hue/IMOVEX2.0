@@ -144,7 +144,7 @@ export const SearchResultsView: React.FC<SearchResultsViewProps> = ({
         </div>
 
         {/* Barre de filtre texte et tri */}
-        <div className="flex items-center gap-3">
+        <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 sm:gap-3">
           <div className="relative flex-1 sm:w-64">
             <Search className={`w-4 h-4 text-slate-400 absolute top-2.5 pointer-events-none ${isRTL ? 'right-3' : 'left-3'}`} />
             <input
