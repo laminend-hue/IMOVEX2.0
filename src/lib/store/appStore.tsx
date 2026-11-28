@@ -64,6 +64,8 @@ interface AppContextType {
   loginAdminWithGoogle: () => Promise<boolean>;
   logoutAdmin: () => void;
   refreshAdminOverview: () => Promise<void>;
+  trackSiteVisit: (path: string, listingId?: string) => Promise<void>;
+  getAnalyticsReport: () => Promise<any>;
 
   // Direct Agency Portal Auth
   isAgencyAuthenticated: boolean;
@@ -113,6 +115,7 @@ const STORAGE_KEY_NEIGHBORHOODS = 'imovex_neighborhoods_v2';
 const STORAGE_KEY_TENANT = 'imovex_tenant_profile_v2';
 const STORAGE_KEY_ADMIN_SESSION = 'imovex_admin_session_v1';
 const STORAGE_KEY_AGENCY_SESSION = 'imovex_agency_session_v1';
+const STORAGE_KEY_AGENCY_TOKEN = 'imovex_agency_token_v1';
 const DEMO_MODE = import.meta.env.DEV;
 
 export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
@@ -170,6 +173,29 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     }
     return null;
   });
+  const [agencyToken, setAgencyToken] = useState<string | null>(() => {
+    try {
+      return sessionStorage.getItem(STORAGE_KEY_AGENCY_TOKEN) || localStorage.getItem(STORAGE_KEY_AGENCY_TOKEN);
+    } catch {
+      return null;
+    }
+  });
+
+  // Efface toute session agence locale (jeton expiré, compte suspendu, déconnexion)
+  const clearAgencyLocalSession = useCallback(() => {
+    setActiveAgencyIdState(null);
+    setSavedAgencySession(null);
+    setAgencyToken(null);
+    setCurrentRoleState((prev) => (prev === 'agency' ? 'tenant' : prev));
+    try {
+      localStorage.removeItem(STORAGE_KEY_AGENCY_SESSION);
+      sessionStorage.removeItem(STORAGE_KEY_AGENCY_SESSION);
+      localStorage.removeItem(STORAGE_KEY_AGENCY_TOKEN);
+      sessionStorage.removeItem(STORAGE_KEY_AGENCY_TOKEN);
+    } catch {
+      // ignore
+    }
+  }, []);
   const [isFirestoreSyncing, setIsFirestoreSyncing] = useState<boolean>(false);
 
   // Tenant profile for direct in-app connection without external links
@@ -272,15 +298,24 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
           if (overview.listings && Array.isArray(overview.listings)) setListings(overview.listings);
           if (overview.requests && Array.isArray(overview.requests)) setRequests(overview.requests);
         }
-      } else if (activeAgencyId) {
+      } else if (activeAgencyId && !agencyToken) {
+        // Pas de jeton serveur : aucune session agence valide
+        clearAgencyLocalSession();
+      } else if (activeAgencyId && agencyToken) {
         const [pubRes, agRes] = await Promise.all([
           supabase.rpc('get_public_listings'),
-          supabase.rpc('get_agency_listings', { p_agency_id: activeAgencyId })
+          supabase.rpc('agency_get_my_listings', { p_token: agencyToken })
         ]);
         const publicListings: Listing[] = pubRes.data || [];
-        const agencyListings: Listing[] = agRes.data || [];
-        const combined = [...agencyListings, ...publicListings.filter((p: Listing) => p.agencyId !== activeAgencyId)];
-        if (combined.length > 0) setListings(combined);
+        if (agRes.data && !Array.isArray(agRes.data) && agRes.data.code === 'SESSION_EXPIRED') {
+          // Session expirée, compte suspendu ou non validé : retour à l'écran de connexion
+          clearAgencyLocalSession();
+          if (publicListings.length > 0) setListings(publicListings);
+        } else {
+          const agencyListings: Listing[] = Array.isArray(agRes.data) ? agRes.data : [];
+          const combined = [...agencyListings, ...publicListings.filter((p: Listing) => p.agencyId !== activeAgencyId)];
+          if (combined.length > 0) setListings(combined);
+        }
       } else {
         const { data: publicListings } = await supabase.rpc('get_public_listings');
         if (publicListings && Array.isArray(publicListings) && publicListings.length > 0) {
@@ -313,7 +348,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     } finally {
       setIsFirestoreSyncing(false);
     }
-  }, [isAdminAuthenticated, activeAgencyId]);
+  }, [isAdminAuthenticated, activeAgencyId, agencyToken, clearAgencyLocalSession]);
 
   useEffect(() => {
     syncWithSupabase();
@@ -481,8 +516,9 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
 
   const isAgencyAuthenticated = Boolean(
     isAdminAuthenticated ||
-    (activeAgency && activeAgency.status === 'approved') ||
-    (savedAgencySession && savedAgencySession.status === 'approved')
+    (agencyToken &&
+      ((activeAgency && activeAgency.status === 'approved') ||
+        (savedAgencySession && savedAgencySession.status === 'approved')))
   );
 
   const loginAgency = async (email: string, password: string): Promise<boolean | { success: boolean; error?: string }> => {
@@ -523,21 +559,28 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       }
 
       const agency = data.agency as Agency;
+      const token = String(data.token || '');
+      if (!token) {
+        return { success: false, error: 'Connexion impossible : session non créée.' };
+      }
       setAgencies((prev) => [...prev.filter((a) => a.id !== agency.id), agency]);
       setActiveAgencyIdState(agency.id);
       setSavedAgencySession(agency);
+      setAgencyToken(token);
       setCurrentRoleState('agency');
 
       try {
         localStorage.setItem(STORAGE_KEY_AGENCY_SESSION, JSON.stringify(agency));
         sessionStorage.setItem(STORAGE_KEY_AGENCY_SESSION, JSON.stringify(agency));
+        localStorage.setItem(STORAGE_KEY_AGENCY_TOKEN, token);
+        sessionStorage.setItem(STORAGE_KEY_AGENCY_TOKEN, token);
       } catch {
         // ignore
       }
 
-      // Charger les annonces spécifiques de cette agence (y compris en_attente)
-      const { data: agencyListings } = await supabase.rpc('get_agency_listings', { p_agency_id: agency.id });
-      if (agencyListings) {
+      // Charger uniquement les annonces de cette agence (y compris en_attente)
+      const { data: agencyListings } = await supabase.rpc('agency_get_my_listings', { p_token: token });
+      if (Array.isArray(agencyListings)) {
         setListings((prev) => [...agencyListings, ...prev.filter((l) => l.agencyId !== agency.id)]);
       }
 
@@ -549,16 +592,12 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   };
 
   const logoutAgency = () => {
-    setActiveAgencyIdState(null);
-    setSavedAgencySession(null);
+    if (agencyToken) {
+      void supabase.rpc('agency_logout', { p_token: agencyToken });
+    }
+    clearAgencyLocalSession();
     if (!isCredentialAdmin) {
       setCurrentRoleState('tenant');
-    }
-    try {
-      localStorage.removeItem(STORAGE_KEY_AGENCY_SESSION);
-      sessionStorage.removeItem(STORAGE_KEY_AGENCY_SESSION);
-    } catch {
-      // ignore
     }
   };
 
@@ -584,21 +623,50 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   };
 
   // View count increment with Firestore update
+  const getVisitorSessionId = () => {
+    try {
+      let sid = localStorage.getItem('imovex_visitor_id_v1');
+      if (!sid) {
+        sid = `vis-${Date.now()}-${Math.random().toString(36).slice(2, 10)}`;
+        localStorage.setItem('imovex_visitor_id_v1', sid);
+      }
+      return sid;
+    } catch {
+      return `vis-session-${Date.now()}`;
+    }
+  };
+
+  const trackSiteVisit = useCallback(async (path: string, listingId?: string) => {
+    try {
+      const sessionId = getVisitorSessionId();
+      await supabase.rpc('track_site_event', {
+        p_session_id: sessionId,
+        p_path: path || '/',
+        p_listing_id: listingId || null,
+        p_user_agent: typeof navigator !== 'undefined' ? navigator.userAgent : null,
+      });
+    } catch {
+      // Non-blocking analytics bot
+    }
+  }, []);
+
+  const getAnalyticsReport = useCallback(async () => {
+    try {
+      const { data, error } = await supabase.rpc('get_analytics_report');
+      if (error) return null;
+      return data;
+    } catch {
+      return null;
+    }
+  }, []);
+
   const incrementListingViews = async (listingId: string) => {
     setListings((prev) =>
       prev.map((item) =>
         item.id === listingId ? { ...item, viewsCount: (item.viewsCount || 0) + 1 } : item
       )
     );
-    try {
-      const listingRef = doc(db, 'properties', listingId);
-      const current = listings.find((l) => l.id === listingId);
-      if (current) {
-        await updateDoc(listingRef, { viewsCount: (current.viewsCount || 0) + 1 });
-      }
-    } catch (err) {
-      // Non-blocking
-    }
+    void trackSiteVisit(`/annonce/${listingId}`, listingId);
   };
 
   // Soumission d'une demande de visite locataire
@@ -718,6 +786,9 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     listingData: Omit<Listing, 'id' | 'slug' | 'viewsCount' | 'confirmationToken' | 'lastAvailabilityConfirmedAt' | 'createdAt' | 'updatedAt'>
   ): Promise<Listing> => {
     const targetAgencyId = activeAgency?.id || listingData.agencyId;
+    if (!agencyToken) {
+      throw new Error('Session agence expirée. Reconnectez-vous pour publier une annonce.');
+    }
 
     // Upload base64/dataUrl photos to Supabase Storage if needed
     const photoUrls: string[] = [];
@@ -746,8 +817,8 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       }
     }
 
-    const { data: rpcRes, error } = await supabase.rpc('agency_create_listing', {
-      p_agency_id: targetAgencyId,
+    const { data: rpcRes, error } = await supabase.rpc('agency_submit_listing', {
+      p_token: agencyToken,
       p_neighborhood_id: listingData.neighborhoodId,
       p_title: listingData.title,
       p_property_type: listingData.propertyType,
@@ -792,7 +863,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     setListings((prev) => [newListing, ...prev]);
 
     if (targetAgencyId) {
-      void supabase.rpc('get_agency_listings', { p_agency_id: targetAgencyId }).then(({ data: agencyListings }: any) => {
+      void supabase.rpc('agency_get_my_listings', { p_token: agencyToken }).then(({ data: agencyListings }: any) => {
         if (agencyListings && Array.isArray(agencyListings)) {
           setListings((prev) => [...agencyListings, ...prev.filter((l) => l.agencyId !== targetAgencyId)]);
         }
@@ -822,6 +893,18 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
 
   // Delete listing
   const deleteListing = async (id: string) => {
+    if (!isAdminAuthenticated && agencyToken) {
+      // Une agence ne supprime jamais définitivement : l'annonce est masquée (seul l'admin supprime)
+      const { data: res } = await supabase.rpc('agency_update_listing_status', {
+        p_token: agencyToken,
+        p_listing_id: id,
+        p_status: 'masque',
+      });
+      if (res?.success) {
+        setListings((prev) => prev.map((l) => (l.id === id ? { ...l, status: 'masque' as ListingStatus } : l)));
+      }
+      return;
+    }
     setListings((prev) => prev.filter((l) => l.id !== id));
     try {
       await deleteDoc(doc(db, 'properties', id));
@@ -832,6 +915,21 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
 
   // Update status (disponible, reserve, loue, masque, en_attente) with Supabase persistence
   const updateListingStatus = async (id: string, newStatus: ListingStatus) => {
+    if (!isAdminAuthenticated && agencyToken) {
+      const { data: res } = await supabase.rpc('agency_update_listing_status', {
+        p_token: agencyToken,
+        p_listing_id: id,
+        p_status: newStatus,
+      });
+      if (res?.success) {
+        setListings((prev) =>
+          prev.map((l) => (l.id === id ? { ...l, status: newStatus, updatedAt: new Date().toISOString() } : l))
+        );
+      } else if (res?.code === 'SESSION_EXPIRED') {
+        clearAgencyLocalSession();
+      }
+      return;
+    }
     setListings((prev) =>
       prev.map((l) =>
         l.id === id
@@ -1028,6 +1126,8 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         loginAdminWithGoogle,
         logoutAdmin,
         refreshAdminOverview,
+        trackSiteVisit,
+        getAnalyticsReport,
         isAgencyAuthenticated,
         loginAgency,
         logoutAgency,
