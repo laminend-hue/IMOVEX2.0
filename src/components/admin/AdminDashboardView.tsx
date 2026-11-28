@@ -3,7 +3,8 @@ import {
   Shield, CheckCircle, XCircle, AlertCircle, RefreshCw, 
   Mail, Phone, Calendar, Building, Eye, EyeOff, Clock, Check, 
   MapPin, SlidersHorizontal, Trash2, Send, Link2,
-  Activity, Cpu, CheckCircle2, ShieldCheck, Server, Sparkles
+  Activity, Cpu, CheckCircle2, ShieldCheck, Server, Sparkles,
+  BarChart3, TrendingUp, Download, Users
 } from 'lucide-react';
 import { Agency, Listing, RentalRequest, RequestStatus } from '../../types/database.ts';
 import { useApp } from '../../lib/store/appStore.tsx';
@@ -20,16 +21,18 @@ export const AdminDashboardView: React.FC<AdminDashboardViewProps> = ({ onNaviga
     updateListingStatus, requests, updateRequestStatus, resendRequestEmail, 
     neighborhoods, toggleNeighborhoodStatus, adminEmail,
     isAdminAuthenticated, loginAdminWithCredentials, loginAdminWithGoogle, logoutAdmin,
-    refreshAdminOverview
+    refreshAdminOverview,
+    getAnalyticsReport
   } = useApp();
 
-  const [activeTab, setActiveTab] = useState<'requests' | 'agencies' | 'listings' | 'neighborhoods' | 'ai_sentinel'>('requests');
+  const [activeTab, setActiveTab] = useState<'requests' | 'agencies' | 'listings' | 'neighborhoods' | 'ai_sentinel' | 'analytics'>('requests');
   const [requestStatusFilter, setRequestStatusFilter] = useState<string>('all');
   const [selectedAgencyFilter, setSelectedAgencyFilter] = useState<string>('all');
   const [resendingId, setResendingId] = useState<string | null>(null);
   const [toastMessage, setToastMessage] = useState<{ text: string; type: 'success' | 'error' } | null>(null);
-  const [isRefreshing, setIsRefreshing] = useState(false);
-
+  const [analyticsReport, setAnalyticsReport] = useState<any>(null);
+  const [analyticsPeriod, setAnalyticsPeriod] = useState<'week' | 'month'>('week');
+  const [isLoadingAnalytics, setIsLoadingAnalytics] = useState(false);
   // Synchronisation et actualisation continue des données administratives
   useEffect(() => {
     if (isAdminAuthenticated && refreshAdminOverview) {
@@ -84,6 +87,27 @@ export const AdminDashboardView: React.FC<AdminDashboardViewProps> = ({ onNaviga
   const [authError, setAuthError] = useState<string | null>(null);
 
   const directAdminUrl = typeof window !== 'undefined' ? `${window.location.origin}/admin` : '/admin';
+
+  const handleCopyDirectLink = () => {
+    navigator.clipboard?.writeText(directAdminUrl);
+    setCopiedDirectLink(true);
+    setTimeout(() => setCopiedDirectLink(false), 2500);
+  };
+
+  // Load analytics report
+  const loadAnalytics = async () => {
+    setIsLoadingAnalytics(true);
+    try {
+      const report = await getAnalyticsReport();
+      setAnalyticsReport(report);
+    } catch (e) {
+      console.error('Failed to load analytics', e);
+      setToastMessage({ text: 'Erreur de chargement des statistiques', type: 'error' });
+      setTimeout(() => setToastMessage(null), 4000);
+    } finally {
+      setIsLoadingAnalytics(false);
+    }
+  };
 
   const handleCopyDirectLink = () => {
     navigator.clipboard?.writeText(directAdminUrl);
@@ -558,6 +582,18 @@ export const AdminDashboardView: React.FC<AdminDashboardViewProps> = ({ onNaviga
             <span>Supervision & Sécurité</span>
             <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
           </button>
+
+          <button
+            onClick={() => { setActiveTab('analytics'); void loadAnalytics(); }}
+            className={`pb-3 text-xs font-bold uppercase tracking-wider border-b-2 transition-all cursor-pointer flex items-center gap-2 ${
+              activeTab === 'analytics'
+                ? 'border-emerald-600 text-emerald-700'
+                : 'border-transparent text-slate-500 hover:text-slate-800'
+            }`}
+          >
+            <BarChart3 className="w-3.5 h-3.5 text-emerald-600" />
+            <span>Statistiques &amp; Rapports</span>
+          </button>
         </div>
       </div>
 
@@ -999,6 +1035,88 @@ export const AdminDashboardView: React.FC<AdminDashboardViewProps> = ({ onNaviga
       )}
 
       {/* 5. ONGLET SUPERVISION SYSTÈME & HAUTE DISPONIBILITÉ */}
+
+      {/* ONGLET STATISTIQUES */}
+{activeTab === 'analytics' && (
+  <div className="mt-6 space-y-6">
+    {/* Période */}
+    <div className="flex space-x-2 mb-4">
+      <button
+        onClick={() => setAnalyticsPeriod('week')}
+        className={`px-3 py-1 rounded ${analyticsPeriod === 'week' ? 'bg-emerald-600 text-white' : 'bg-slate-100 text-slate-800'}`}
+      >Semaine</button>
+      <button
+        onClick={() => setAnalyticsPeriod('month')}
+        className={`px-3 py-1 rounded ${analyticsPeriod === 'month' ? 'bg-emerald-600 text-white' : 'bg-slate-100 text-slate-800'}`}
+      >Mois</button>
+    </div>
+    {/* Statistiques principales */}
+    <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
+      <div className="bg-white dark:bg-slate-900 p-4 rounded-xl border border-slate-200 dark:border-slate-800 shadow-xs">
+        <div className="text-[11px] font-bold uppercase tracking-wider text-slate-400">Visiteurs uniques</div>
+        <div className="text-2xl font-black text-slate-900 dark:text-white mt-1 tabular-nums">
+          {analyticsReport?.[analyticsPeriod]?.uniqueVisitors ?? '-'}
+        </div>
+      </div>
+      <div className="bg-white dark:bg-slate-900 p-4 rounded-xl border border-slate-200 dark:border-slate-800 shadow-xs">
+        <div className="text-[11px] font-bold uppercase tracking-wider text-slate-400">Pages vues totales</div>
+        <div className="text-2xl font-black text-emerald-600 dark:text-emerald-400 mt-1 tabular-nums">
+          {analyticsReport?.[analyticsPeriod]?.totalViews ?? '-'}
+        </div>
+      </div>
+    </div>
+    {/* Tableau quotidien */}
+    <div className="overflow-x-auto">
+      <table className="min-w-full text-xs border">
+        <thead>
+          <tr className="bg-slate-100 dark:bg-slate-800">
+            <th className="px-2 py-1">Date</th>
+            <th className="px-2 py-1">Visiteurs</th>
+            <th className="px-2 py-1">Vues</th>
+          </tr>
+        </thead>
+        <tbody>
+          {analyticsReport?.[analyticsPeriod]?.daily?.map((d: any) => (
+            <tr key={d.date} className="border-b border-slate-200 dark:border-slate-700">
+              <td className="px-2 py-1">{d.date}</td>
+              <td className="px-2 py-1">{d.visitors}</td>
+              <td className="px-2 py-1">{d.views}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    {/* Top annonces */}
+    <h3 className="mt-4 text-sm font-bold uppercase tracking-wider text-slate-500">Top 10 annonces</h3>
+    <div className="overflow-x-auto">
+      <table className="min-w-full text-xs border">
+        <thead>
+          <tr className="bg-slate-100 dark:bg-slate-800">
+            <th className="px-2 py-1">Rang</th>
+            <th className="px-2 py-1">Titre</th>
+            <th className="px-2 py-1">Quartier</th>
+            <th className="px-2 py-1">Loyer</th>
+            <th className="px-2 py-1">Vues période</th>
+            <th className="px-2 py-1">Vues totales</th>
+          </tr>
+        </thead>
+        <tbody>
+          {analyticsReport?.[analyticsPeriod]?.topListings?.map((l: any, idx: number) => (
+            <tr key={l.listingId} className="border-b border-slate-200 dark:border-slate-700">
+              <td className="px-2 py-1">{idx + 1}</td>
+              <td className="px-2 py-1">{l.title}</td>
+              <td className="px-2 py-1">{l.neighborhoodName}</td>
+              <td className="px-2 py-1">{formatFCFA(l.monthlyRent, true)}</td>
+              <td className="px-2 py-1">{l.periodViews}</td>
+              <td className="px-2 py-1">{l.totalViews}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </div>
+)}
+
       {activeTab === 'ai_sentinel' && (
         <div className="mt-6 space-y-6">
           
