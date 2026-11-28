@@ -109,12 +109,6 @@ export const AdminDashboardView: React.FC<AdminDashboardViewProps> = ({ onNaviga
     }
   };
 
-  const handleCopyDirectLink = () => {
-    navigator.clipboard?.writeText(directAdminUrl);
-    setCopiedDirectLink(true);
-    setTimeout(() => setCopiedDirectLink(false), 2500);
-  };
-
   const [isSigningIn, setIsSigningIn] = useState(false);
   const [adminUsername, setAdminUsername] = useState('');
   const [adminPassword, setAdminPassword] = useState('');
