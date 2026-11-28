@@ -73,7 +73,7 @@ function getInitialViewFromUrl(): string {
 }
 
 function MainApp() {
-  const { listings, incrementListingViews, isFirestoreSyncing } = useApp();
+  const { listings, incrementListingViews, isFirestoreSyncing, trackSiteVisit } = useApp();
 
   const [currentView, setCurrentView] = useState<string>(getInitialViewFromUrl);
   const [selectedListing, setSelectedListing] = useState<Listing | null>(null);
@@ -112,6 +112,14 @@ function MainApp() {
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }, [currentView, selectedListing]);
+
+  // Bot de comptage des visiteurs réels (hors panneau admin)
+  useEffect(() => {
+    if (currentView !== 'admin_dashboard' && currentView !== 'listing_detail') {
+      const path = window.location.pathname || '/';
+      void trackSiteVisit(path);
+    }
+  }, [currentView, trackSiteVisit]);
 
   const handleNavigate = (view: string, params?: any) => {
     setCurrentView(view);
