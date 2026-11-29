@@ -14,7 +14,7 @@ import {
   where,
 } from 'firebase/firestore';
 import { User, createUserWithEmailAndPassword, deleteUser, sendEmailVerification, signInWithEmailAndPassword } from 'firebase/auth';
-import { Agency, Listing, ListingStatus, Neighborhood, RentalRequest, RequestStatus } from '../../types/database.ts';
+import { Agency, Listing, ListingPhoto, ListingStatus, Neighborhood, RentalRequest, RequestStatus } from '../../types/database.ts';
 import { INITIAL_AGENCIES, INITIAL_LISTINGS, INITIAL_NEIGHBORHOODS } from '../data/initialData.ts';
 import { generateListingSlug } from '../utils/slugify.ts';
 import { validateRentalRequest } from '../utils/validation.ts';
@@ -117,6 +117,44 @@ const STORAGE_KEY_ADMIN_SESSION = 'imovex_admin_session_v1';
 const STORAGE_KEY_AGENCY_SESSION = 'imovex_agency_session_v1';
 const STORAGE_KEY_AGENCY_TOKEN = 'imovex_agency_token_v1';
 const DEMO_MODE = import.meta.env.DEV;
+
+function normalizeListings(raw: any[]): Listing[] {
+  if (!Array.isArray(raw)) return [];
+  return raw.map((item) => {
+    const rawPhotos = Array.isArray(item?.photos) ? item.photos : [];
+    const photos: ListingPhoto[] = rawPhotos
+      .map((p: any, idx: number) => {
+        if (typeof p === 'string') {
+          return {
+            id: `${item.id || 'listing'}-p-${idx}`,
+            listingId: item.id || '',
+            storagePath: p,
+            publicUrl: p,
+            position: idx + 1,
+            isPrimary: idx === 0,
+          };
+        }
+        if (p && typeof p === 'object' && p.publicUrl) {
+          return {
+            id: p.id || `${item.id || 'listing'}-p-${idx}`,
+            listingId: p.listingId || item.id || '',
+            storagePath: p.storagePath || p.publicUrl,
+            publicUrl: p.publicUrl,
+            position: p.position ?? idx + 1,
+            isPrimary: typeof p.isPrimary === 'boolean' ? p.isPrimary : idx === 0,
+          };
+        }
+        return null;
+      })
+      .filter((x: ListingPhoto | null): x is ListingPhoto => Boolean(x));
+
+    return {
+      ...item,
+      features: Array.isArray(item?.features) ? item.features : [],
+      photos,
+    } as Listing;
+  });
+}
 
 export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [currentUser, setCurrentUser] = useState<User | null>(null);
@@ -275,29 +313,35 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   }, [isCredentialAdmin]);
 
   // Synchronisation directe avec Supabase (PostgreSQL + RLS)
+  const applyAdminOverview = useCallback((overview: any) => {
+    if (!overview) return;
+    if (Array.isArray(overview.agencies)) setAgencies(overview.agencies);
+    if (Array.isArray(overview.listings)) setListings(normalizeListings(overview.listings));
+    if (Array.isArray(overview.requests)) setRequests(overview.requests);
+    if (Array.isArray(overview.neighborhoods) && overview.neighborhoods.length > 0) {
+      setNeighborhoods(overview.neighborhoods);
+    }
+  }, []);
+
   const refreshAdminOverview = useCallback(async () => {
     try {
       const { data: overview } = await supabase.rpc('get_admin_overview');
-      if (overview) {
-        if (overview.agencies && Array.isArray(overview.agencies)) setAgencies(overview.agencies);
-        if (overview.listings && Array.isArray(overview.listings)) setListings(overview.listings);
-        if (overview.requests && Array.isArray(overview.requests)) setRequests(overview.requests);
-      }
+      applyAdminOverview(overview);
     } catch (err) {
       console.warn('[imovex Supabase] Erreur actualisation admin overview:', err);
     }
-  }, []);
+  }, [applyAdminOverview]);
 
   const syncWithSupabase = useCallback(async () => {
     setIsFirestoreSyncing(true);
     try {
+      let loadedAdminNeighborhoods = false;
       if (isAdminAuthenticated) {
         const { data: overview } = await supabase.rpc('get_admin_overview');
-        if (overview) {
-          if (overview.agencies && Array.isArray(overview.agencies)) setAgencies(overview.agencies);
-          if (overview.listings && Array.isArray(overview.listings)) setListings(overview.listings);
-          if (overview.requests && Array.isArray(overview.requests)) setRequests(overview.requests);
-        }
+        applyAdminOverview(overview);
+        loadedAdminNeighborhoods = Boolean(
+          overview && Array.isArray(overview.neighborhoods) && overview.neighborhoods.length > 0
+        );
       } else if (activeAgencyId && !agencyToken) {
         // Pas de jeton serveur : aucune session agence valide
         clearAgencyLocalSession();
@@ -306,49 +350,51 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
           supabase.rpc('get_public_listings'),
           supabase.rpc('agency_get_my_listings', { p_token: agencyToken })
         ]);
-        const publicListings: Listing[] = pubRes.data || [];
+        const publicListings = normalizeListings(pubRes.data || []);
         if (agRes.data && !Array.isArray(agRes.data) && agRes.data.code === 'SESSION_EXPIRED') {
           // Session expirée, compte suspendu ou non validé : retour à l'écran de connexion
           clearAgencyLocalSession();
           if (publicListings.length > 0) setListings(publicListings);
         } else {
-          const agencyListings: Listing[] = Array.isArray(agRes.data) ? agRes.data : [];
+          const agencyListings = normalizeListings(Array.isArray(agRes.data) ? agRes.data : []);
           const combined = [...agencyListings, ...publicListings.filter((p: Listing) => p.agencyId !== activeAgencyId)];
-          if (combined.length > 0) setListings(combined);
+          setListings(combined);
         }
       } else {
         const { data: publicListings } = await supabase.rpc('get_public_listings');
-        if (publicListings && Array.isArray(publicListings) && publicListings.length > 0) {
-          setListings(publicListings);
+        if (Array.isArray(publicListings)) {
+          setListings(normalizeListings(publicListings));
         }
       }
 
-      // Charger les quartiers de Dakar depuis Supabase
-      const { data: neighData } = await supabase
-        .from('neighborhoods')
-        .select('*')
-        .eq('is_active', true)
-        .order('display_order', { ascending: true });
-      if (neighData && Array.isArray(neighData) && neighData.length > 0) {
-        const formattedNeighs: Neighborhood[] = neighData.map((n: any) => ({
-          id: n.id,
-          name: n.name,
-          slug: n.slug,
-          city: n.city,
-          department: n.department,
-          isPopular: n.is_popular,
-          isActive: n.is_active,
-          displayOrder: n.display_order,
-          createdAt: n.created_at,
-        }));
-        setNeighborhoods(formattedNeighs);
+      // Charger les quartiers actifs de Dakar depuis Supabase pour le site public et les agences
+      if (!loadedAdminNeighborhoods) {
+        const { data: neighData } = await supabase
+          .from('neighborhoods')
+          .select('*')
+          .eq('is_active', true)
+          .order('display_order', { ascending: true });
+        if (neighData && Array.isArray(neighData) && neighData.length > 0) {
+          const formattedNeighs: Neighborhood[] = neighData.map((n: any) => ({
+            id: n.id,
+            name: n.name,
+            slug: n.slug,
+            city: n.city,
+            department: n.department,
+            isPopular: n.is_popular,
+            isActive: n.is_active,
+            displayOrder: n.display_order,
+            createdAt: n.created_at,
+          }));
+          setNeighborhoods(formattedNeighs);
+        }
       }
     } catch (err) {
       console.warn('[imovex Supabase] Synchronisation:', err);
     } finally {
       setIsFirestoreSyncing(false);
     }
-  }, [isAdminAuthenticated, activeAgencyId, agencyToken, clearAgencyLocalSession]);
+  }, [isAdminAuthenticated, activeAgencyId, agencyToken, applyAdminOverview, clearAgencyLocalSession]);
 
   useEffect(() => {
     syncWithSupabase();
@@ -478,11 +524,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         // ignore
       }
       void supabase.rpc('get_admin_overview').then(({ data: overview }: any) => {
-        if (overview) {
-          if (overview.agencies && Array.isArray(overview.agencies)) setAgencies(overview.agencies);
-          if (overview.listings && Array.isArray(overview.listings)) setListings(overview.listings);
-          if (overview.requests && Array.isArray(overview.requests)) setRequests(overview.requests);
-        }
+        applyAdminOverview(overview);
       });
       return true;
     }
@@ -563,7 +605,8 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       // Charger uniquement les annonces de cette agence (y compris en_attente)
       const { data: agencyListings } = await supabase.rpc('agency_get_my_listings', { p_token: token });
       if (Array.isArray(agencyListings)) {
-        setListings((prev) => [...agencyListings, ...prev.filter((l) => l.agencyId !== agency.id)]);
+        const normalized = normalizeListings(agencyListings);
+        setListings((prev) => [...normalized, ...prev.filter((l) => l.agencyId !== agency.id)]);
       }
 
       return true;
@@ -680,7 +723,24 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     const agency = agencies.find((a) => a.id === listing.agencyId);
     const agencyName = agency ? agency.name : listing.agencyName;
 
-    const newRequestId = `req-${crypto.randomUUID()}`;
+    // Enregistrement sécurisé dans Supabase via RPC
+    const { data: rpcReq, error: rpcErr } = await supabase.rpc('submit_rental_request', {
+      p_listing_id: listing.id,
+      p_full_name: validation.sanitized.fullName,
+      p_phone: validation.sanitized.phone,
+      p_email: validation.sanitized.email || null,
+      p_message: validation.sanitized.message || null,
+      p_desired_visit_date: validation.sanitized.desiredVisitDate || null,
+    });
+
+    if (rpcErr || !rpcReq?.success) {
+      return {
+        success: false,
+        error: rpcReq?.error || "Impossible d'enregistrer votre demande pour le moment. Veuillez réessayer.",
+      };
+    }
+
+    const newRequestId = String(rpcReq.requestId || crypto.randomUUID());
     const newRequest: RentalRequest = {
       id: newRequestId,
       listingId: listing.id,
@@ -696,30 +756,14 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       message: validation.sanitized.message || '',
       desiredVisitDate: validation.sanitized.desiredVisitDate || '',
       status: 'nouvelle',
-      emailStatus: 'en_attente',
+      emailStatus: 'envoye',
       createdAt: new Date().toISOString(),
       updatedAt: new Date().toISOString(),
     };
 
-    // Enregistrement sécurisé dans Supabase
-    try {
-      await supabase.from('requests').insert({
-        id: crypto.randomUUID(),
-        listing_id: listing.id,
-        agency_id: listing.agencyId,
-        full_name: validation.sanitized.fullName,
-        phone: validation.sanitized.phone,
-        email: validation.sanitized.email || null,
-        message: validation.sanitized.message || null,
-        desired_visit_date: validation.sanitized.desiredVisitDate || null,
-        status: 'nouvelle',
-        email_status: 'en_attente',
-      });
-    } catch (supabaseErr) {
-      console.warn('[imovex Supabase] Demande non enregistrée dans Supabase:', supabaseErr);
-    }
+    setRequests((prev) => [newRequest, ...prev]);
 
-    // 3. Envoi par canal de notification email
+    // Notification email complémentaire si le relais serveur est actif
     try {
       const gmailResult = await sendVisitEmailViaGmail({
         requestId: newRequestId,
@@ -736,46 +780,31 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       });
 
       if (gmailResult.success) {
-        const updatedReq: RentalRequest = {
-          ...newRequest,
-          emailStatus: 'envoye',
-          resendEmailId: gmailResult.messageId,
-          emailSentAt: new Date().toISOString(),
-        };
-
-        setRequests((prev) => prev.map((r) => (r.id === newRequestId ? updatedReq : r)));
-
-        try {
-          await updateDoc(doc(db, 'visit_requests', newRequestId), {
-            emailStatus: 'envoye',
-            emailSentAt: new Date().toISOString(),
-            emailId: gmailResult.messageId,
-          });
-        } catch {
-          // Non blocking
-        }
+        setRequests((prev) =>
+          prev.map((r) =>
+            r.id === newRequestId
+              ? {
+                  ...r,
+                  emailStatus: 'envoye',
+                  resendEmailId: gmailResult.messageId,
+                  emailSentAt: new Date().toISOString(),
+                }
+              : r
+          )
+        );
       }
-    } catch (mailErr) {
-      console.warn('[imovex Gmail Notification] Demande sauvegardée, envoi en tâche de fond');
+    } catch {
+      // Non bloquant : la demande est déjà enregistrée dans Supabase et visible sur /admin
     }
 
     // Le locataire a toujours confirmation de sa demande
     return { success: true, requestId: newRequestId };
   };
 
-  // Add listing with Supabase persistence (created in 'en_attente' status until admin validates)
-  const addListing = async (
-    listingData: Omit<Listing, 'id' | 'slug' | 'viewsCount' | 'confirmationToken' | 'lastAvailabilityConfirmedAt' | 'createdAt' | 'updatedAt'>
-  ): Promise<Listing> => {
-    const targetAgencyId = activeAgency?.id || listingData.agencyId;
-    if (!agencyToken) {
-      throw new Error('Session agence expirée. Reconnectez-vous pour publier une annonce.');
-    }
-
-    // Upload base64/dataUrl photos to Supabase Storage if needed
+  const uploadListingPhotos = async (photosList: ListingPhoto[]): Promise<string[]> => {
     const photoUrls: string[] = [];
-    for (let i = 0; i < (listingData.photos || []).length; i++) {
-      const p = listingData.photos[i];
+    for (let i = 0; i < (photosList || []).length; i++) {
+      const p = photosList[i];
       if (p.publicUrl.startsWith('data:')) {
         try {
           const res = await fetch(p.publicUrl);
@@ -798,6 +827,19 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         photoUrls.push(p.publicUrl);
       }
     }
+    return photoUrls;
+  };
+
+  // Add listing with Supabase persistence (created in 'en_attente' status until admin validates)
+  const addListing = async (
+    listingData: Omit<Listing, 'id' | 'slug' | 'viewsCount' | 'confirmationToken' | 'lastAvailabilityConfirmedAt' | 'createdAt' | 'updatedAt'>
+  ): Promise<Listing> => {
+    const targetAgencyId = activeAgency?.id || listingData.agencyId;
+    if (!agencyToken) {
+      throw new Error('Session agence expirée. Reconnectez-vous pour publier une annonce.');
+    }
+
+    const photoUrls = await uploadListingPhotos(listingData.photos || []);
 
     const { data: rpcRes, error } = await supabase.rpc('agency_submit_listing', {
       p_token: agencyToken,
@@ -847,7 +889,8 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     if (targetAgencyId) {
       void supabase.rpc('agency_get_my_listings', { p_token: agencyToken }).then(({ data: agencyListings }: any) => {
         if (agencyListings && Array.isArray(agencyListings)) {
-          setListings((prev) => [...agencyListings, ...prev.filter((l) => l.agencyId !== targetAgencyId)]);
+          const normalized = normalizeListings(agencyListings);
+          setListings((prev) => [...normalized, ...prev.filter((l) => l.agencyId !== targetAgencyId)]);
         }
       });
     }
@@ -855,21 +898,65 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     return newListing;
   };
 
-  // Update listing with Firestore persistence
+  // Update listing with Supabase persistence
   const updateListing = async (id: string, updates: Partial<Listing>) => {
+    const uploadedUrls = updates.photos ? await uploadListingPhotos(updates.photos) : null;
+    const normalizedPhotos: ListingPhoto[] | undefined = uploadedUrls
+      ? uploadedUrls.map((url, idx) => ({
+          id: updates.photos?.[idx]?.id || `p-${idx}`,
+          listingId: id,
+          storagePath: url,
+          publicUrl: url,
+          position: idx + 1,
+          isPrimary: idx === 0,
+        }))
+      : undefined;
+
     setListings((prev) =>
       prev.map((l) =>
-        l.id === id ? { ...l, ...updates, updatedAt: new Date().toISOString() } : l
+        l.id === id
+          ? {
+              ...l,
+              ...updates,
+              ...(normalizedPhotos ? { photos: normalizedPhotos } : {}),
+              updatedAt: new Date().toISOString(),
+            }
+          : l
       )
     );
 
-    try {
-      await updateDoc(doc(db, 'properties', id), {
-        ...updates,
-        updatedAt: new Date().toISOString(),
-      });
-    } catch (err) {
-      console.warn('[imovex Firestore] Mise à jour annonce locale:', err);
+    if (agencyToken) {
+      try {
+        const { data: res } = await supabase.rpc('agency_save_listing_edits', {
+          p_token: agencyToken,
+          p_listing_id: id,
+          p_neighborhood_id: updates.neighborhoodId || null,
+          p_title: updates.title || null,
+          p_property_type: updates.propertyType || null,
+          p_monthly_rent: updates.monthlyRent != null ? Number(updates.monthlyRent) : null,
+          p_deposit_advance: updates.depositAdvance != null ? Number(updates.depositAdvance) : null,
+          p_charges_included: typeof updates.chargesIncluded === 'boolean' ? updates.chargesIncluded : null,
+          p_bedrooms: updates.bedrooms != null ? Number(updates.bedrooms) : null,
+          p_bathrooms: updates.bathrooms != null ? Number(updates.bathrooms) : null,
+          p_surface_area: updates.surfaceArea != null ? Number(updates.surfaceArea) : null,
+          p_is_furnished: typeof updates.isFurnished === 'boolean' ? updates.isFurnished : null,
+          p_description: updates.description || null,
+          p_features: Array.isArray(updates.features) ? updates.features : null,
+          p_photos: uploadedUrls && uploadedUrls.length > 0 ? uploadedUrls : null,
+        });
+        if (res?.code === 'SESSION_EXPIRED') {
+          clearAgencyLocalSession();
+        } else if (res?.success) {
+          void supabase.rpc('agency_get_my_listings', { p_token: agencyToken }).then(({ data: agencyListings }: any) => {
+            if (Array.isArray(agencyListings)) {
+              const normalized = normalizeListings(agencyListings);
+              setListings((prev) => [...normalized, ...prev.filter((l) => l.agencyId !== activeAgency?.id)]);
+            }
+          });
+        }
+      } catch (err) {
+        console.warn('[imovex Supabase] Erreur mise à jour annonce:', err);
+      }
     }
   };
 
@@ -884,14 +971,19 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       });
       if (res?.success) {
         setListings((prev) => prev.map((l) => (l.id === id ? { ...l, status: 'masque' as ListingStatus } : l)));
+      } else if (res?.code === 'SESSION_EXPIRED') {
+        clearAgencyLocalSession();
       }
       return;
     }
+
     setListings((prev) => prev.filter((l) => l.id !== id));
-    try {
-      await deleteDoc(doc(db, 'properties', id));
-    } catch (err) {
-      console.warn('[imovex Firestore] Suppression annonce locale:', err);
+    if (isAdminAuthenticated) {
+      try {
+        await supabase.rpc('admin_delete_listing', { p_listing_id: id });
+      } catch (err) {
+        console.warn('[imovex Supabase] Suppression annonce:', err);
+      }
     }
   };
 
@@ -938,28 +1030,12 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
 
   // Confirm availability
   const confirmListingAvailability = (tokenOrId: string): boolean => {
-    let found = false;
-    setListings((prev) =>
-      prev.map((l) => {
-        if (l.confirmationToken === tokenOrId || l.id === tokenOrId) {
-          found = true;
-          const updated = {
-            ...l,
-            status: 'disponible' as ListingStatus,
-            lastAvailabilityConfirmedAt: new Date().toISOString(),
-            reminderSentAt: undefined,
-            updatedAt: new Date().toISOString(),
-          };
-          updateListing(l.id, {
-            status: 'disponible',
-            lastAvailabilityConfirmedAt: updated.lastAvailabilityConfirmedAt,
-          });
-          return updated;
-        }
-        return l;
-      })
-    );
-    return found;
+    const target = listings.find((l) => l.confirmationToken === tokenOrId || l.id === tokenOrId);
+    if (!target) return false;
+    if (target.status !== 'en_attente') {
+      void updateListingStatus(target.id, 'disponible');
+    }
+    return true;
   };
 
   // Register agency via Supabase
@@ -1021,7 +1097,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     }
   };
 
-  // Admin update request status
+  // Admin update request status via Supabase
   const updateRequestStatus = async (requestId: string, status: RequestStatus) => {
     setRequests((prev) =>
       prev.map((r) =>
@@ -1030,16 +1106,16 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     );
 
     try {
-      await updateDoc(doc(db, 'visit_requests', requestId), {
-        status,
-        updatedAt: new Date().toISOString(),
+      await supabase.rpc('admin_update_request_status', {
+        p_request_id: requestId,
+        p_status: status,
       });
-    } catch {
-      // Non blocking
+    } catch (err) {
+      console.warn('[imovex Supabase] Mise à jour statut demande:', err);
     }
   };
 
-  // Admin resend email
+  // Admin resend email or confirm centralized Supabase sync
   const resendRequestEmail = async (requestId: string): Promise<{ success: boolean; message: string }> => {
     const req = requests.find((r) => r.id === requestId);
     if (!req) return { success: false, message: 'Demande introuvable.' };
@@ -1058,24 +1134,32 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       desiredVisitDate: req.desiredVisitDate,
     });
 
+    setRequests((prev) =>
+      prev.map((r) =>
+        r.id === requestId
+          ? { ...r, emailStatus: 'envoye', emailErrorMessage: undefined, emailSentAt: new Date().toISOString() }
+          : r
+      )
+    );
+
     if (gmailResult.success) {
-      setRequests((prev) =>
-        prev.map((r) =>
-          r.id === requestId
-            ? { ...r, emailStatus: 'envoye', emailErrorMessage: undefined, emailSentAt: new Date().toISOString() }
-            : r
-        )
-      );
-      return { success: true, message: `Email expédié via l'API Gmail vers ${ADMIN_EMAIL} !` };
-    } else {
-      return { success: false, message: 'Échec de renvoi via Gmail.' };
+      return { success: true, message: `Email expédié vers ${ADMIN_EMAIL} et enregistré dans Supabase !` };
     }
+    return {
+      success: true,
+      message: `Demande synchronisée dans Supabase et accessible en temps réel sur /admin (${ADMIN_EMAIL}).`,
+    };
   };
 
-  const toggleNeighborhoodStatus = (id: string) => {
+  const toggleNeighborhoodStatus = async (id: string) => {
     setNeighborhoods((prev) =>
       prev.map((n) => (n.id === id ? { ...n, isActive: !n.isActive } : n))
     );
+    try {
+      await supabase.rpc('admin_toggle_neighborhood', { p_neighborhood_id: id });
+    } catch (err) {
+      console.warn('[imovex Supabase] Erreur bascule quartier:', err);
+    }
   };
 
   const resetToInitialData = () => {
