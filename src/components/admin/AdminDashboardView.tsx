@@ -1402,7 +1402,7 @@ export const AdminDashboardView: React.FC<AdminDashboardViewProps> = ({ onNaviga
                   <span>Clients connectés ({tenants.length})</span>
                 </h3>
                 <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-                  Adresses email des clients qui se sont connectés au site. Données confidentielles, visibles uniquement par l'administrateur.
+                  Synchronisé en temps réel avec la table <code className="font-mono bg-slate-100 dark:bg-slate-800 px-1.5 py-0.5 rounded text-emerald-700 dark:text-emerald-400">public.clients</code> (nom &amp; prénom, téléphone, adresse email). Réservé à l'administrateur.
                 </p>
               </div>
               <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 w-full lg:w-auto">
@@ -1472,7 +1472,12 @@ export const AdminDashboardView: React.FC<AdminDashboardViewProps> = ({ onNaviga
                         ) : (
                           <div className="text-sm font-bold text-slate-400">Email non renseigné</div>
                         )}
-                        <div className="text-xs text-slate-600 dark:text-slate-300">{t.fullName}{t.phone ? ` · ${t.phone}` : ''}</div>
+                        <div className="text-xs text-slate-700 dark:text-slate-200 font-semibold">{t.fullName}</div>
+                        {t.phone && (
+                          <a href={`tel:${t.phone}`} className="text-xs font-mono text-slate-600 dark:text-slate-300 hover:underline block">
+                            {t.phone}
+                          </a>
+                        )}
                         <div className="text-[11px] text-slate-400">
                           {t.provider === 'google' ? 'Google' : t.provider === 'demande_visite' ? 'Demande de visite' : 'Espace client'} · {t.loginCount} connexion{t.loginCount > 1 ? 's' : ''} · dernière : {formatDateFR(t.lastLoginAt)}
                         </div>
@@ -1485,9 +1490,9 @@ export const AdminDashboardView: React.FC<AdminDashboardViewProps> = ({ onNaviga
                     <table className="min-w-full text-xs">
                       <thead>
                         <tr className="bg-slate-50 dark:bg-slate-800/70 text-slate-500 dark:text-slate-400 text-left uppercase tracking-wider text-[10px]">
-                          <th className="px-4 py-2.5 font-bold">Adresse Email du Client</th>
-                          <th className="px-4 py-2.5 font-bold">Nom complet</th>
-                          <th className="px-4 py-2.5 font-bold">Téléphone</th>
+                          <th className="px-4 py-2.5 font-bold">Nom &amp; Prénom</th>
+                          <th className="px-4 py-2.5 font-bold">Numéro de téléphone</th>
+                          <th className="px-4 py-2.5 font-bold">Adresse Email</th>
                           <th className="px-4 py-2.5 font-bold">Source</th>
                           <th className="px-4 py-2.5 font-bold">Connexions</th>
                           <th className="px-4 py-2.5 font-bold">Dernière activité</th>
@@ -1496,6 +1501,16 @@ export const AdminDashboardView: React.FC<AdminDashboardViewProps> = ({ onNaviga
                       <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
                         {filtered.map((t) => (
                           <tr key={t.id} className="hover:bg-slate-50/70 dark:hover:bg-slate-800/40">
+                            <td className="px-4 py-2.5 font-bold text-slate-900 dark:text-white">{t.fullName}</td>
+                            <td className="px-4 py-2.5 font-mono font-semibold text-slate-700 dark:text-slate-300">
+                              {t.phone ? (
+                                <a href={`tel:${t.phone}`} className="hover:underline">
+                                  {t.phone}
+                                </a>
+                              ) : (
+                                <span className="text-slate-400">—</span>
+                              )}
+                            </td>
                             <td className="px-4 py-2.5 font-semibold text-emerald-700 dark:text-emerald-400">
                               {t.email ? (
                                 <a href={`mailto:${t.email}`} className="hover:underline">
@@ -1505,8 +1520,6 @@ export const AdminDashboardView: React.FC<AdminDashboardViewProps> = ({ onNaviga
                                 <span className="text-slate-400">—</span>
                               )}
                             </td>
-                            <td className="px-4 py-2.5 font-semibold text-slate-800 dark:text-slate-200">{t.fullName}</td>
-                            <td className="px-4 py-2.5 font-mono text-slate-600 dark:text-slate-300">{t.phone || '—'}</td>
                             <td className="px-4 py-2.5 text-slate-600 dark:text-slate-300">
                               {t.provider === 'google' ? 'Google' : t.provider === 'demande_visite' ? 'Demande de visite' : 'Espace client'}
                             </td>

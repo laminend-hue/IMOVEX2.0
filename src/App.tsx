@@ -255,6 +255,7 @@ function MainApp() {
         isOpen={isTenantAuthModalOpen}
         onClose={() => setIsTenantAuthModalOpen(false)}
         onNavigateToSearch={() => handleNavigate('search')}
+        onOpenPrivacy={() => setLegalModalType('confidentialite')}
       />
 
       {/* Modale d'informations légales & CDP */}

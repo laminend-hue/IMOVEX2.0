@@ -42,13 +42,13 @@ export const LegalModal: React.FC<LegalModalProps> = ({ type, onClose }) => {
               <h3 className="text-sm font-bold text-slate-900 dark:text-white">1. Éditeur de la plateforme</h3>
               <p>
                 Le site <strong>imovex</strong> est une plateforme de mise en relation immobilière opérant au Sénégal (Dakar).
-                Contact administratif et modération : <code>lmsite.creator@gmail.com</code>.
+                Contact administratif et modération : <code>laminend2462@gmail.com</code> / <code>lmsite.creator@gmail.com</code>.
               </p>
-              <h3 className="text-sm font-bold text-slate-900 mt-4">2. Hébergement & Infrastructure</h3>
+              <h3 className="text-sm font-bold text-slate-900 dark:text-white mt-4">2. Hébergement &amp; Infrastructure</h3>
               <p>
-                L'application est déployée sur une infrastructure de serveurs cloud sécurisés haute disponibilité. Les données sont protégées par des règles d'accès strictes (ABAC), le stockage multimédia est chiffré au repos et en transit, et les échanges de notifications sont sécurisés conformément aux exigences de la législation sénégalaise relative aux données à caractère personnel (CDP).
+                L'application est déployée sur une infrastructure de serveurs cloud sécurisés haute disponibilité. Les données sont protégées par des règles d'accès strictes (RLS), le stockage multimédia est chiffré au repos et en transit, et les échanges sont sécurisés conformément aux exigences de la législation sénégalaise relative aux données à caractère personnel (CDP).
               </p>
-              <h3 className="text-sm font-bold text-slate-900 mt-4">3. Propriété Intellectuelle</h3>
+              <h3 className="text-sm font-bold text-slate-900 dark:text-white mt-4">3. Propriété Intellectuelle</h3>
               <p>
                 Les marques, logos et interfaces graphiques sont la propriété exclusive d'imovex. Les photographies et descriptifs d'annonces sont publiés sous la responsabilité des agences partenaires agréées.
               </p>
@@ -57,15 +57,15 @@ export const LegalModal: React.FC<LegalModalProps> = ({ type, onClose }) => {
 
           {type === 'cgu' && (
             <>
-              <h3 className="text-sm font-bold text-slate-900">1. Objet du service</h3>
+              <h3 className="text-sm font-bold text-slate-900 dark:text-white">1. Objet du service</h3>
               <p>
-                imovex permet aux locataires de rechercher des logements à Dakar et de transmettre des demandes de visite sans intermédiaire public visible. Les agences partenaires vérifiées disposent d'un espace dédié pour gérer leurs annonces.
+                imovex permet aux locataires de rechercher des logements à Dakar et de transmettre des demandes de visite sans intermédiaire public visible. Les agences partenaires vérifiées disposent d'un espace dédié pour gérer uniquement leurs propres annonces.
               </p>
-              <h3 className="text-sm font-bold text-slate-900 mt-4">2. Confidentialité des agences</h3>
+              <h3 className="text-sm font-bold text-slate-900 dark:text-white mt-4">2. Confidentialité des agences et des clients</h3>
               <p>
-                Afin de garantir un suivi rigoureux et d'éviter le démarchage intempestif, aucune coordonnée téléphonique ou email d'agence n'est divulguée directement au public. Chaque demande est enregistrée et transmise par la plateforme imovex vers l'agence concernée.
+                Afin de garantir un suivi rigoureux et d'éviter le démarchage intempestif, aucune coordonnée téléphonique ou email d'agence ni de client n'est divulguée au public. Chaque demande est enregistrée et gérée de manière confidentielle par la plateforme imovex.
               </p>
-              <h3 className="text-sm font-bold text-slate-900 mt-4">3. Règle anti-annonces périmées</h3>
+              <h3 className="text-sm font-bold text-slate-900 dark:text-white mt-4">3. Règle anti-annonces périmées</h3>
               <p>
                 Toute annonce dont la disponibilité n'est pas confirmée au terme d'un délai de 14 jours fait l'objet d'un rappel automatique à l'agence. En l'absence de confirmation sous 7 jours supplémentaires, elle est automatiquement masquée des résultats publics.
               </p>
@@ -74,24 +74,37 @@ export const LegalModal: React.FC<LegalModalProps> = ({ type, onClose }) => {
 
           {type === 'confidentialite' && (
             <>
-              <h3 className="text-sm font-bold text-slate-900">1. Cadre Légal (Loi sénégalaise n° 2008-12)</h3>
+              <h3 className="text-sm font-bold text-slate-900 dark:text-white">1. Cadre Légal (Loi sénégalaise n° 2008-12)</h3>
               <p>
-                Conformément à la Loi n° 2008-12 du 25 janvier 2008 portant sur la protection des données à caractère personnel au Sénégal, régie par la Commission de Protection des Données Personnelles (CDP), imovex s'engage à préserver la sécurité et la confidentialité des informations collectées.
+                Conformément à la Loi n° 2008-12 du 25 janvier 2008 portant sur la protection des données à caractère personnel au Sénégal, régie par la Commission de Protection des Données Personnelles (CDP), <strong>imovex</strong> s'engage à préserver la sécurité, l'intégrité et la stricte confidentialité des informations personnelles collectées.
               </p>
-              <h3 className="text-sm font-bold text-slate-900 mt-4">2. Données collectées lors des demandes</h3>
+
+              <h3 className="text-sm font-bold text-slate-900 dark:text-white mt-4">2. Données collectées lors de la connexion client et des demandes</h3>
               <p>
-                Lors de l'envoi d'une demande de location, seuls le nom complet, le numéro de téléphone et facultativement l'adresse email et la date de visite sont collectés. Ces données servent exclusivement à l'organisation de la visite du bien sélectionné.
+                Lorsqu'un utilisateur se connecte à son espace client (« Mon Compte ») ou envoie une demande de visite sur le site, les informations suivantes sont collectées et enregistrées dans notre base de données sécurisée :
               </p>
-              <h3 className="text-sm font-bold text-slate-900 mt-4">3. Vos droits</h3>
+              <ul className="list-disc pl-5 space-y-1">
+                <li><strong>Nom et prénom</strong> du client ;</li>
+                <li><strong>Numéro de téléphone</strong> (joignable par appel ou WhatsApp) ;</li>
+                <li><strong>Adresse email</strong> personnelle ou professionnelle ;</li>
+                <li>Date de visite souhaitée, message éventuel et horodatage de connexion.</li>
+              </ul>
+
+              <h3 className="text-sm font-bold text-slate-900 dark:text-white mt-4">3. Accès strictement réservé à l'Administrateur &amp; Conservation</h3>
               <p>
-                Vous bénéficiez d'un droit d'accès, de rectification et de suppression de vos données personnelles sur simple demande par email à <code>lmsite.creator@gmail.com</code>.
+                Les coordonnées des clients connectés (nom, prénom, numéro de téléphone et adresse email) sont enregistrées dans une table dédiée et protégée par contrôle d'accès serveur (RLS). <strong>Seul l'administrateur habilité d'imovex peut consulter la liste des clients connectés et leurs adresses email</strong> afin d'assurer le suivi des demandes de location, l'accompagnement des locataires et la sécurité du service. Aucune adresse email ni coordonnée client n'est affichée publiquement, partagée aux autres visiteurs ou revendue à des tiers.
+              </p>
+
+              <h3 className="text-sm font-bold text-slate-900 dark:text-white mt-4">4. Vos droits (Accès, Rectification, Suppression)</h3>
+              <p>
+                Conformément à la Loi CDP n° 2008-12, vous bénéficiez à tout moment d'un droit d'accès, de rectification et de suppression définitive de vos données personnelles sur simple demande adressée à <code>laminend2462@gmail.com</code> ou <code>lmsite.creator@gmail.com</code>.
               </p>
             </>
           )}
         </div>
 
         {/* Footer */}
-        <div className="p-4 bg-slate-50 border-t border-slate-100 flex justify-end shrink-0">
+        <div className="p-4 bg-slate-50 dark:bg-slate-800/80 border-t border-slate-100 dark:border-slate-800 flex justify-end shrink-0">
           <button
             onClick={onClose}
             className="px-4 py-2 bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold rounded-lg transition-colors cursor-pointer"

@@ -12,12 +12,14 @@ interface TenantAuthModalProps {
   isOpen: boolean;
   onClose: () => void;
   onNavigateToSearch?: () => void;
+  onOpenPrivacy?: () => void;
 }
 
 export const TenantAuthModal: React.FC<TenantAuthModalProps> = ({
   isOpen,
   onClose,
   onNavigateToSearch,
+  onOpenPrivacy,
 }) => {
   const { 
     tenantProfile, 
@@ -27,9 +29,12 @@ export const TenantAuthModal: React.FC<TenantAuthModalProps> = ({
   } = useApp();
   const { t, isRTL } = useThemeLanguage();
 
-  const [fullName, setFullName] = useState(tenantProfile?.fullName || '');
+  const initialParts = (tenantProfile?.fullName || '').trim().split(/\s+/);
+  const [firstName, setFirstName] = useState(initialParts[0] || '');
+  const [lastName, setLastName] = useState(initialParts.slice(1).join(' ') || '');
   const [phone, setPhone] = useState(tenantProfile?.phone || '+221 ');
   const [email, setEmail] = useState(tenantProfile?.email || '');
+  const [consentPrivacy, setConsentPrivacy] = useState(true);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [activeTab, setActiveTab] = useState<'profile' | 'requests'>('profile');
 
@@ -39,8 +44,12 @@ export const TenantAuthModal: React.FC<TenantAuthModalProps> = ({
     e.preventDefault();
     setErrorMsg(null);
 
-    if (!fullName.trim() || fullName.trim().length < 2) {
-      setErrorMsg(t('reqErrName'));
+    const cleanFirst = firstName.trim();
+    const cleanLast = lastName.trim();
+    const combinedName = `${cleanFirst} ${cleanLast}`.trim();
+
+    if (!cleanFirst || !cleanLast || combinedName.length < 3) {
+      setErrorMsg('Veuillez renseigner votre prénom et votre nom.');
       return;
     }
 
@@ -56,8 +65,13 @@ export const TenantAuthModal: React.FC<TenantAuthModalProps> = ({
       return;
     }
 
+    if (!consentPrivacy) {
+      setErrorMsg('Veuillez accepter la Politique de Confidentialité pour continuer.');
+      return;
+    }
+
     loginTenantDirect({
-      fullName: fullName.trim(),
+      fullName: combinedName,
       phone: phone.trim(),
       email: cleanEmail,
     });
@@ -260,24 +274,45 @@ export const TenantAuthModal: React.FC<TenantAuthModalProps> = ({
                 <p className="font-medium">Identifiez-vous directement avec vos coordonnées pour consulter l'avancement de vos demandes et vos logements favoris.</p>
               </div>
 
-              {/* Formulaire Direct Téléphone / Nom */}
+              {/* Formulaire Direct Prénom / Nom / Téléphone / Email */}
               <form onSubmit={handleDirectLogin} className="space-y-3.5">
-                <div>
-                  <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
-                    {t('tenantNameLabel')} <span className="text-emerald-600">*</span>
-                  </label>
-                  <div className="relative">
-                    <User className={`w-4 h-4 text-slate-400 absolute top-1/2 -translate-y-1/2 ${isRTL ? 'right-3' : 'left-3'}`} />
-                    <input
-                      type="text"
-                      required
-                      placeholder="Ex : Ousmane Ba"
-                      value={fullName}
-                      onChange={(e) => setFullName(e.target.value)}
-                      className={`w-full py-2 text-xs border border-slate-300 dark:border-slate-700 rounded-xl focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 bg-white dark:bg-slate-800 text-slate-900 dark:text-white ${
-                        isRTL ? 'pr-9 pl-3' : 'pl-9 pr-3'
-                      }`}
-                    />
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div>
+                    <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
+                      Prénom <span className="text-emerald-600">*</span>
+                    </label>
+                    <div className="relative">
+                      <User className={`w-4 h-4 text-slate-400 absolute top-1/2 -translate-y-1/2 ${isRTL ? 'right-3' : 'left-3'}`} />
+                      <input
+                        type="text"
+                        required
+                        placeholder="Ex : Ousmane"
+                        value={firstName}
+                        onChange={(e) => setFirstName(e.target.value)}
+                        className={`w-full py-2 text-xs border border-slate-300 dark:border-slate-700 rounded-xl focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 bg-white dark:bg-slate-800 text-slate-900 dark:text-white ${
+                          isRTL ? 'pr-9 pl-3' : 'pl-9 pr-3'
+                        }`}
+                      />
+                    </div>
+                  </div>
+
+                  <div>
+                    <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
+                      Nom <span className="text-emerald-600">*</span>
+                    </label>
+                    <div className="relative">
+                      <User className={`w-4 h-4 text-slate-400 absolute top-1/2 -translate-y-1/2 ${isRTL ? 'right-3' : 'left-3'}`} />
+                      <input
+                        type="text"
+                        required
+                        placeholder="Ex : Ba"
+                        value={lastName}
+                        onChange={(e) => setLastName(e.target.value)}
+                        className={`w-full py-2 text-xs border border-slate-300 dark:border-slate-700 rounded-xl focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 bg-white dark:bg-slate-800 text-slate-900 dark:text-white ${
+                          isRTL ? 'pr-9 pl-3' : 'pl-9 pr-3'
+                        }`}
+                      />
+                    </div>
                   </div>
                 </div>
 
@@ -317,6 +352,33 @@ export const TenantAuthModal: React.FC<TenantAuthModalProps> = ({
                       }`}
                     />
                   </div>
+                </div>
+
+                <div className="pt-1">
+                  <label className="flex items-start gap-2.5 cursor-pointer">
+                    <input
+                      type="checkbox"
+                      required
+                      checked={consentPrivacy}
+                      onChange={(e) => setConsentPrivacy(e.target.checked)}
+                      className="mt-0.5 rounded border-slate-300 dark:border-slate-600 text-emerald-600 focus:ring-emerald-500 h-4 w-4 shrink-0"
+                    />
+                    <span className="text-[11px] text-slate-600 dark:text-slate-400 leading-snug">
+                      J'accepte la{' '}
+                      {onOpenPrivacy ? (
+                        <button
+                          type="button"
+                          onClick={onOpenPrivacy}
+                          className="font-bold text-emerald-700 dark:text-emerald-400 underline cursor-pointer"
+                        >
+                          Politique de Confidentialité
+                        </button>
+                      ) : (
+                        <strong>Politique de Confidentialité</strong>
+                      )}{' '}
+                      (Loi CDP n° 2008-12) : mes nom, prénom, téléphone et adresse email sont enregistrés de façon sécurisée et consultables uniquement par l'administrateur IMOVEX.
+                    </span>
+                  </label>
                 </div>
 
                 <div className="pt-2">

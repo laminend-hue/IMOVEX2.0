@@ -37,6 +37,8 @@ export interface TenantAccount {
   id: string;
   email: string | null;
   fullName: string;
+  firstName?: string | null;
+  lastName?: string | null;
   phone: string | null;
   provider: string;
   loginCount: number;
