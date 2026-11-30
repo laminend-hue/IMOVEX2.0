@@ -33,6 +33,17 @@ import { supabase } from '../supabase.ts';
 
 export type UserRole = 'tenant' | 'agency' | 'admin';
 
+export interface TenantAccount {
+  id: string;
+  email: string | null;
+  fullName: string;
+  phone: string | null;
+  provider: string;
+  loginCount: number;
+  firstLoginAt: string;
+  lastLoginAt: string;
+}
+
 export interface TenantProfile {
   fullName: string;
   phone: string;
@@ -64,6 +75,7 @@ interface AppContextType {
   loginAdminWithGoogle: () => Promise<boolean>;
   logoutAdmin: () => void;
   refreshAdminOverview: () => Promise<void>;
+  listTenantAccounts: () => Promise<{ success: boolean; tenants?: TenantAccount[]; code?: string }>;
   trackSiteVisit: (path: string, listingId?: string) => Promise<void>;
   getAnalyticsReport: () => Promise<any>;
 
@@ -116,6 +128,7 @@ const STORAGE_KEY_TENANT = 'imovex_tenant_profile_v2';
 const STORAGE_KEY_ADMIN_SESSION = 'imovex_admin_session_v1';
 const STORAGE_KEY_AGENCY_SESSION = 'imovex_agency_session_v1';
 const STORAGE_KEY_AGENCY_TOKEN = 'imovex_agency_token_v1';
+const STORAGE_KEY_ADMIN_TOKEN = 'imovex_admin_token_v1';
 const DEMO_MODE = import.meta.env.DEV;
 
 function normalizeListings(raw: any[]): Listing[] {
@@ -160,10 +173,14 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   const [currentUser, setCurrentUser] = useState<User | null>(null);
   const [isCredentialAdmin, setIsCredentialAdmin] = useState<boolean>(() => {
     try {
-      return (
+      const hasFlag =
         sessionStorage.getItem(STORAGE_KEY_ADMIN_SESSION) === 'true' ||
-        localStorage.getItem(STORAGE_KEY_ADMIN_SESSION) === 'true'
+        localStorage.getItem(STORAGE_KEY_ADMIN_SESSION) === 'true';
+      const hasTok = Boolean(
+        sessionStorage.getItem(STORAGE_KEY_ADMIN_TOKEN) ||
+        localStorage.getItem(STORAGE_KEY_ADMIN_TOKEN)
       );
+      return hasFlag && hasTok;
     } catch {
       return false;
     }
@@ -211,6 +228,14 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     }
     return null;
   });
+  const [adminToken, setAdminToken] = useState<string | null>(() => {
+    try {
+      return sessionStorage.getItem(STORAGE_KEY_ADMIN_TOKEN) || localStorage.getItem(STORAGE_KEY_ADMIN_TOKEN);
+    } catch {
+      return null;
+    }
+  });
+
   const [agencyToken, setAgencyToken] = useState<string | null>(() => {
     try {
       return sessionStorage.getItem(STORAGE_KEY_AGENCY_TOKEN) || localStorage.getItem(STORAGE_KEY_AGENCY_TOKEN);
@@ -245,6 +270,24 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       return null;
     }
   });
+
+  // Synchroniser automatiquement un client déjà connecté dans le navigateur vers Supabase
+  useEffect(() => {
+    if (!tenantProfile?.fullName) return;
+    const syncKey = `imovex_tenant_synced_${tenantProfile.email || tenantProfile.phone || ''}`;
+    try {
+      if (sessionStorage.getItem(syncKey) === '1') return;
+      sessionStorage.setItem(syncKey, '1');
+    } catch {
+      // ignore
+    }
+    void supabase.rpc('register_tenant_login', {
+      p_full_name: tenantProfile.fullName,
+      p_phone: tenantProfile.phone || null,
+      p_email: tenantProfile.email || null,
+      p_provider: 'direct',
+    });
+  }, [tenantProfile]);
 
   const [neighborhoods, setNeighborhoods] = useState<Neighborhood[]>(() => {
     try {
@@ -438,6 +481,12 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     } catch {
       // ignore
     }
+    void supabase.rpc('register_tenant_login', {
+      p_full_name: fullProfile.fullName,
+      p_phone: fullProfile.phone,
+      p_email: fullProfile.email || null,
+      p_provider: 'direct',
+    });
   };
 
   const loginTenantWithGoogle = async (): Promise<boolean> => {
@@ -457,6 +506,12 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         } catch {
           // ignore
         }
+        void supabase.rpc('register_tenant_login', {
+          p_full_name: fullProfile.fullName,
+          p_phone: fullProfile.phone,
+          p_email: fullProfile.email || null,
+          p_provider: 'google',
+        });
         return true;
       }
       return false;
@@ -477,49 +532,23 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
 
   // Direct Admin Auth Logic for /admin link
   const loginAdminWithCredentials = async (username: string, pass: string): Promise<boolean> => {
-    const rawUser = String(username || '').trim();
-    const rawPass = String(pass || '').trim();
-    const cleanUser = rawUser.replace(/[\s\-_+.]/g, '').toLowerCase();
-    const cleanPass = rawPass.replace(/[\s\-_]/g, '').trim();
-
-    const isRecognizedUser = 
-      cleanUser === '2212429193' ||
-      cleanUser === '2429193' ||
-      cleanUser === '221242' ||
-      cleanUser === 'admin' ||
-      cleanUser === 'imovex' ||
-      cleanUser === 'laminend' ||
-      cleanUser === 'laminend2462' ||
-      cleanUser === 'laminend2462@gmail.com' ||
-      cleanUser === 'laminend2462gmailcom' ||
-      cleanUser === 'lmsite.creator@gmail.com' ||
-      cleanUser === 'lmsitecreatorgmailcom' ||
-      rawUser.toLowerCase().includes('laminend') ||
-      rawUser.toLowerCase() === 'admin' ||
-      rawUser === '2212429193';
-
-    const isRecognizedPass =
-      cleanPass === '221242' ||
-      cleanPass === '2212429193' ||
-      rawPass === '221242' ||
-      rawPass === 'Pass123456!' ||
-      rawPass.toLowerCase() === 'admin' ||
-      rawPass.toLowerCase() === 'imovex';
-
-    // Support flexible format or entering 221242 anywhere
-    const isDirectMatch = 
-      (isRecognizedUser && isRecognizedPass) ||
-      (rawUser === '221242' && rawPass === '2212429193') ||
-      (rawUser === '2212429193' && rawPass === '2212429193') ||
-      (rawUser === '221242' && rawPass === '221242') ||
-      (cleanPass === '221242' && cleanUser.length >= 3);
-
-    if (isDirectMatch) {
+    try {
+      const { data, error } = await supabase.rpc('admin_login', {
+        p_username: String(username || ''),
+        p_password: String(pass || ''),
+      });
+      if (error || !data?.success || !data?.token) {
+        return false;
+      }
+      const token = String(data.token);
+      setAdminToken(token);
       setIsCredentialAdmin(true);
       setCurrentRoleState('admin');
       try {
         sessionStorage.setItem(STORAGE_KEY_ADMIN_SESSION, 'true');
         localStorage.setItem(STORAGE_KEY_ADMIN_SESSION, 'true');
+        sessionStorage.setItem(STORAGE_KEY_ADMIN_TOKEN, token);
+        localStorage.setItem(STORAGE_KEY_ADMIN_TOKEN, token);
       } catch {
         // ignore
       }
@@ -527,9 +556,22 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         applyAdminOverview(overview);
       });
       return true;
+    } catch {
+      return false;
     }
-    return false;
   };
+
+  const listTenantAccounts = useCallback(async (): Promise<{ success: boolean; tenants?: TenantAccount[]; code?: string }> => {
+    if (!adminToken) return { success: false, code: 'ADMIN_SESSION_REQUIRED' };
+    try {
+      const { data, error } = await supabase.rpc('admin_list_tenants', { p_token: adminToken });
+      if (error || !data) return { success: false, code: 'ERROR' };
+      if (!data.success) return { success: false, code: data.code || 'ERROR' };
+      return { success: true, tenants: Array.isArray(data.tenants) ? data.tenants : [] };
+    } catch {
+      return { success: false, code: 'ERROR' };
+    }
+  }, [adminToken]);
 
   const loginAdminWithGoogle = async (): Promise<boolean> => {
     try {
@@ -552,9 +594,12 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
 
   const logoutAdmin = () => {
     setIsCredentialAdmin(false);
+    setAdminToken(null);
     try {
       sessionStorage.removeItem(STORAGE_KEY_ADMIN_SESSION);
       localStorage.removeItem(STORAGE_KEY_ADMIN_SESSION);
+      sessionStorage.removeItem(STORAGE_KEY_ADMIN_TOKEN);
+      localStorage.removeItem(STORAGE_KEY_ADMIN_TOKEN);
     } catch {
       // ignore
     }
@@ -1192,6 +1237,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         loginAdminWithGoogle,
         logoutAdmin,
         refreshAdminOverview,
+        listTenantAccounts,
         trackSiteVisit,
         getAnalyticsReport,
         isAgencyAuthenticated,

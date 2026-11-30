@@ -7,7 +7,7 @@ import {
   BarChart3, TrendingUp, Download, Users
 } from 'lucide-react';
 import { Agency, Listing, RentalRequest, RequestStatus } from '../../types/database.ts';
-import { useApp } from '../../lib/store/appStore.tsx';
+import { useApp, TenantAccount } from '../../lib/store/appStore.tsx';
 import { supabase } from '../../lib/supabase.ts';
 import { formatFCFA, formatDateFR } from '../../lib/utils/formatters.ts';
 import { ImovexLogo } from '../common/ImovexLogo.tsx';
@@ -23,10 +23,11 @@ export const AdminDashboardView: React.FC<AdminDashboardViewProps> = ({ onNaviga
     neighborhoods, toggleNeighborhoodStatus, adminEmail,
     isAdminAuthenticated, loginAdminWithCredentials, loginAdminWithGoogle, logoutAdmin,
     refreshAdminOverview,
-    getAnalyticsReport
+    getAnalyticsReport,
+    listTenantAccounts
   } = useApp();
 
-  const [activeTab, setActiveTab] = useState<'requests' | 'agencies' | 'listings' | 'neighborhoods' | 'ai_sentinel' | 'analytics'>('requests');
+  const [activeTab, setActiveTab] = useState<'requests' | 'agencies' | 'listings' | 'neighborhoods' | 'ai_sentinel' | 'analytics' | 'clients'>('requests');
   const [requestStatusFilter, setRequestStatusFilter] = useState<string>('all');
   const [selectedAgencyFilter, setSelectedAgencyFilter] = useState<string>('all');
   const [resendingId, setResendingId] = useState<string | null>(null);
@@ -35,10 +36,16 @@ export const AdminDashboardView: React.FC<AdminDashboardViewProps> = ({ onNaviga
   const [analyticsReport, setAnalyticsReport] = useState<any>(null);
   const [analyticsPeriod, setAnalyticsPeriod] = useState<'week' | 'month'>('week');
   const [isLoadingAnalytics, setIsLoadingAnalytics] = useState(false);
+  const [tenants, setTenants] = useState<TenantAccount[]>([]);
+  const [tenantsLoading, setTenantsLoading] = useState(false);
+  const [tenantsError, setTenantsError] = useState<string | null>(null);
+  const [tenantSearch, setTenantSearch] = useState('');
+  const [copiedEmails, setCopiedEmails] = useState(false);
   // Synchronisation et actualisation continue des données administratives
   useEffect(() => {
     if (isAdminAuthenticated && refreshAdminOverview) {
       void refreshAdminOverview();
+      void loadTenants();
       const interval = setInterval(() => {
         void refreshAdminOverview();
       }, 6000);
@@ -172,6 +179,22 @@ export const AdminDashboardView: React.FC<AdminDashboardViewProps> = ({ onNaviga
     navigator.clipboard?.writeText(directAdminUrl);
     setCopiedDirectLink(true);
     setTimeout(() => setCopiedDirectLink(false), 2500);
+  };
+
+  // Charger la liste des clients connectés (réservé à l'administrateur)
+  const loadTenants = async () => {
+    setTenantsLoading(true);
+    setTenantsError(null);
+    const res = await listTenantAccounts();
+    if (res.success) {
+      setTenants(res.tenants || []);
+    } else if (res.code === 'ADMIN_SESSION_REQUIRED') {
+      setTenants([]);
+      setTenantsError("Session administrateur sécurisée requise : déconnectez-vous puis reconnectez-vous avec votre identifiant et votre mot de passe pour afficher les emails des clients.");
+    } else {
+      setTenantsError('Impossible de charger la liste des clients pour le moment.');
+    }
+    setTenantsLoading(false);
   };
 
   // Load analytics report
@@ -597,6 +620,21 @@ export const AdminDashboardView: React.FC<AdminDashboardViewProps> = ({ onNaviga
             <span>Demandes locataires</span>
             <span className="bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 px-2 py-0.5 rounded-full text-[10px]">
               {requests.length}
+            </span>
+          </button>
+
+          <button
+            onClick={() => { setActiveTab('clients'); void loadTenants(); }}
+            className={`pb-3 text-xs font-bold uppercase tracking-wider border-b-2 transition-all cursor-pointer flex items-center gap-2 ${
+              activeTab === 'clients'
+                ? 'border-emerald-600 text-emerald-700 dark:text-emerald-400'
+                : 'border-transparent text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200'
+            }`}
+          >
+            <Mail className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
+            <span>Clients connectés (Emails)</span>
+            <span className="bg-emerald-100 dark:bg-emerald-950/80 text-emerald-800 dark:text-emerald-300 px-2 py-0.5 rounded-full text-[10px] font-extrabold">
+              {tenants.length}
             </span>
           </button>
 
@@ -1332,6 +1370,148 @@ export const AdminDashboardView: React.FC<AdminDashboardViewProps> = ({ onNaviga
                             <td className="px-4 py-2.5 font-semibold text-slate-800 dark:text-slate-200 tabular-nums">{formatFCFA(l.monthlyRent, true)}</td>
                             <td className="px-4 py-2.5 font-extrabold text-emerald-700 dark:text-emerald-400 tabular-nums">{l.periodViews}</td>
                             <td className="px-4 py-2.5 font-semibold text-slate-700 dark:text-slate-300 tabular-nums">{l.totalViews}</td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                </>
+              )}
+            </div>
+          </div>
+        );
+      })()}
+
+      {/* ONGLET CLIENTS CONNECTÉS (visible uniquement par l'administrateur) */}
+      {activeTab === 'clients' && (() => {
+        const q = tenantSearch.trim().toLowerCase();
+        const filtered = tenants.filter((t) =>
+          !q ||
+          (t.email || '').toLowerCase().includes(q) ||
+          t.fullName.toLowerCase().includes(q) ||
+          (t.phone || '').includes(q)
+        );
+        const emails = filtered.map((t) => t.email).filter(Boolean) as string[];
+
+        return (
+          <div className="mt-6 space-y-4">
+            <div className="bg-white dark:bg-slate-900 p-4 sm:p-5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+              <div>
+                <h3 className="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white flex items-center gap-2">
+                  <Users className="w-5 h-5 text-emerald-600 shrink-0" />
+                  <span>Clients connectés ({tenants.length})</span>
+                </h3>
+                <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+                  Adresses email des clients qui se sont connectés au site. Données confidentielles, visibles uniquement par l'administrateur.
+                </p>
+              </div>
+              <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 w-full lg:w-auto">
+                <input
+                  type="search"
+                  value={tenantSearch}
+                  onChange={(e) => setTenantSearch(e.target.value)}
+                  placeholder="Rechercher email, nom ou téléphone"
+                  className="px-3 py-2 text-xs rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:ring-2 focus:ring-emerald-500 outline-none sm:w-64"
+                />
+                <button
+                  type="button"
+                  disabled={emails.length === 0}
+                  onClick={() => {
+                    navigator.clipboard?.writeText(emails.join(', '));
+                    setCopiedEmails(true);
+                    setTimeout(() => setCopiedEmails(false), 2500);
+                  }}
+                  className="inline-flex items-center justify-center gap-1.5 px-3 py-2 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-750 rounded-xl text-xs font-bold transition-colors cursor-pointer disabled:opacity-50"
+                >
+                  {copiedEmails ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Mail className="w-3.5 h-3.5 text-emerald-600" />}
+                  <span>{copiedEmails ? 'Emails copiés !' : 'Copier les emails'}</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => void loadTenants()}
+                  disabled={tenantsLoading}
+                  className="inline-flex items-center justify-center gap-1.5 px-3 py-2 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-750 rounded-xl text-xs font-bold transition-colors cursor-pointer disabled:opacity-50"
+                >
+                  <RefreshCw className={`w-3.5 h-3.5 text-emerald-600 ${tenantsLoading ? 'animate-spin' : ''}`} />
+                  <span>Actualiser</span>
+                </button>
+              </div>
+            </div>
+
+            {tenantsError && (
+              <div className="p-3.5 bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800 text-amber-900 dark:text-amber-200 rounded-xl text-xs flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div className="flex items-start gap-2">
+                  <AlertCircle className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
+                  <span>{tenantsError}</span>
+                </div>
+                <button
+                  type="button"
+                  onClick={logoutAdmin}
+                  className="px-3 py-1.5 bg-amber-600 hover:bg-amber-700 text-white font-bold text-xs rounded-lg shrink-0 cursor-pointer"
+                >
+                  Se reconnecter
+                </button>
+              </div>
+            )}
+
+            <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 overflow-hidden shadow-xs">
+              {filtered.length === 0 && !tenantsError ? (
+                <div className="p-8 text-center text-xs text-slate-400">
+                  {tenantsLoading ? 'Chargement…' : 'Aucun client connecté pour le moment.'}
+                </div>
+              ) : (
+                <>
+                  {/* Cartes mobiles & tablettes */}
+                  <div className="md:hidden divide-y divide-slate-100 dark:divide-slate-800">
+                    {filtered.map((t) => (
+                      <div key={t.id} className="p-4 space-y-1">
+                        {t.email ? (
+                          <a href={`mailto:${t.email}`} className="text-sm font-bold text-emerald-700 dark:text-emerald-400 hover:underline break-all block">
+                            {t.email}
+                          </a>
+                        ) : (
+                          <div className="text-sm font-bold text-slate-400">Email non renseigné</div>
+                        )}
+                        <div className="text-xs text-slate-600 dark:text-slate-300">{t.fullName}{t.phone ? ` · ${t.phone}` : ''}</div>
+                        <div className="text-[11px] text-slate-400">
+                          {t.provider === 'google' ? 'Google' : t.provider === 'demande_visite' ? 'Demande de visite' : 'Espace client'} · {t.loginCount} connexion{t.loginCount > 1 ? 's' : ''} · dernière : {formatDateFR(t.lastLoginAt)}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+
+                  {/* Tableau desktop */}
+                  <div className="hidden md:block overflow-x-auto">
+                    <table className="min-w-full text-xs">
+                      <thead>
+                        <tr className="bg-slate-50 dark:bg-slate-800/70 text-slate-500 dark:text-slate-400 text-left uppercase tracking-wider text-[10px]">
+                          <th className="px-4 py-2.5 font-bold">Adresse Email du Client</th>
+                          <th className="px-4 py-2.5 font-bold">Nom complet</th>
+                          <th className="px-4 py-2.5 font-bold">Téléphone</th>
+                          <th className="px-4 py-2.5 font-bold">Source</th>
+                          <th className="px-4 py-2.5 font-bold">Connexions</th>
+                          <th className="px-4 py-2.5 font-bold">Dernière activité</th>
+                        </tr>
+                      </thead>
+                      <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+                        {filtered.map((t) => (
+                          <tr key={t.id} className="hover:bg-slate-50/70 dark:hover:bg-slate-800/40">
+                            <td className="px-4 py-2.5 font-semibold text-emerald-700 dark:text-emerald-400">
+                              {t.email ? (
+                                <a href={`mailto:${t.email}`} className="hover:underline">
+                                  {t.email}
+                                </a>
+                              ) : (
+                                <span className="text-slate-400">—</span>
+                              )}
+                            </td>
+                            <td className="px-4 py-2.5 font-semibold text-slate-800 dark:text-slate-200">{t.fullName}</td>
+                            <td className="px-4 py-2.5 font-mono text-slate-600 dark:text-slate-300">{t.phone || '—'}</td>
+                            <td className="px-4 py-2.5 text-slate-600 dark:text-slate-300">
+                              {t.provider === 'google' ? 'Google' : t.provider === 'demande_visite' ? 'Demande de visite' : 'Espace client'}
+                            </td>
+                            <td className="px-4 py-2.5 tabular-nums text-slate-700 dark:text-slate-300">{t.loginCount}</td>
+                            <td className="px-4 py-2.5 text-slate-600 dark:text-slate-300 whitespace-nowrap">{formatDateFR(t.lastLoginAt)}</td>
                           </tr>
                         ))}
                       </tbody>

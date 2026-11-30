@@ -50,10 +50,16 @@ export const TenantAuthModal: React.FC<TenantAuthModalProps> = ({
       return;
     }
 
+    const cleanEmail = email.trim().toLowerCase();
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(cleanEmail)) {
+      setErrorMsg('Veuillez saisir une adresse email valide pour vous connecter.');
+      return;
+    }
+
     loginTenantDirect({
       fullName: fullName.trim(),
       phone: phone.trim(),
-      email: email.trim() || undefined,
+      email: cleanEmail,
     });
   };
 
@@ -296,12 +302,13 @@ export const TenantAuthModal: React.FC<TenantAuthModalProps> = ({
 
                 <div>
                   <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
-                    {t('tenantEmailLabel')}
+                    {t('tenantEmailLabel')} <span className="text-emerald-600">*</span>
                   </label>
                   <div className="relative">
                     <Mail className={`w-4 h-4 text-slate-400 absolute top-1/2 -translate-y-1/2 ${isRTL ? 'right-3' : 'left-3'}`} />
                     <input
                       type="email"
+                      required
                       placeholder="votre.email@exemple.sn"
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
