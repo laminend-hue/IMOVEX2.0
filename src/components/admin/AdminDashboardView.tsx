@@ -4,13 +4,14 @@ import {
   Mail, Phone, Calendar, Building, Eye, EyeOff, Clock, Check, 
   MapPin, SlidersHorizontal, Trash2, Send, Link2,
   Activity, Cpu, CheckCircle2, ShieldCheck, Server, Sparkles,
-  BarChart3, TrendingUp, Download, Users
+  BarChart3, TrendingUp, Download, Users, Smartphone
 } from 'lucide-react';
 import { Agency, Listing, RentalRequest, RequestStatus } from '../../types/database.ts';
 import { useApp, TenantAccount } from '../../lib/store/appStore.tsx';
 import { supabase } from '../../lib/supabase.ts';
 import { formatFCFA, formatDateFR } from '../../lib/utils/formatters.ts';
 import { ImovexLogo } from '../common/ImovexLogo.tsx';
+import { getWavePaymentLink, WAVE_RECIPIENT_DISPLAY, WAVE_PARTNER_AMOUNT_FCFA } from '../agency/WavePaymentModal.tsx';
 
 interface AdminDashboardViewProps {
   onNavigate?: (view: string) => void;
@@ -27,7 +28,7 @@ export const AdminDashboardView: React.FC<AdminDashboardViewProps> = ({ onNaviga
     listTenantAccounts
   } = useApp();
 
-  const [activeTab, setActiveTab] = useState<'requests' | 'agencies' | 'listings' | 'neighborhoods' | 'ai_sentinel' | 'analytics' | 'clients'>('requests');
+  const [activeTab, setActiveTab] = useState<'requests' | 'agencies' | 'payments' | 'listings' | 'neighborhoods' | 'ai_sentinel' | 'analytics' | 'clients'>('requests');
   const [requestStatusFilter, setRequestStatusFilter] = useState<string>('all');
   const [selectedAgencyFilter, setSelectedAgencyFilter] = useState<string>('all');
   const [resendingId, setResendingId] = useState<string | null>(null);
@@ -41,11 +42,50 @@ export const AdminDashboardView: React.FC<AdminDashboardViewProps> = ({ onNaviga
   const [tenantsError, setTenantsError] = useState<string | null>(null);
   const [tenantSearch, setTenantSearch] = useState('');
   const [copiedEmails, setCopiedEmails] = useState(false);
+  const [partnerPayments, setPartnerPayments] = useState<any[]>([]);
+  const [paymentsLoading, setPaymentsLoading] = useState(false);
+  const [copiedWaveLink, setCopiedWaveLink] = useState(false);
+
+  const loadPartnerPayments = async () => {
+    if (!adminToken) return;
+    setPaymentsLoading(true);
+    try {
+      const { data } = await supabase.rpc('admin_list_partner_payments', { p_token: adminToken });
+      if (data?.success && Array.isArray(data.payments)) {
+        setPartnerPayments(data.payments);
+      }
+    } finally {
+      setPaymentsLoading(false);
+    }
+  };
+
+  const handleReviewWavePayment = async (paymentId: string, status: 'valide' | 'refuse') => {
+    if (!adminToken) return;
+    const { data } = await supabase.rpc('admin_review_partner_payment', {
+      p_token: adminToken,
+      p_payment_id: paymentId,
+      p_status: status,
+      p_admin_note: null,
+      p_approve_agency: status === 'valide',
+    });
+    if (data?.success) {
+      setToastMessage({
+        text: status === 'valide'
+          ? 'Paiement Wave validé et agence partenaire activée !'
+          : 'Paiement Wave refusé.',
+        type: 'success',
+      });
+      setTimeout(() => setToastMessage(null), 3500);
+      await Promise.all([loadPartnerPayments(), refreshAdminOverview()]);
+    }
+  };
+
   // Synchronisation et actualisation continue des données administratives
   useEffect(() => {
     if (isAdminAuthenticated && refreshAdminOverview) {
       void refreshAdminOverview();
       void loadTenants();
+      void loadPartnerPayments();
       const interval = setInterval(() => {
         void refreshAdminOverview();
       }, 6000);
@@ -619,6 +659,23 @@ export const AdminDashboardView: React.FC<AdminDashboardViewProps> = ({ onNaviga
           </button>
 
           <button
+            onClick={() => { setActiveTab('payments'); void loadPartnerPayments(); }}
+            className={`pb-3 text-xs font-bold uppercase tracking-wider border-b-2 transition-all cursor-pointer flex items-center gap-2 ${
+              activeTab === 'payments'
+                ? 'border-sky-600 text-sky-700 dark:text-sky-400'
+                : 'border-transparent text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200'
+            }`}
+          >
+            <Smartphone className="w-3.5 h-3.5 text-sky-600 dark:text-sky-400" />
+            <span>Paiements Wave</span>
+            {partnerPayments.filter((p) => p.status === 'en_attente').length > 0 && (
+              <span className="bg-sky-100 dark:bg-sky-950/80 text-sky-800 dark:text-sky-300 px-2 py-0.5 rounded-full text-[10px] font-extrabold">
+                {partnerPayments.filter((p) => p.status === 'en_attente').length} à vérifier
+              </span>
+            )}
+          </button>
+
+          <button
             onClick={() => setActiveTab('listings')}
             className={`pb-3 text-xs font-bold uppercase tracking-wider border-b-2 transition-all cursor-pointer flex items-center gap-2 ${
               activeTab === 'listings'
@@ -999,6 +1056,107 @@ export const AdminDashboardView: React.FC<AdminDashboardViewProps> = ({ onNaviga
       })()}
 
       {/* 3. ONGLET ANNONCES */}
+      {activeTab === 'payments' && (
+        <div className="mt-6 space-y-5">
+          <div className="bg-gradient-to-r from-sky-50 to-cyan-50 dark:from-sky-950/40 dark:to-cyan-950/40 border border-sky-200 dark:border-sky-800/60 rounded-2xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <div className="text-xs font-bold uppercase tracking-wider text-sky-700 dark:text-sky-300 flex items-center gap-2">
+                <Smartphone className="w-4 h-4" />
+                <span>Lien de paiement partenaire Wave — {WAVE_PARTNER_AMOUNT_FCFA.toLocaleString('fr-FR')} FCFA</span>
+              </div>
+              <p className="text-xs text-slate-600 dark:text-slate-300 mt-1">
+                Numéro Wave configuré : <strong className="font-mono">{WAVE_RECIPIENT_DISPLAY}</strong> · Partagez ce lien direct aux agences pour un paiement et une activation accélérés :
+              </p>
+              <code className="inline-block mt-1.5 text-[11px] font-mono bg-white dark:bg-slate-900 px-2.5 py-1 rounded-lg border border-sky-200 dark:border-sky-800 text-sky-800 dark:text-sky-200">
+                {getWavePaymentLink()}
+              </code>
+            </div>
+            <div className="flex items-center gap-2 shrink-0">
+              <button
+                type="button"
+                onClick={() => {
+                  navigator.clipboard?.writeText(getWavePaymentLink());
+                  setCopiedWaveLink(true);
+                  setTimeout(() => setCopiedWaveLink(false), 2500);
+                }}
+                className="px-3.5 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold shadow-xs transition-colors cursor-pointer inline-flex items-center gap-1.5"
+              >
+                {copiedWaveLink ? <Check className="w-3.5 h-3.5" /> : <Link2 className="w-3.5 h-3.5" />}
+                <span>{copiedWaveLink ? 'Lien Wave copié !' : 'Copier le lien Wave'}</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => void loadPartnerPayments()}
+                disabled={paymentsLoading}
+                className="px-3 py-2 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-50 cursor-pointer"
+              >
+                <RefreshCw className={`w-3.5 h-3.5 ${paymentsLoading ? 'animate-spin' : ''}`} />
+              </button>
+            </div>
+          </div>
+
+          {partnerPayments.length === 0 ? (
+            <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-8 text-center text-xs text-slate-500">
+              Aucun paiement Wave déclaré pour le moment.
+            </div>
+          ) : (
+            <div className="space-y-3">
+              {partnerPayments.map((p) => (
+                <div
+                  key={p.id}
+                  className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4 shadow-2xs"
+                >
+                  <div className="space-y-1">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span className="text-sm font-extrabold text-slate-900 dark:text-white">{p.agencyName}</span>
+                      <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold uppercase ${
+                        p.status === 'valide'
+                          ? 'bg-emerald-100 text-emerald-800'
+                          : p.status === 'refuse'
+                          ? 'bg-rose-100 text-rose-800'
+                          : 'bg-sky-100 text-sky-800'
+                      }`}>
+                        {p.status === 'valide' ? 'Validé' : p.status === 'refuse' ? 'Refusé' : 'En attente de vérification'}
+                      </span>
+                      <span className="text-xs font-black text-emerald-700 dark:text-emerald-400">
+                        {formatFCFA(p.amountFcfa)}
+                      </span>
+                    </div>
+                    <div className="text-xs text-slate-600 dark:text-slate-300 flex flex-wrap gap-x-4 gap-y-1">
+                      <span>Expéditeur Wave : <strong className="font-mono">{p.senderPhone}</strong></span>
+                      <span>ID Transaction : <strong className="font-mono text-sky-700 dark:text-sky-300">{p.waveTransactionId}</strong></span>
+                      <span>Réf : <strong className="font-mono">{p.paymentReference}</strong></span>
+                      <span>Date : {formatDateFR(p.createdAt)}</span>
+                    </div>
+                  </div>
+
+                  {p.status === 'en_attente' && (
+                    <div className="flex flex-wrap items-center gap-2 shrink-0">
+                      <button
+                        type="button"
+                        onClick={() => void handleReviewWavePayment(p.id, 'valide')}
+                        className="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold cursor-pointer inline-flex items-center gap-1.5"
+                      >
+                        <CheckCircle className="w-3.5 h-3.5" />
+                        <span>Valider paiement + Activer l&apos;agence</span>
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => void handleReviewWavePayment(p.id, 'refuse')}
+                        className="px-3 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-700 text-xs font-bold cursor-pointer inline-flex items-center gap-1.5"
+                      >
+                        <XCircle className="w-3.5 h-3.5" />
+                        <span>Refuser</span>
+                      </button>
+                    </div>
+                  )}
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+      )}
+
       {activeTab === 'listings' && (
         <div className="mt-6 space-y-4">
           <div className="bg-white rounded-xl border border-slate-200 overflow-hidden shadow-xs">
