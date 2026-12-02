@@ -41,3 +41,15 @@ export function sanitizeEmail(email: string | undefined | null): string {
   }
   return escapeHtml(trimmed);
 }
+
+/**
+ * Validates image URLs to block javascript:, vbscript:, data:text/html, and insecure schemes
+ */
+const SAFE_IMAGE_URL_REGEX = /^(https:\/\/[^\s"'<>]+|\/assets\/[^\s"'<>]+|\/uploads\/[^\s"'<>]+|data:image\/(jpeg|jpg|png|webp);base64,[A-Za-z0-9+/=]+)$/i;
+
+export function sanitizeImageUrl(url: string | undefined | null): string {
+  if (!url || typeof url !== 'string') return '';
+  const trimmed = url.trim();
+  if (!trimmed || trimmed.length > 8_000_000) return '';
+  return SAFE_IMAGE_URL_REGEX.test(trimmed) ? trimmed : '';
+}

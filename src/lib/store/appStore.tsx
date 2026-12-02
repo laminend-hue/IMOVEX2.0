@@ -18,6 +18,7 @@ import { Agency, Listing, ListingPhoto, ListingStatus, Neighborhood, RentalReque
 import { INITIAL_AGENCIES, INITIAL_LISTINGS, INITIAL_NEIGHBORHOODS } from '../data/initialData.ts';
 import { generateListingSlug } from '../utils/slugify.ts';
 import { validateRentalRequest } from '../utils/validation.ts';
+import { sanitizeImageUrl } from '../utils/sanitize.ts';
 import {
   db,
   auth,
@@ -73,7 +74,8 @@ interface AppContextType {
 
   // Direct Admin Portal Auth
   isAdminAuthenticated: boolean;
-  loginAdminWithCredentials: (username: string, password: string) => Promise<boolean>;
+  adminToken: string | null;
+  loginAdminWithCredentials: (username: string, password: string) => Promise<boolean | { success: boolean; error?: string }>;
   loginAdminWithGoogle: () => Promise<boolean>;
   logoutAdmin: () => void;
   refreshAdminOverview: () => Promise<void>;
@@ -140,21 +142,25 @@ function normalizeListings(raw: any[]): Listing[] {
     const photos: ListingPhoto[] = rawPhotos
       .map((p: any, idx: number) => {
         if (typeof p === 'string') {
+          const safeUrl = sanitizeImageUrl(p);
+          if (!safeUrl) return null;
           return {
             id: `${item.id || 'listing'}-p-${idx}`,
             listingId: item.id || '',
-            storagePath: p,
-            publicUrl: p,
+            storagePath: safeUrl,
+            publicUrl: safeUrl,
             position: idx + 1,
             isPrimary: idx === 0,
           };
         }
         if (p && typeof p === 'object' && p.publicUrl) {
+          const safeUrl = sanitizeImageUrl(p.publicUrl);
+          if (!safeUrl) return null;
           return {
             id: p.id || `${item.id || 'listing'}-p-${idx}`,
             listingId: p.listingId || item.id || '',
-            storagePath: p.storagePath || p.publicUrl,
-            publicUrl: p.publicUrl,
+            storagePath: sanitizeImageUrl(p.storagePath) || safeUrl,
+            publicUrl: safeUrl,
             position: p.position ?? idx + 1,
             isPrimary: typeof p.isPrimary === 'boolean' ? p.isPrimary : idx === 0,
           };
@@ -173,6 +179,13 @@ function normalizeListings(raw: any[]): Listing[] {
 
 export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [currentUser, setCurrentUser] = useState<User | null>(null);
+  const [adminToken, setAdminToken] = useState<string | null>(() => {
+    try {
+      return sessionStorage.getItem(STORAGE_KEY_ADMIN_TOKEN) || localStorage.getItem(STORAGE_KEY_ADMIN_TOKEN);
+    } catch {
+      return null;
+    }
+  });
   const [isCredentialAdmin, setIsCredentialAdmin] = useState<boolean>(() => {
     try {
       const hasFlag =
@@ -188,10 +201,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     }
   });
 
-  const isAdminAuthenticated = Boolean(
-    isCredentialAdmin ||
-    (currentUser?.emailVerified && (currentUser.email === ADMIN_EMAIL || currentUser.email === 'lmsite.creator@gmail.com'))
-  );
+  const isAdminAuthenticated = Boolean(isCredentialAdmin && adminToken);
   const [savedAgencySession, setSavedAgencySession] = useState<Agency | null>(() => {
     try {
       const saved = sessionStorage.getItem(STORAGE_KEY_AGENCY_SESSION) || localStorage.getItem(STORAGE_KEY_AGENCY_SESSION);
@@ -230,14 +240,6 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     }
     return null;
   });
-  const [adminToken, setAdminToken] = useState<string | null>(() => {
-    try {
-      return sessionStorage.getItem(STORAGE_KEY_ADMIN_TOKEN) || localStorage.getItem(STORAGE_KEY_ADMIN_TOKEN);
-    } catch {
-      return null;
-    }
-  });
-
   const [agencyToken, setAgencyToken] = useState<string | null>(() => {
     try {
       return sessionStorage.getItem(STORAGE_KEY_AGENCY_TOKEN) || localStorage.getItem(STORAGE_KEY_AGENCY_TOKEN);
@@ -245,6 +247,22 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       return null;
     }
   });
+
+  // Efface toute session administrateur locale (jeton expiré, révoqué ou déconnexion)
+  const clearAdminLocalSession = useCallback(() => {
+    setIsCredentialAdmin(false);
+    setAdminToken(null);
+    setRequests([]);
+    setCurrentRoleState((prev) => (prev === 'admin' ? 'tenant' : prev));
+    try {
+      sessionStorage.removeItem(STORAGE_KEY_ADMIN_SESSION);
+      localStorage.removeItem(STORAGE_KEY_ADMIN_SESSION);
+      sessionStorage.removeItem(STORAGE_KEY_ADMIN_TOKEN);
+      localStorage.removeItem(STORAGE_KEY_ADMIN_TOKEN);
+    } catch {
+      // ignore
+    }
+  }, []);
 
   // Efface toute session agence locale (jeton expiré, compte suspendu, déconnexion)
   const clearAgencyLocalSession = useCallback(() => {
@@ -314,13 +332,12 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
 
   const [requests, setRequests] = useState<RentalRequest[]>([]);
 
-  // Firebase identity controls all privileged views and data access.
+  // Firebase identity controls optional tenant/partner auth; admin requires Supabase server session.
   useEffect(() => {
     const unsubscribe = initAuth(
       async (user) => {
         setCurrentUser(user);
-        const isAdmin = user.emailVerified && (user.email === ADMIN_EMAIL || user.email === 'lmsite.creator@gmail.com');
-        if (isAdmin || isCredentialAdmin) {
+        if (isCredentialAdmin) {
           setCurrentRoleState('admin');
           setActiveAgencyIdState(null);
           return;
@@ -369,24 +386,36 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   }, []);
 
   const refreshAdminOverview = useCallback(async () => {
+    if (!adminToken) {
+      clearAdminLocalSession();
+      return;
+    }
     try {
-      const { data: overview } = await supabase.rpc('get_admin_overview');
+      const { data: overview } = await supabase.rpc('admin_get_overview', { p_token: adminToken });
+      if (overview && !Array.isArray(overview) && overview.code === 'ADMIN_SESSION_REQUIRED') {
+        clearAdminLocalSession();
+        return;
+      }
       applyAdminOverview(overview);
     } catch (err) {
       console.warn('[imovex Supabase] Erreur actualisation admin overview:', err);
     }
-  }, [applyAdminOverview]);
+  }, [adminToken, applyAdminOverview, clearAdminLocalSession]);
 
   const syncWithSupabase = useCallback(async () => {
     setIsFirestoreSyncing(true);
     try {
       let loadedAdminNeighborhoods = false;
-      if (isAdminAuthenticated) {
-        const { data: overview } = await supabase.rpc('get_admin_overview');
-        applyAdminOverview(overview);
-        loadedAdminNeighborhoods = Boolean(
-          overview && Array.isArray(overview.neighborhoods) && overview.neighborhoods.length > 0
-        );
+      if (isAdminAuthenticated && adminToken) {
+        const { data: overview } = await supabase.rpc('admin_get_overview', { p_token: adminToken });
+        if (overview && !Array.isArray(overview) && overview.code === 'ADMIN_SESSION_REQUIRED') {
+          clearAdminLocalSession();
+        } else {
+          applyAdminOverview(overview);
+          loadedAdminNeighborhoods = Boolean(
+            overview && Array.isArray(overview.neighborhoods) && overview.neighborhoods.length > 0
+          );
+        }
       } else if (activeAgencyId && !agencyToken) {
         // Pas de jeton serveur : aucune session agence valide
         clearAgencyLocalSession();
@@ -439,7 +468,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     } finally {
       setIsFirestoreSyncing(false);
     }
-  }, [isAdminAuthenticated, activeAgencyId, agencyToken, applyAdminOverview, clearAgencyLocalSession]);
+  }, [isAdminAuthenticated, adminToken, activeAgencyId, agencyToken, applyAdminOverview, clearAdminLocalSession, clearAgencyLocalSession]);
 
   useEffect(() => {
     syncWithSupabase();
@@ -532,15 +561,21 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     }
   };
 
-  // Direct Admin Auth Logic for /admin link
-  const loginAdminWithCredentials = async (username: string, pass: string): Promise<boolean> => {
+  // Direct Admin Auth Logic for /admin link (server-verified session + bcrypt + anti-brute-force)
+  const loginAdminWithCredentials = async (
+    username: string,
+    pass: string
+  ): Promise<boolean | { success: boolean; error?: string }> => {
     try {
       const { data, error } = await supabase.rpc('admin_login', {
-        p_username: String(username || ''),
+        p_username: String(username || '').trim(),
         p_password: String(pass || ''),
       });
       if (error || !data?.success || !data?.token) {
-        return false;
+        return {
+          success: false,
+          error: data?.error || 'Identifiant ou mot de passe incorrect.',
+        };
       }
       const token = String(data.token);
       setAdminToken(token);
@@ -554,12 +589,12 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       } catch {
         // ignore
       }
-      void supabase.rpc('get_admin_overview').then(({ data: overview }: any) => {
+      void supabase.rpc('admin_get_overview', { p_token: token }).then(({ data: overview }: any) => {
         applyAdminOverview(overview);
       });
       return true;
     } catch {
-      return false;
+      return { success: false, error: 'Erreur lors de la vérification des identifiants.' };
     }
   };
 
@@ -595,16 +630,10 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   };
 
   const logoutAdmin = () => {
-    setIsCredentialAdmin(false);
-    setAdminToken(null);
-    try {
-      sessionStorage.removeItem(STORAGE_KEY_ADMIN_SESSION);
-      localStorage.removeItem(STORAGE_KEY_ADMIN_SESSION);
-      sessionStorage.removeItem(STORAGE_KEY_ADMIN_TOKEN);
-      localStorage.removeItem(STORAGE_KEY_ADMIN_TOKEN);
-    } catch {
-      // ignore
+    if (adminToken) {
+      void supabase.rpc('admin_logout', { p_token: adminToken });
     }
+    clearAdminLocalSession();
     void logoutUser();
   };
 
@@ -723,14 +752,19 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   }, []);
 
   const getAnalyticsReport = useCallback(async () => {
+    if (!adminToken) return null;
     try {
-      const { data, error } = await supabase.rpc('get_analytics_report');
-      if (error) return null;
+      const { data, error } = await supabase.rpc('admin_get_analytics_report', { p_token: adminToken });
+      if (error || !data) return null;
+      if (data.code === 'ADMIN_SESSION_REQUIRED') {
+        clearAdminLocalSession();
+        return null;
+      }
       return data;
     } catch {
       return null;
     }
-  }, []);
+  }, [adminToken, clearAdminLocalSession]);
 
   const incrementListingViews = async (listingId: string) => {
     setListings((prev) =>
@@ -850,28 +884,42 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
 
   const uploadListingPhotos = async (photosList: ListingPhoto[]): Promise<string[]> => {
     const photoUrls: string[] = [];
-    for (let i = 0; i < (photosList || []).length; i++) {
-      const p = photosList[i];
-      if (p.publicUrl.startsWith('data:')) {
+    const safeSlice = (photosList || []).slice(0, 10);
+    for (let i = 0; i < safeSlice.length; i++) {
+      const p = safeSlice[i];
+      const safeInputUrl = sanitizeImageUrl(p.publicUrl);
+      if (!safeInputUrl) continue;
+      if (safeInputUrl.startsWith('data:')) {
         try {
-          const res = await fetch(p.publicUrl);
+          const res = await fetch(safeInputUrl);
           const blob = await res.blob();
-          const fileName = `${Date.now()}-${i}-${Math.random().toString(36).substring(2, 6)}.jpg`;
+          const allowedTypes: Record<string, string> = {
+            'image/jpeg': 'jpg',
+            'image/jpg': 'jpg',
+            'image/png': 'png',
+            'image/webp': 'webp',
+          };
+          const ext = allowedTypes[blob.type] || 'jpg';
+          if (blob.size > 5 * 1024 * 1024 || !allowedTypes[blob.type]) {
+            continue;
+          }
+          const fileName = `${Date.now()}-${i}-${Math.random().toString(36).substring(2, 8)}.${ext}`;
           const { data: upData } = await supabase.storage.from('property-photos').upload(fileName, blob, {
-            contentType: 'image/jpeg',
-            upsert: true,
+            contentType: blob.type || 'image/jpeg',
+            upsert: false,
           });
           if (upData) {
             const { data: urlData } = supabase.storage.from('property-photos').getPublicUrl(fileName);
-            photoUrls.push(urlData.publicUrl);
+            const cleanStored = sanitizeImageUrl(urlData.publicUrl);
+            if (cleanStored) photoUrls.push(cleanStored);
           } else {
-            photoUrls.push(p.publicUrl);
+            photoUrls.push(safeInputUrl);
           }
         } catch {
-          photoUrls.push(p.publicUrl);
+          photoUrls.push(safeInputUrl);
         }
       } else {
-        photoUrls.push(p.publicUrl);
+        photoUrls.push(safeInputUrl);
       }
     }
     return photoUrls;
@@ -1024,13 +1072,18 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       return;
     }
 
+    if (!isAdminAuthenticated || !adminToken) return;
     setListings((prev) => prev.filter((l) => l.id !== id));
-    if (isAdminAuthenticated) {
-      try {
-        await supabase.rpc('admin_delete_listing', { p_listing_id: id });
-      } catch (err) {
-        console.warn('[imovex Supabase] Suppression annonce:', err);
+    try {
+      const { data: res } = await supabase.rpc('admin_remove_listing', {
+        p_token: adminToken,
+        p_listing_id: id,
+      });
+      if (res?.code === 'ADMIN_SESSION_REQUIRED') {
+        clearAdminLocalSession();
       }
+    } catch (err) {
+      console.warn('[imovex Supabase] Suppression annonce:', err);
     }
   };
 
@@ -1051,6 +1104,9 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       }
       return;
     }
+
+    if (!isAdminAuthenticated || !adminToken) return;
+
     setListings((prev) =>
       prev.map((l) =>
         l.id === id
@@ -1066,10 +1122,14 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     );
 
     try {
-      await supabase.rpc('admin_update_listing_status', {
+      const { data: res } = await supabase.rpc('admin_set_listing_status', {
+        p_token: adminToken,
         p_listing_id: id,
         p_status: newStatus,
       });
+      if (res?.code === 'ADMIN_SESSION_REQUIRED') {
+        clearAdminLocalSession();
+      }
     } catch (err) {
       console.warn('[imovex Supabase] Mise à jour statut annonce:', err);
     }
@@ -1125,8 +1185,9 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     return dummyAgency;
   };
 
-  // Admin update agency status via Supabase
+  // Admin update agency status via Supabase (protégé par jeton admin_sessions)
   const updateAgencyStatus = async (agencyId: string, status: 'approved' | 'rejected' | 'suspended' | 'pending', reason?: string) => {
+    if (!isAdminAuthenticated || !adminToken) return;
     setAgencies((prev) =>
       prev.map((a) =>
         a.id === agencyId ? { ...a, status, rejectionReason: reason, updatedAt: new Date().toISOString() } : a
@@ -1134,18 +1195,23 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     );
 
     try {
-      await supabase.rpc('admin_update_agency_status', {
+      const { data: res } = await supabase.rpc('admin_set_agency_status', {
+        p_token: adminToken,
         p_agency_id: agencyId,
         p_status: status,
         p_reason: reason || null,
       });
+      if (res?.code === 'ADMIN_SESSION_REQUIRED') {
+        clearAdminLocalSession();
+      }
     } catch (err) {
       console.warn('[imovex Supabase] Erreur mise à jour agence:', err);
     }
   };
 
-  // Admin update request status via Supabase
+  // Admin update request status via Supabase (protégé par jeton admin_sessions)
   const updateRequestStatus = async (requestId: string, status: RequestStatus) => {
+    if (!isAdminAuthenticated || !adminToken) return;
     setRequests((prev) =>
       prev.map((r) =>
         r.id === requestId ? { ...r, status, updatedAt: new Date().toISOString() } : r
@@ -1153,10 +1219,14 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     );
 
     try {
-      await supabase.rpc('admin_update_request_status', {
+      const { data: res } = await supabase.rpc('admin_set_request_status', {
+        p_token: adminToken,
         p_request_id: requestId,
         p_status: status,
       });
+      if (res?.code === 'ADMIN_SESSION_REQUIRED') {
+        clearAdminLocalSession();
+      }
     } catch (err) {
       console.warn('[imovex Supabase] Mise à jour statut demande:', err);
     }
@@ -1199,11 +1269,18 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   };
 
   const toggleNeighborhoodStatus = async (id: string) => {
+    if (!isAdminAuthenticated || !adminToken) return;
     setNeighborhoods((prev) =>
       prev.map((n) => (n.id === id ? { ...n, isActive: !n.isActive } : n))
     );
     try {
-      await supabase.rpc('admin_toggle_neighborhood', { p_neighborhood_id: id });
+      const { data: res } = await supabase.rpc('admin_switch_neighborhood', {
+        p_token: adminToken,
+        p_neighborhood_id: id,
+      });
+      if (res?.code === 'ADMIN_SESSION_REQUIRED') {
+        clearAdminLocalSession();
+      }
     } catch (err) {
       console.warn('[imovex Supabase] Erreur bascule quartier:', err);
     }
@@ -1235,6 +1312,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         loginTenantWithGoogle,
         logoutTenant,
         isAdminAuthenticated,
+        adminToken,
         loginAdminWithCredentials,
         loginAdminWithGoogle,
         logoutAdmin,

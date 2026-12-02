@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert';
 import { timingSafeEqual } from 'node:crypto';
-import { escapeHtml, sanitizePhone, sanitizeEmail } from './sanitize.ts';
+import { escapeHtml, sanitizePhone, sanitizeEmail, sanitizeImageUrl } from './sanitize.ts';
 
 test('escapeHtml prevents XSS and HTML injection', () => {
   const xssPayload = '<script>alert("xss")</script>';
@@ -53,4 +53,20 @@ test('timing-safe agency passkey comparison logic handles valid and invalid inpu
   assert.strictEqual(verifyPasskey('wrong_passkey', validAgencyPasskey, validAdminPasskey), false);
   assert.strictEqual(verifyPasskey('', validAgencyPasskey, validAdminPasskey), false);
 });
+
+test('sanitizeImageUrl allows HTTPS, local assets, and safe base64 images while blocking XSS schemes', () => {
+  assert.strictEqual(
+    sanitizeImageUrl('https://bpextmygewysckipdnqu.supabase.co/storage/v1/object/public/property-photos/photo.jpg'),
+    'https://bpextmygewysckipdnqu.supabase.co/storage/v1/object/public/property-photos/photo.jpg'
+  );
+  assert.strictEqual(sanitizeImageUrl('/assets/brand/logo.jpg'), '/assets/brand/logo.jpg');
+  assert.strictEqual(sanitizeImageUrl('data:image/jpeg;base64,/9j/4AAQSkZJRg=='), 'data:image/jpeg;base64,/9j/4AAQSkZJRg==');
+
+  // Dangerous XSS & injection schemes must be rejected
+  assert.strictEqual(sanitizeImageUrl('javascript:alert(document.cookie)'), '');
+  assert.strictEqual(sanitizeImageUrl('data:text/html;base64,PHNjcmlwdD5hbGVydCgxKTwvc2NyaXB0Pg=='), '');
+  assert.strictEqual(sanitizeImageUrl('data:image/svg+xml;base64,PHN2Zy9+'), '');
+  assert.strictEqual(sanitizeImageUrl('https://evil.example/x" onerror="alert(1)'), '');
+});
+
 
