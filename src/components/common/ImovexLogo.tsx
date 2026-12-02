@@ -25,7 +25,7 @@ export const ImovexLogo: React.FC<ImovexLogoProps> = ({
 
   return (
     <div
-      className={`relative inline-flex items-center justify-center shrink-0 overflow-hidden shadow-xs bg-[#0b162c] border border-slate-700/50 ${sizeMap[size]} ${className}`}
+      className={`relative inline-flex items-center justify-center shrink-0 overflow-hidden shadow-xs bg-[#000000] border border-slate-700/50 ${sizeMap[size]} ${className}`}
     >
       <img
         src={IMOVE_LOGO_SRC}
@@ -56,7 +56,7 @@ export const ImovexLoader: React.FC<ImovexLoaderProps> = ({
   const content = (
     <div className="flex flex-col items-center justify-center p-6 text-center select-none">
       <div className="mb-5">
-        <div className={`${logoSize} overflow-hidden bg-[#0b162c] border border-slate-200 dark:border-slate-700 shadow-sm flex items-center justify-center`}>
+        <div className={`${logoSize} overflow-hidden bg-[#000000] border border-slate-200 dark:border-neutral-700 shadow-sm flex items-center justify-center`}>
           <img
             src={IMOVE_LOGO_SRC}
             alt="imovex Dakar"
@@ -74,7 +74,7 @@ export const ImovexLoader: React.FC<ImovexLoaderProps> = ({
       </div>
 
       {submessage && (
-        <p className="text-xs text-slate-500 dark:text-slate-400">
+        <p className="text-xs text-slate-500 dark:text-neutral-400">
           {submessage}
         </p>
       )}
@@ -83,7 +83,7 @@ export const ImovexLoader: React.FC<ImovexLoaderProps> = ({
 
   if (fullScreen) {
     return (
-      <div className="fixed inset-0 z-50 flex items-center justify-center bg-white/95 dark:bg-[#070b12]/95 backdrop-blur-md transition-colors">
+      <div className="fixed inset-0 z-50 flex items-center justify-center bg-white/95 dark:bg-black/95 backdrop-blur-md transition-colors">
         {content}
       </div>
     );

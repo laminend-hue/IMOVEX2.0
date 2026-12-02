@@ -27,10 +27,10 @@ export const ListingCard: React.FC<ListingCardProps> = ({ listing, onClick }) =>
   return (
     <article
       onClick={onClick}
-      className="group bg-white dark:bg-slate-900 rounded-xl border border-slate-200/90 dark:border-slate-800 overflow-hidden hover:shadow-md dark:hover:shadow-slate-950/50 transition-all duration-200 cursor-pointer flex flex-col h-full"
+      className="group bg-white dark:bg-black rounded-xl border border-slate-200/90 dark:border-neutral-800 overflow-hidden hover:shadow-md dark:hover:shadow-slate-950/50 transition-all duration-200 cursor-pointer flex flex-col h-full"
     >
       {/* Photo Container */}
-      <div className="relative aspect-[4/3] w-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
+      <div className="relative aspect-[4/3] w-full bg-slate-100 dark:bg-neutral-900 overflow-hidden">
         {primaryPhoto ? (
           <img
             src={primaryPhoto}
@@ -41,7 +41,7 @@ export const ListingCard: React.FC<ListingCardProps> = ({ listing, onClick }) =>
             }`}
           />
         ) : (
-          <div className="w-full h-full flex flex-col items-center justify-center bg-slate-100 dark:bg-slate-800 text-slate-400">
+          <div className="w-full h-full flex flex-col items-center justify-center bg-slate-100 dark:bg-neutral-900 text-slate-400">
             <Building className="w-8 h-8 mb-1" />
             <span className="text-xs">Photo</span>
           </div>
@@ -74,7 +74,7 @@ export const ListingCard: React.FC<ListingCardProps> = ({ listing, onClick }) =>
             const url = getWhatsAppListingShareUrl(listing, language);
             window.open(url, '_blank', 'noopener,noreferrer');
           }}
-          className="absolute top-3 right-3 w-8 h-8 rounded-full bg-white/95 dark:bg-slate-900/95 hover:bg-[#25D366] text-[#25D366] hover:text-white dark:text-[#25D366] dark:hover:text-white shadow-md flex items-center justify-center transition-all duration-200 z-10 cursor-pointer group/wa"
+          className="absolute top-3 right-3 w-8 h-8 rounded-full bg-white/95 dark:bg-black/95 hover:bg-[#25D366] text-[#25D366] hover:text-white dark:text-[#25D366] dark:hover:text-white shadow-md flex items-center justify-center transition-all duration-200 z-10 cursor-pointer group/wa"
           title={t('shareWhatsAppTooltip')}
           aria-label={t('shareWhatsAppTooltip')}
         >
@@ -91,8 +91,8 @@ export const ListingCard: React.FC<ListingCardProps> = ({ listing, onClick }) =>
       <div className="p-4 flex flex-col flex-1 justify-between">
         <div>
           {/* Unboxed Metadata with Typographic Separator */}
-          <div className="flex items-center gap-1.5 text-xs text-slate-500 dark:text-slate-400 mb-1.5 capitalize">
-            <span className="font-semibold text-slate-700 dark:text-slate-200">{t(typeKey as any)}</span>
+          <div className="flex items-center gap-1.5 text-xs text-slate-500 dark:text-neutral-400 mb-1.5 capitalize">
+            <span className="font-semibold text-slate-700 dark:text-neutral-200">{t(typeKey as any)}</span>
             <span aria-hidden="true">·</span>
             <span>{listing.neighborhoodName}</span>
             {listing.surfaceArea && (
@@ -104,12 +104,12 @@ export const ListingCard: React.FC<ListingCardProps> = ({ listing, onClick }) =>
           </div>
 
           {/* Title */}
-          <h3 className="text-sm font-semibold text-slate-900 dark:text-slate-100 line-clamp-2 group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors mb-2">
+          <h3 className="text-sm font-semibold text-slate-900 dark:text-white line-clamp-2 group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors mb-2">
             {listing.title}
           </h3>
 
           {/* Key Specs Icons */}
-          <div className="flex items-center gap-4 text-xs text-slate-600 dark:text-slate-300 mb-3">
+          <div className="flex items-center gap-4 text-xs text-slate-600 dark:text-neutral-300 mb-3">
             <span className="flex items-center gap-1">
               <BedDouble className="w-3.5 h-3.5 text-slate-400" />
               <span>{listing.bedrooms} {t('cardBedrooms')}</span>
@@ -125,15 +125,15 @@ export const ListingCard: React.FC<ListingCardProps> = ({ listing, onClick }) =>
         </div>
 
         {/* Footer: Price in FCFA and Attributed Agency Name */}
-        <div className="pt-3 border-t border-slate-100 dark:border-slate-800 flex items-end justify-between gap-2">
+        <div className="pt-3 border-t border-slate-100 dark:border-neutral-800 flex items-end justify-between gap-2">
           <div>
-            <div className="text-[11px] text-slate-500 dark:text-slate-400 font-medium">{t('cardMonthlyRent')}</div>
+            <div className="text-[11px] text-slate-500 dark:text-neutral-400 font-medium">{t('cardMonthlyRent')}</div>
             <div className="text-base font-bold text-slate-900 dark:text-white tabular-nums">
               {formatFCFA(listing.monthlyRent, true)}
             </div>
           </div>
           <div className="text-right">
-            <span className="text-[11px] text-slate-400 dark:text-slate-500 block truncate max-w-[130px]">
+            <span className="text-[11px] text-slate-400 dark:text-neutral-400 block truncate max-w-[130px]">
               {listing.agencyName}
             </span>
           </div>

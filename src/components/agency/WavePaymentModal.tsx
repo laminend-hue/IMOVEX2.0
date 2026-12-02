@@ -86,7 +86,7 @@ export const WavePaymentModal: React.FC<WavePaymentModalProps> = ({
       aria-modal="true"
       className="fixed inset-0 z-50 flex items-center justify-center p-2.5 sm:p-4 bg-slate-900/70 backdrop-blur-xs overflow-y-auto"
     >
-      <div className="bg-white dark:bg-slate-900 rounded-2xl max-w-lg w-full shadow-2xl border border-sky-200 dark:border-sky-900/60 overflow-hidden my-4 max-h-[92vh] overflow-y-auto">
+      <div className="bg-white dark:bg-black rounded-2xl max-w-lg w-full shadow-2xl border border-sky-200 dark:border-sky-900/60 overflow-hidden my-4 max-h-[92vh] overflow-y-auto">
         {/* En-tête Wave */}
         <div className="bg-slate-900 p-5 text-white flex items-center justify-between gap-3 border-b border-slate-800">
           <div className="flex items-center gap-3">
@@ -116,12 +116,12 @@ export const WavePaymentModal: React.FC<WavePaymentModalProps> = ({
           {/* Instructions + Numéro Wave */}
           <div className="rounded-2xl bg-sky-50 dark:bg-sky-950/40 border border-sky-200 dark:border-sky-800/60 p-4 space-y-3">
             <div className="text-xs font-bold text-sky-950 dark:text-sky-100 flex items-center gap-2">
-              <CreditCard className="w-4 h-4 text-sky-600 dark:text-sky-400 shrink-0" />
+              <CreditCard className="w-4 h-4 text-sky-600 dark:text-neutral-300 shrink-0" />
               <span>Étape 1 — Envoyez 20 000 FCFA sur Wave</span>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-              <div className="bg-white dark:bg-slate-900 rounded-xl p-3 border border-sky-200/80 dark:border-sky-800/50 flex items-center justify-between gap-2">
+              <div className="bg-white dark:bg-black rounded-xl p-3 border border-sky-200/80 dark:border-sky-800/50 flex items-center justify-between gap-2">
                 <div>
                   <div className="text-[10px] uppercase font-bold text-slate-400">Numéro Wave</div>
                   <div className="text-sm font-black font-mono text-slate-900 dark:text-white">
@@ -138,7 +138,7 @@ export const WavePaymentModal: React.FC<WavePaymentModalProps> = ({
                 </button>
               </div>
 
-              <div className="bg-white dark:bg-slate-900 rounded-xl p-3 border border-sky-200/80 dark:border-sky-800/50 flex items-center justify-between gap-2">
+              <div className="bg-white dark:bg-black rounded-xl p-3 border border-sky-200/80 dark:border-sky-800/50 flex items-center justify-between gap-2">
                 <div>
                   <div className="text-[10px] uppercase font-bold text-slate-400">Montant Partenaire</div>
                   <div className="text-sm font-black text-emerald-700 dark:text-emerald-400 tabular-nums">
@@ -160,14 +160,14 @@ export const WavePaymentModal: React.FC<WavePaymentModalProps> = ({
               <button
                 type="button"
                 onClick={() => copyValue(paymentLink, 'link')}
-                className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-sky-700 dark:text-sky-300 hover:underline cursor-pointer"
+                className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-sky-700 dark:text-neutral-200 hover:underline cursor-pointer"
               >
                 {copiedField === 'link' ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Link2 className="w-3.5 h-3.5" />}
                 <span>{copiedField === 'link' ? 'Lien de paiement copié !' : 'Copier le lien direct de paiement Wave'}</span>
               </button>
               <a
                 href={`tel:${WAVE_RECIPIENT_PHONE}`}
-                className="inline-flex items-center gap-1 text-[11px] font-semibold text-slate-600 dark:text-slate-300 hover:text-sky-600"
+                className="inline-flex items-center gap-1 text-[11px] font-semibold text-slate-600 dark:text-neutral-300 hover:text-sky-600"
               >
                 <Phone className="w-3 h-3" />
                 <span>Appeler {WAVE_RECIPIENT_PHONE}</span>
@@ -195,7 +195,7 @@ export const WavePaymentModal: React.FC<WavePaymentModalProps> = ({
             </div>
           ) : (
             <form onSubmit={handleSubmit} className="space-y-3">
-              <div className="text-xs font-bold text-slate-800 dark:text-slate-200">
+              <div className="text-xs font-bold text-slate-800 dark:text-neutral-200">
                 Étape 2 — Confirmez votre transfert Wave pour activation rapide
               </div>
 
@@ -207,7 +207,7 @@ export const WavePaymentModal: React.FC<WavePaymentModalProps> = ({
               )}
 
               <div>
-                <label className="block text-[11px] font-bold text-slate-700 dark:text-slate-300 mb-1">
+                <label className="block text-[11px] font-bold text-slate-700 dark:text-neutral-300 mb-1">
                   Nom ou Email de votre agence *
                 </label>
                 <input
@@ -216,13 +216,13 @@ export const WavePaymentModal: React.FC<WavePaymentModalProps> = ({
                   placeholder="Ex : Dakar Immo Prestige ou contact@agence.sn"
                   value={agencyIdentifier}
                   onChange={(e) => setAgencyIdentifier(e.target.value)}
-                  className="w-full px-3 py-2 text-xs border border-slate-300 dark:border-slate-700 rounded-xl bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:ring-2 focus:ring-sky-500 outline-none"
+                  className="w-full px-3 py-2 text-xs border border-slate-300 dark:border-neutral-700 rounded-xl bg-white dark:bg-neutral-900 text-slate-900 dark:text-white focus:ring-2 focus:ring-sky-500 outline-none"
                 />
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-[11px] font-bold text-slate-700 dark:text-slate-300 mb-1">
+                  <label className="block text-[11px] font-bold text-slate-700 dark:text-neutral-300 mb-1">
                     Votre numéro Wave expéditeur *
                   </label>
                   <input
@@ -231,12 +231,12 @@ export const WavePaymentModal: React.FC<WavePaymentModalProps> = ({
                     placeholder="+221 77 ..."
                     value={senderPhone}
                     onChange={(e) => setSenderPhone(e.target.value)}
-                    className="w-full px-3 py-2 text-xs border border-slate-300 dark:border-slate-700 rounded-xl bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:ring-2 focus:ring-sky-500 outline-none"
+                    className="w-full px-3 py-2 text-xs border border-slate-300 dark:border-neutral-700 rounded-xl bg-white dark:bg-neutral-900 text-slate-900 dark:text-white focus:ring-2 focus:ring-sky-500 outline-none"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-[11px] font-bold text-slate-700 dark:text-slate-300 mb-1">
+                  <label className="block text-[11px] font-bold text-slate-700 dark:text-neutral-300 mb-1">
                     ID / Référence transaction Wave *
                   </label>
                   <input
@@ -245,7 +245,7 @@ export const WavePaymentModal: React.FC<WavePaymentModalProps> = ({
                     placeholder="Ex : T4X9K2P8"
                     value={waveTxId}
                     onChange={(e) => setWaveTxId(e.target.value)}
-                    className="w-full px-3 py-2 text-xs font-mono border border-slate-300 dark:border-slate-700 rounded-xl bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:ring-2 focus:ring-sky-500 outline-none"
+                    className="w-full px-3 py-2 text-xs font-mono border border-slate-300 dark:border-neutral-700 rounded-xl bg-white dark:bg-neutral-900 text-slate-900 dark:text-white focus:ring-2 focus:ring-sky-500 outline-none"
                   />
                 </div>
               </div>

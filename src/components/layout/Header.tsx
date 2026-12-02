@@ -33,7 +33,7 @@ export const Header: React.FC<HeaderProps> = ({ currentView, onNavigate, onOpenT
   const isProView = currentView === 'agency_dashboard' || currentView === 'admin_dashboard';
 
   return (
-    <header className="sticky top-0 z-40 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 transition-colors">
+    <header className="sticky top-0 z-40 bg-white/95 dark:bg-black/95 backdrop-blur-md border-b border-slate-200 dark:border-neutral-800 transition-colors">
       <div className="max-w-7xl mx-auto px-2.5 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-14 sm:h-16 gap-2 sm:gap-4">
           
@@ -46,10 +46,10 @@ export const Header: React.FC<HeaderProps> = ({ currentView, onNavigate, onOpenT
               <ImovexLogo size="sm" className="sm:hidden group-hover:scale-105 transition-transform" />
               <ImovexLogo size="md" className="hidden sm:block group-hover:scale-105 transition-transform" />
               <div className="flex flex-col">
-                <span className="text-base sm:text-xl font-extrabold tracking-tight text-slate-900 dark:text-white group-hover:text-sky-500 dark:group-hover:text-sky-400 transition-colors">
+                <span className="text-base sm:text-xl font-extrabold tracking-tight text-slate-900 dark:text-white group-hover:text-sky-500 dark:group-hover:text-white transition-colors">
                   {t('brandName')}
                 </span>
-                <span className="text-[9px] sm:text-[10px] uppercase tracking-wider font-semibold text-sky-600 dark:text-sky-400 -mt-0.5 sm:-mt-1">
+                <span className="text-[9px] sm:text-[10px] uppercase tracking-wider font-semibold text-sky-600 dark:text-neutral-300 -mt-0.5 sm:-mt-1">
                   {t('dakarSenegal')}
                 </span>
               </div>
@@ -72,7 +72,7 @@ export const Header: React.FC<HeaderProps> = ({ currentView, onNavigate, onOpenT
           </div>
 
           {/* Zone 2: Navigation principale publique */}
-          <nav className="hidden md:flex items-center gap-5 text-sm font-medium text-slate-600 dark:text-slate-300">
+          <nav className="hidden md:flex items-center gap-5 text-sm font-medium text-slate-600 dark:text-neutral-300">
             <button
               onClick={() => onNavigate('home')}
               className={`hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors whitespace-nowrap cursor-pointer ${
@@ -94,7 +94,7 @@ export const Header: React.FC<HeaderProps> = ({ currentView, onNavigate, onOpenT
             {isProView && (
               <button
                 onClick={() => onNavigate('search')}
-                className="text-xs font-semibold text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white flex items-center gap-1 bg-slate-100 dark:bg-slate-800 px-2.5 py-1.5 rounded-lg transition-colors cursor-pointer"
+                className="text-xs font-semibold text-slate-500 dark:text-neutral-400 hover:text-slate-900 dark:hover:text-white flex items-center gap-1 bg-slate-100 dark:bg-neutral-900 px-2.5 py-1.5 rounded-lg transition-colors cursor-pointer"
               >
                 <ArrowLeft className={`w-3.5 h-3.5 ${isRTL ? 'rotate-180' : ''}`} />
                 <span>{t('navBackToPublic')}</span>
@@ -123,7 +123,7 @@ export const Header: React.FC<HeaderProps> = ({ currentView, onNavigate, onOpenT
             ) : (
               <button
                 onClick={onOpenTenantAuth}
-                className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 text-xs font-semibold text-black dark:text-slate-200 bg-neutral-100 dark:bg-slate-800 hover:bg-neutral-200 dark:hover:bg-slate-700 border border-neutral-300 dark:border-slate-700 rounded-xl transition-colors cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 text-xs font-semibold text-black dark:text-neutral-200 bg-neutral-100 dark:bg-neutral-900 hover:bg-neutral-200 dark:hover:bg-neutral-800 border border-neutral-300 dark:border-neutral-700 rounded-xl transition-colors cursor-pointer"
                 title={t('tenantModalTitle')}
               >
                 <User className="w-3.5 h-3.5 text-black dark:text-white" />
@@ -139,7 +139,7 @@ export const Header: React.FC<HeaderProps> = ({ currentView, onNavigate, onOpenT
                 className={`inline-flex items-center gap-1 px-2.5 py-1.5 text-xs font-semibold rounded-xl border transition-colors cursor-pointer ${
                   isProView 
                     ? 'bg-slate-900 dark:bg-emerald-600 text-white border-slate-900 dark:border-emerald-600 shadow-xs' 
-                    : 'bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-700'
+                    : 'bg-white dark:bg-neutral-900 text-slate-700 dark:text-neutral-200 border-slate-200 dark:border-neutral-700 hover:bg-slate-50 dark:hover:bg-neutral-800'
                 }`}
                 title={t('proPortalsMenu')}
               >
@@ -159,13 +159,13 @@ export const Header: React.FC<HeaderProps> = ({ currentView, onNavigate, onOpenT
                   }`}
                   onClick={(e) => e.stopPropagation()}
                 >
-                  <div className="px-3 py-1.5 text-[10px] font-bold uppercase tracking-wider text-slate-400 border-b border-slate-100 dark:border-slate-800">
+                  <div className="px-3 py-1.5 text-[10px] font-bold uppercase tracking-wider text-slate-400 border-b border-slate-100 dark:border-neutral-800">
                     {t('proPortalsDirectTitle')}
                   </div>
 
                   {/* Lien Espace Agence */}
                   <div className="p-1">
-                    <div className="flex items-center justify-between p-2 rounded-xl hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors">
+                    <div className="flex items-center justify-between p-2 rounded-xl hover:bg-slate-50 dark:hover:bg-neutral-900 transition-colors">
                       <button
                         onClick={() => {
                           setProDropdownOpen(false);
@@ -177,10 +177,10 @@ export const Header: React.FC<HeaderProps> = ({ currentView, onNavigate, onOpenT
                           <Building2 className="w-4 h-4" />
                         </div>
                         <div>
-                          <div className="text-xs font-bold text-slate-900 dark:text-slate-100">
+                          <div className="text-xs font-bold text-slate-900 dark:text-white">
                             {t('navAgencyPortal')}
                           </div>
-                          <div className="text-[10px] text-slate-500 dark:text-slate-400 font-mono">
+                          <div className="text-[10px] text-slate-500 dark:text-neutral-400 font-mono">
                             {t('proAgencyPath')}
                           </div>
                         </div>

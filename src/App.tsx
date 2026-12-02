@@ -165,7 +165,7 @@ function MainApp() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-white dark:bg-[#070b12] text-black dark:text-slate-100 font-sans transition-colors">
+    <div className="min-h-screen flex flex-col bg-white dark:bg-black text-black dark:text-white font-sans transition-colors">
       
       {/* Barre de navigation Top Bar avec connexion directe locataire & liens directs */}
       <Header 

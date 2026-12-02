@@ -14,17 +14,17 @@ export const Footer: React.FC<FooterProps> = ({ onOpenLegal, onNavigate, onOpenT
   const { t, theme, isRTL } = useThemeLanguage();
 
   return (
-    <footer className="bg-white dark:bg-[#05070d] text-neutral-600 dark:text-slate-400 text-xs border-t border-neutral-200 dark:border-slate-800 mt-20 transition-colors">
+    <footer className="bg-white dark:bg-black text-neutral-600 dark:text-neutral-400 text-xs border-t border-neutral-200 dark:border-neutral-800 mt-20 transition-colors">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
         
         {/* Top bar with Theme and Language switcher quick access in footer */}
-        <div className="flex flex-col sm:flex-row items-center justify-between pb-8 mb-8 border-b border-neutral-200 dark:border-slate-800/80 gap-4">
+        <div className="flex flex-col sm:flex-row items-center justify-between pb-8 mb-8 border-b border-neutral-200 dark:border-neutral-800/80 gap-4">
           <div className="flex items-center gap-3">
             <ImovexLogo size="md" />
             <div>
               <span className="text-lg font-bold text-black dark:text-white tracking-tight">{t('brandName')}</span>
               <span className="text-xs text-neutral-400 mx-2">·</span>
-              <span className="text-xs text-neutral-500 dark:text-slate-400">{t('dakarSenegal')}</span>
+              <span className="text-xs text-neutral-500 dark:text-neutral-400">{t('dakarSenegal')}</span>
             </div>
           </div>
 
@@ -38,10 +38,10 @@ export const Footer: React.FC<FooterProps> = ({ onOpenLegal, onNavigate, onOpenT
           
           {/* Col 1 : Brand & Mission */}
           <div>
-            <p className="text-neutral-600 dark:text-slate-400 text-xs max-w-sm leading-relaxed mb-4">
+            <p className="text-neutral-600 dark:text-neutral-400 text-xs max-w-sm leading-relaxed mb-4">
               {t('footerAbout')}
             </p>
-            <div className="flex items-center gap-2 text-neutral-600 dark:text-slate-400 text-[11px]">
+            <div className="flex items-center gap-2 text-neutral-600 dark:text-neutral-400 text-[11px]">
               <ShieldCheck className="w-4 h-4 text-black dark:text-white shrink-0" />
               <span>{t('footerCdpLaw')}</span>
             </div>
@@ -53,7 +53,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenLegal, onNavigate, onOpenT
               <Link2 className="w-3.5 h-3.5 text-black dark:text-white" />
               <span>{t('footerDirectLinksTitle')}</span>
             </h4>
-            <ul className="space-y-2 text-neutral-600 dark:text-slate-400 text-xs">
+            <ul className="space-y-2 text-neutral-600 dark:text-neutral-400 text-xs">
               <li>
                 <button
                   onClick={() => onNavigate && onNavigate('agency_dashboard')}
@@ -80,7 +80,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenLegal, onNavigate, onOpenT
             <h4 className="text-black dark:text-white text-xs font-bold uppercase tracking-wider mb-3">
               {t('footerNeighborhoodsTitle')}
             </h4>
-            <ul className="space-y-1.5 text-neutral-600 dark:text-slate-400 text-xs">
+            <ul className="space-y-1.5 text-neutral-600 dark:text-neutral-400 text-xs">
               <li>Almadies & Ngor</li>
               <li>Mermoz & Sacré-Cœur</li>
               <li>Fann Résidence & Point E</li>
@@ -120,7 +120,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenLegal, onNavigate, onOpenT
                   {t('footerPrivacy')}
                 </button>
               </li>
-              <li className="pt-2 text-neutral-700 dark:text-slate-300 flex items-center gap-1.5">
+              <li className="pt-2 text-neutral-700 dark:text-neutral-300 flex items-center gap-1.5">
                 <Mail className="w-3.5 h-3.5 text-black dark:text-white" />
                 <span className="font-mono text-[11px]">laminend2462@gmail.com</span>
               </li>
@@ -130,7 +130,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenLegal, onNavigate, onOpenT
         </div>
 
         {/* Bottom bar */}
-        <div className="pt-8 border-t border-neutral-200 dark:border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-4 text-neutral-500">
+        <div className="pt-8 border-t border-neutral-200 dark:border-neutral-800 flex flex-col sm:flex-row items-center justify-between gap-4 text-neutral-500">
           <div>
             © {new Date().getFullYear()} {t('brandName')}.sn — {t('footerRights')}
           </div>

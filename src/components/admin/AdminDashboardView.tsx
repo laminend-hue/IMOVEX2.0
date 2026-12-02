@@ -434,17 +434,17 @@ export const AdminDashboardView: React.FC<AdminDashboardViewProps> = ({ onNaviga
       )}
 
       {/* En-tête Admin avec actions de lien direct et déconnexion */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-slate-200 dark:border-slate-800 transition-colors">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-slate-200 dark:border-neutral-800 transition-colors">
         <div>
-          <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-400">
-            <Shield className="w-4 h-4 text-slate-700 dark:text-slate-300" />
+          <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-neutral-400">
+            <Shield className="w-4 h-4 text-slate-700 dark:text-neutral-300" />
             <span>Administration imovex</span>
           </div>
           <h1 className="text-2xl font-extrabold text-slate-900 dark:text-white tracking-tight mt-1">
             Supervision & Gestion des Demandes
           </h1>
-          <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-            Email centralisé de réception : <strong className="font-semibold text-slate-800 dark:text-slate-200">{adminEmail}</strong>
+          <p className="text-xs text-slate-500 dark:text-neutral-400 mt-0.5">
+            Email centralisé de réception : <strong className="font-semibold text-slate-800 dark:text-neutral-200">{adminEmail}</strong>
           </p>
         </div>
 
@@ -466,7 +466,7 @@ export const AdminDashboardView: React.FC<AdminDashboardViewProps> = ({ onNaviga
 
           <button
             onClick={handleCopyDirectLink}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold bg-white dark:bg-slate-800 border border-purple-200 dark:border-purple-800 text-purple-800 dark:text-purple-300 hover:bg-purple-50 dark:hover:bg-purple-950/40 rounded-xl transition-colors shadow-2xs cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold bg-white dark:bg-neutral-900 border border-purple-200 dark:border-purple-800 text-purple-800 dark:text-purple-300 hover:bg-purple-50 dark:hover:bg-purple-950/40 rounded-xl transition-colors shadow-2xs cursor-pointer"
             title="Copier l'URL directe pour vos favoris administrateur"
           >
             {copiedDirectLink ? (
@@ -485,7 +485,7 @@ export const AdminDashboardView: React.FC<AdminDashboardViewProps> = ({ onNaviga
           {onNavigate && (
             <button
               onClick={() => onNavigate('home')}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-750 rounded-xl transition-colors cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold bg-white dark:bg-neutral-900 border border-slate-200 dark:border-neutral-700 text-slate-700 dark:text-neutral-200 hover:bg-slate-50 dark:hover:bg-neutral-800 rounded-xl transition-colors cursor-pointer"
             >
               Voir site public
             </button>
@@ -538,7 +538,7 @@ export const AdminDashboardView: React.FC<AdminDashboardViewProps> = ({ onNaviga
 
       {/* Cartes de statistiques 30 jours */}
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-6">
-        <div className="bg-white dark:bg-slate-900 p-4 rounded-xl border border-slate-200 dark:border-slate-800 shadow-xs transition-colors">
+        <div className="bg-white dark:bg-black p-4 rounded-xl border border-slate-200 dark:border-neutral-800 shadow-xs transition-colors">
           <div className="text-[11px] font-bold uppercase tracking-wider text-slate-400">Annonces Actives</div>
           <div className="text-2xl font-black text-slate-900 dark:text-white mt-1 tabular-nums">
             {totalActiveListings}
@@ -546,7 +546,7 @@ export const AdminDashboardView: React.FC<AdminDashboardViewProps> = ({ onNaviga
           <div className="text-[11px] text-slate-400 mt-1">sur {listings.length} biens au total</div>
         </div>
 
-        <div className="bg-white dark:bg-slate-900 p-4 rounded-xl border border-slate-200 dark:border-slate-800 shadow-xs transition-colors">
+        <div className="bg-white dark:bg-black p-4 rounded-xl border border-slate-200 dark:border-neutral-800 shadow-xs transition-colors">
           <div className="text-[11px] font-bold uppercase tracking-wider text-slate-400">Vues Cumulées (30j)</div>
           <div className="text-2xl font-black text-emerald-600 dark:text-emerald-400 mt-1 tabular-nums">
             {totalViews}
@@ -554,7 +554,7 @@ export const AdminDashboardView: React.FC<AdminDashboardViewProps> = ({ onNaviga
           <div className="text-[11px] text-slate-400 mt-1">trafic organique locataires</div>
         </div>
 
-        <div className="bg-white dark:bg-slate-900 p-4 rounded-xl border border-slate-200 dark:border-slate-800 shadow-xs transition-colors">
+        <div className="bg-white dark:bg-black p-4 rounded-xl border border-slate-200 dark:border-neutral-800 shadow-xs transition-colors">
           <div className="text-[11px] font-bold uppercase tracking-wider text-slate-400">Demandes Reçues</div>
           <div className="text-2xl font-black text-slate-900 dark:text-white mt-1 tabular-nums">
             {totalRequests}
@@ -567,7 +567,7 @@ export const AdminDashboardView: React.FC<AdminDashboardViewProps> = ({ onNaviga
         <button
           type="button"
           onClick={() => setActiveTab('agencies')}
-          className="text-left bg-white dark:bg-slate-900 p-4 rounded-xl border border-slate-200 dark:border-slate-800 hover:border-amber-300 shadow-xs transition-colors cursor-pointer"
+          className="text-left bg-white dark:bg-black p-4 rounded-xl border border-slate-200 dark:border-neutral-800 hover:border-amber-300 shadow-xs transition-colors cursor-pointer"
         >
           <div className="text-[11px] font-bold uppercase tracking-wider text-slate-400">Agences en attente</div>
           <div className={`text-2xl font-black mt-1 tabular-nums ${pendingAgenciesCount > 0 ? 'text-amber-600' : 'text-slate-400'}`}>
@@ -578,9 +578,9 @@ export const AdminDashboardView: React.FC<AdminDashboardViewProps> = ({ onNaviga
       </div>
 
       {/* État du système */}
-      <div className="mt-6 p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+      <div className="mt-6 p-4 rounded-xl bg-white dark:bg-black border border-slate-200 dark:border-neutral-800 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
         <div className="flex items-center gap-3">
-          <div className="w-9 h-9 rounded-lg bg-slate-100 dark:bg-slate-800 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0">
+          <div className="w-9 h-9 rounded-lg bg-slate-100 dark:bg-neutral-900 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0">
             <Activity className="w-4 h-4" />
           </div>
             <div>
@@ -591,7 +591,7 @@ export const AdminDashboardView: React.FC<AdminDashboardViewProps> = ({ onNaviga
                   {systemHealth ? `Supabase en ligne (${systemHealth.latencyMs} ms)` : 'Connexion à Supabase…'}
                 </span>
               </div>
-              <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+              <p className="text-xs text-slate-500 dark:text-neutral-400 mt-0.5">
                 Base de données, stockage photos, sessions agences et statistiques.
               </p>
             </div>
@@ -603,7 +603,7 @@ export const AdminDashboardView: React.FC<AdminDashboardViewProps> = ({ onNaviga
             runAiDiagnosis();
           }}
           disabled={isDiagnosing}
-          className="px-3.5 py-2 bg-slate-900 hover:bg-slate-800 dark:bg-slate-800 dark:hover:bg-slate-700 text-white font-semibold text-xs rounded-xl transition-colors flex items-center gap-2 shrink-0 cursor-pointer disabled:opacity-50"
+          className="px-3.5 py-2 bg-slate-900 hover:bg-slate-800 dark:bg-neutral-900 dark:hover:bg-neutral-800 text-white font-semibold text-xs rounded-xl transition-colors flex items-center gap-2 shrink-0 cursor-pointer disabled:opacity-50"
         >
           <Activity className={`w-3.5 h-3.5 ${isDiagnosing ? 'animate-spin' : ''}`} />
           <span>{isDiagnosing ? 'Vérification…' : 'Vérifier l’état'}</span>
@@ -611,18 +611,18 @@ export const AdminDashboardView: React.FC<AdminDashboardViewProps> = ({ onNaviga
       </div>
 
       {/* Onglets de navigation Admin */}
-      <div className="mt-8 border-b border-slate-200 dark:border-slate-800 transition-colors">
+      <div className="mt-8 border-b border-slate-200 dark:border-neutral-800 transition-colors">
         <div className="flex overflow-x-auto gap-4 scrollbar-none pb-1 -mx-4 px-4 sm:mx-0 sm:px-0 whitespace-nowrap">
           <button
             onClick={() => setActiveTab('requests')}
             className={`pb-3 text-xs font-bold uppercase tracking-wider border-b-2 transition-all cursor-pointer flex items-center gap-2 ${
               activeTab === 'requests'
                 ? 'border-emerald-600 text-emerald-700 dark:text-emerald-400'
-                : 'border-transparent text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200'
+                : 'border-transparent text-slate-500 dark:text-neutral-400 hover:text-slate-800 dark:hover:text-slate-200'
             }`}
           >
             <span>Demandes locataires</span>
-            <span className="bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 px-2 py-0.5 rounded-full text-[10px]">
+            <span className="bg-slate-100 dark:bg-neutral-900 text-slate-700 dark:text-neutral-300 px-2 py-0.5 rounded-full text-[10px]">
               {requests.length}
             </span>
           </button>
@@ -632,7 +632,7 @@ export const AdminDashboardView: React.FC<AdminDashboardViewProps> = ({ onNaviga
             className={`pb-3 text-xs font-bold uppercase tracking-wider border-b-2 transition-all cursor-pointer flex items-center gap-2 ${
               activeTab === 'clients'
                 ? 'border-emerald-600 text-emerald-700 dark:text-emerald-400'
-                : 'border-transparent text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200'
+                : 'border-transparent text-slate-500 dark:text-neutral-400 hover:text-slate-800 dark:hover:text-slate-200'
             }`}
           >
             <Mail className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
@@ -647,7 +647,7 @@ export const AdminDashboardView: React.FC<AdminDashboardViewProps> = ({ onNaviga
             className={`pb-3 text-xs font-bold uppercase tracking-wider border-b-2 transition-all cursor-pointer flex items-center gap-2 ${
               activeTab === 'agencies'
                 ? 'border-emerald-600 text-emerald-700 dark:text-emerald-400'
-                : 'border-transparent text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200'
+                : 'border-transparent text-slate-500 dark:text-neutral-400 hover:text-slate-800 dark:hover:text-slate-200'
             }`}
           >
             <span>Modération agences</span>
@@ -662,14 +662,14 @@ export const AdminDashboardView: React.FC<AdminDashboardViewProps> = ({ onNaviga
             onClick={() => { setActiveTab('payments'); void loadPartnerPayments(); }}
             className={`pb-3 text-xs font-bold uppercase tracking-wider border-b-2 transition-all cursor-pointer flex items-center gap-2 ${
               activeTab === 'payments'
-                ? 'border-sky-600 text-sky-700 dark:text-sky-400'
-                : 'border-transparent text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200'
+                ? 'border-sky-600 text-sky-700 dark:text-neutral-300'
+                : 'border-transparent text-slate-500 dark:text-neutral-400 hover:text-slate-800 dark:hover:text-slate-200'
             }`}
           >
-            <Smartphone className="w-3.5 h-3.5 text-sky-600 dark:text-sky-400" />
+            <Smartphone className="w-3.5 h-3.5 text-sky-600 dark:text-neutral-300" />
             <span>Paiements Wave</span>
             {partnerPayments.filter((p) => p.status === 'en_attente').length > 0 && (
-              <span className="bg-sky-100 dark:bg-sky-950/80 text-sky-800 dark:text-sky-300 px-2 py-0.5 rounded-full text-[10px] font-extrabold">
+              <span className="bg-sky-100 dark:bg-sky-950/80 text-sky-800 dark:text-neutral-200 px-2 py-0.5 rounded-full text-[10px] font-extrabold">
                 {partnerPayments.filter((p) => p.status === 'en_attente').length} à vérifier
               </span>
             )}
@@ -680,11 +680,11 @@ export const AdminDashboardView: React.FC<AdminDashboardViewProps> = ({ onNaviga
             className={`pb-3 text-xs font-bold uppercase tracking-wider border-b-2 transition-all cursor-pointer flex items-center gap-2 ${
               activeTab === 'listings'
                 ? 'border-emerald-600 text-emerald-700 dark:text-emerald-400'
-                : 'border-transparent text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200'
+                : 'border-transparent text-slate-500 dark:text-neutral-400 hover:text-slate-800 dark:hover:text-slate-200'
             }`}
           >
             <span>Modération annonces</span>
-            <span className="bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 px-2 py-0.5 rounded-full text-[10px]">
+            <span className="bg-slate-100 dark:bg-neutral-900 text-slate-700 dark:text-neutral-300 px-2 py-0.5 rounded-full text-[10px]">
               {listings.length}
             </span>
           </button>
@@ -694,7 +694,7 @@ export const AdminDashboardView: React.FC<AdminDashboardViewProps> = ({ onNaviga
             className={`pb-3 text-xs font-bold uppercase tracking-wider border-b-2 transition-all cursor-pointer flex items-center gap-2 ${
               activeTab === 'neighborhoods'
                 ? 'border-emerald-600 text-emerald-700 dark:text-emerald-400'
-                : 'border-transparent text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200'
+                : 'border-transparent text-slate-500 dark:text-neutral-400 hover:text-slate-800 dark:hover:text-slate-200'
             }`}
           >
             <span>Quartiers de Dakar</span>
@@ -720,7 +720,7 @@ export const AdminDashboardView: React.FC<AdminDashboardViewProps> = ({ onNaviga
             className={`pb-3 text-xs font-bold uppercase tracking-wider border-b-2 transition-all cursor-pointer flex items-center gap-2 ${
               activeTab === 'analytics'
                 ? 'border-emerald-600 text-emerald-700 dark:text-emerald-400'
-                : 'border-transparent text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200'
+                : 'border-transparent text-slate-500 dark:text-neutral-400 hover:text-slate-800 dark:hover:text-slate-200'
             }`}
           >
             <BarChart3 className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
@@ -908,7 +908,7 @@ export const AdminDashboardView: React.FC<AdminDashboardViewProps> = ({ onNaviga
 
               <div className="space-y-3">
                 {pendingAgencies.map((agency) => (
-                  <div key={agency.id} className="bg-white dark:bg-slate-900 rounded-xl p-4 sm:p-5 border border-amber-200 dark:border-amber-800 shadow-xs flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                  <div key={agency.id} className="bg-white dark:bg-black rounded-xl p-4 sm:p-5 border border-amber-200 dark:border-amber-800 shadow-xs flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
                     <div className="space-y-1">
                       <div className="flex items-center gap-2 flex-wrap">
                         <span className="text-sm font-black text-slate-900 dark:text-white">{agency.name}</span>
@@ -917,7 +917,7 @@ export const AdminDashboardView: React.FC<AdminDashboardViewProps> = ({ onNaviga
                         </span>
                       </div>
 
-                      <div className="text-xs text-slate-600 dark:text-slate-300 flex flex-wrap items-center gap-3">
+                      <div className="text-xs text-slate-600 dark:text-neutral-300 flex flex-wrap items-center gap-3">
                         <span>Email : <strong>{agency.contactEmail}</strong></span>
                         <span aria-hidden="true">·</span>
                         <span>Tél : <strong>{agency.phone}</strong></span>
@@ -964,8 +964,8 @@ export const AdminDashboardView: React.FC<AdminDashboardViewProps> = ({ onNaviga
           )}
 
           {/* Toutes les autres agences */}
-          <div className="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 overflow-hidden shadow-xs">
-            <div className="p-4 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
+          <div className="bg-white dark:bg-black rounded-xl border border-slate-200 dark:border-neutral-800 overflow-hidden shadow-xs">
+            <div className="p-4 border-b border-slate-100 dark:border-neutral-800 flex items-center justify-between">
               <h3 className="text-sm font-bold text-slate-900 dark:text-white">
                 Agences Immobilières Partenaires ({otherAgencies.length})
               </h3>
@@ -1057,16 +1057,16 @@ export const AdminDashboardView: React.FC<AdminDashboardViewProps> = ({ onNaviga
       {/* 3. ONGLET ANNONCES */}
       {activeTab === 'payments' && (
         <div className="mt-6 space-y-5">
-          <div className="bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div className="bg-slate-50 dark:bg-black border border-slate-200 dark:border-neutral-800 rounded-xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
-              <div className="text-xs font-bold uppercase tracking-wider text-sky-700 dark:text-sky-300 flex items-center gap-2">
+              <div className="text-xs font-bold uppercase tracking-wider text-sky-700 dark:text-neutral-200 flex items-center gap-2">
                 <Smartphone className="w-4 h-4" />
                 <span>Lien de paiement partenaire Wave — {WAVE_PARTNER_AMOUNT_FCFA.toLocaleString('fr-FR')} FCFA</span>
               </div>
-              <p className="text-xs text-slate-600 dark:text-slate-300 mt-1">
+              <p className="text-xs text-slate-600 dark:text-neutral-300 mt-1">
                 Numéro Wave configuré : <strong className="font-mono">{WAVE_RECIPIENT_DISPLAY}</strong> · Partagez ce lien direct aux agences pour un paiement et une activation accélérés :
               </p>
-              <code className="inline-block mt-1.5 text-[11px] font-mono bg-white dark:bg-slate-900 px-2.5 py-1 rounded-lg border border-sky-200 dark:border-sky-800 text-sky-800 dark:text-sky-200">
+              <code className="inline-block mt-1.5 text-[11px] font-mono bg-white dark:bg-black px-2.5 py-1 rounded-lg border border-sky-200 dark:border-sky-800 text-sky-800 dark:text-sky-200">
                 {getWavePaymentLink()}
               </code>
             </div>
@@ -1087,7 +1087,7 @@ export const AdminDashboardView: React.FC<AdminDashboardViewProps> = ({ onNaviga
                 type="button"
                 onClick={() => void loadPartnerPayments()}
                 disabled={paymentsLoading}
-                className="px-3 py-2 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-50 cursor-pointer"
+                className="px-3 py-2 rounded-xl bg-white dark:bg-neutral-900 border border-slate-200 dark:border-neutral-700 text-xs font-semibold text-slate-700 dark:text-neutral-200 hover:bg-slate-50 cursor-pointer"
               >
                 <RefreshCw className={`w-3.5 h-3.5 ${paymentsLoading ? 'animate-spin' : ''}`} />
               </button>
@@ -1095,7 +1095,7 @@ export const AdminDashboardView: React.FC<AdminDashboardViewProps> = ({ onNaviga
           </div>
 
           {partnerPayments.length === 0 ? (
-            <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-8 text-center text-xs text-slate-500">
+            <div className="bg-white dark:bg-black border border-slate-200 dark:border-neutral-800 rounded-2xl p-8 text-center text-xs text-slate-500">
               Aucun paiement Wave déclaré pour le moment.
             </div>
           ) : (
@@ -1103,7 +1103,7 @@ export const AdminDashboardView: React.FC<AdminDashboardViewProps> = ({ onNaviga
               {partnerPayments.map((p) => (
                 <div
                   key={p.id}
-                  className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4 shadow-2xs"
+                  className="bg-white dark:bg-black border border-slate-200 dark:border-neutral-800 rounded-2xl p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4 shadow-2xs"
                 >
                   <div className="space-y-1">
                     <div className="flex flex-wrap items-center gap-2">
@@ -1121,9 +1121,9 @@ export const AdminDashboardView: React.FC<AdminDashboardViewProps> = ({ onNaviga
                         {formatFCFA(p.amountFcfa)}
                       </span>
                     </div>
-                    <div className="text-xs text-slate-600 dark:text-slate-300 flex flex-wrap gap-x-4 gap-y-1">
+                    <div className="text-xs text-slate-600 dark:text-neutral-300 flex flex-wrap gap-x-4 gap-y-1">
                       <span>Expéditeur Wave : <strong className="font-mono">{p.senderPhone}</strong></span>
-                      <span>ID Transaction : <strong className="font-mono text-sky-700 dark:text-sky-300">{p.waveTransactionId}</strong></span>
+                      <span>ID Transaction : <strong className="font-mono text-sky-700 dark:text-neutral-200">{p.waveTransactionId}</strong></span>
                       <span>Réf : <strong className="font-mono">{p.paymentReference}</strong></span>
                       <span>Date : {formatDateFR(p.createdAt)}</span>
                     </div>
@@ -1280,26 +1280,26 @@ export const AdminDashboardView: React.FC<AdminDashboardViewProps> = ({ onNaviga
         return (
           <div className="mt-6 space-y-6">
             {/* En-tête responsive : bascule Semaine / Mois + Actualiser */}
-            <div className="bg-white dark:bg-slate-900 p-4 sm:p-5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div className="bg-white dark:bg-black p-4 sm:p-5 rounded-2xl border border-slate-200 dark:border-neutral-800 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div>
                 <h3 className="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white flex items-center gap-2">
                   <BarChart3 className="w-5 h-5 text-emerald-600 shrink-0" />
                   <span>Audience réelle &amp; Biens les plus vus</span>
                 </h3>
-                <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+                <p className="text-xs text-slate-500 dark:text-neutral-400 mt-0.5">
                   Comptage automatique des visiteurs uniques et classement des logements consultés.
                 </p>
               </div>
 
               <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto">
-                <div className="inline-flex rounded-xl bg-slate-100 dark:bg-slate-800 p-1 flex-1 sm:flex-initial">
+                <div className="inline-flex rounded-xl bg-slate-100 dark:bg-neutral-900 p-1 flex-1 sm:flex-initial">
                   <button
                     type="button"
                     onClick={() => setAnalyticsPeriod('week')}
                     className={`flex-1 sm:flex-initial px-3 py-1.5 rounded-lg text-xs font-bold transition-colors cursor-pointer ${
                       analyticsPeriod === 'week'
                         ? 'bg-emerald-600 text-white shadow-xs'
-                        : 'text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
+                        : 'text-slate-700 dark:text-neutral-300 hover:text-slate-900 dark:hover:text-white'
                     }`}
                   >
                     Rapport Semaine (7j)
@@ -1310,7 +1310,7 @@ export const AdminDashboardView: React.FC<AdminDashboardViewProps> = ({ onNaviga
                     className={`flex-1 sm:flex-initial px-3 py-1.5 rounded-lg text-xs font-bold transition-colors cursor-pointer ${
                       analyticsPeriod === 'month'
                         ? 'bg-emerald-600 text-white shadow-xs'
-                        : 'text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
+                        : 'text-slate-700 dark:text-neutral-300 hover:text-slate-900 dark:hover:text-white'
                     }`}
                   >
                     Rapport Mois (30j)
@@ -1321,7 +1321,7 @@ export const AdminDashboardView: React.FC<AdminDashboardViewProps> = ({ onNaviga
                   type="button"
                   onClick={() => void loadAnalytics()}
                   disabled={isLoadingAnalytics}
-                  className="inline-flex items-center justify-center gap-1.5 px-3 py-2 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-750 rounded-xl text-xs font-bold transition-colors cursor-pointer disabled:opacity-50"
+                  className="inline-flex items-center justify-center gap-1.5 px-3 py-2 bg-white dark:bg-neutral-900 border border-slate-200 dark:border-neutral-700 text-slate-700 dark:text-neutral-200 hover:bg-slate-50 dark:hover:bg-neutral-800 rounded-xl text-xs font-bold transition-colors cursor-pointer disabled:opacity-50"
                 >
                   <RefreshCw className={`w-3.5 h-3.5 text-emerald-600 ${isLoadingAnalytics ? 'animate-spin' : ''}`} />
                   <span>Actualiser</span>
@@ -1331,7 +1331,7 @@ export const AdminDashboardView: React.FC<AdminDashboardViewProps> = ({ onNaviga
 
             {/* 4 cartes de statistiques */}
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
-              <div className="bg-white dark:bg-slate-900 p-4 rounded-xl border border-slate-200 dark:border-slate-800 shadow-xs">
+              <div className="bg-white dark:bg-black p-4 rounded-xl border border-slate-200 dark:border-neutral-800 shadow-xs">
                 <div className="flex items-center justify-between text-[11px] font-bold uppercase tracking-wider text-slate-400">
                   <span>Visiteurs réels ({analyticsPeriod === 'week' ? '7j' : '30j'})</span>
                   <Users className="w-4 h-4 text-emerald-600" />
@@ -1342,7 +1342,7 @@ export const AdminDashboardView: React.FC<AdminDashboardViewProps> = ({ onNaviga
                 <div className="text-[11px] text-slate-400 mt-1">sessions uniques détectées</div>
               </div>
 
-              <div className="bg-white dark:bg-slate-900 p-4 rounded-xl border border-slate-200 dark:border-slate-800 shadow-xs">
+              <div className="bg-white dark:bg-black p-4 rounded-xl border border-slate-200 dark:border-neutral-800 shadow-xs">
                 <div className="flex items-center justify-between text-[11px] font-bold uppercase tracking-wider text-slate-400">
                   <span>Pages &amp; Biens vus ({analyticsPeriod === 'week' ? '7j' : '30j'})</span>
                   <TrendingUp className="w-4 h-4 text-emerald-600" />
@@ -1353,7 +1353,7 @@ export const AdminDashboardView: React.FC<AdminDashboardViewProps> = ({ onNaviga
                 <div className="text-[11px] text-slate-400 mt-1">vues cumulées sur la période</div>
               </div>
 
-              <div className="bg-white dark:bg-slate-900 p-4 rounded-xl border border-slate-200 dark:border-slate-800 shadow-xs">
+              <div className="bg-white dark:bg-black p-4 rounded-xl border border-slate-200 dark:border-neutral-800 shadow-xs">
                 <div className="flex items-center justify-between text-[11px] font-bold uppercase tracking-wider text-slate-400">
                   <span>Visiteurs uniques (30j)</span>
                   <Users className="w-4 h-4 text-purple-600 dark:text-purple-400" />
@@ -1364,7 +1364,7 @@ export const AdminDashboardView: React.FC<AdminDashboardViewProps> = ({ onNaviga
                 <div className="text-[11px] text-slate-400 mt-1">fréquentation mensuelle</div>
               </div>
 
-              <div className="bg-white dark:bg-slate-900 p-4 rounded-xl border border-slate-200 dark:border-slate-800 shadow-xs">
+              <div className="bg-white dark:bg-black p-4 rounded-xl border border-slate-200 dark:border-neutral-800 shadow-xs">
                 <div className="flex items-center justify-between text-[11px] font-bold uppercase tracking-wider text-slate-400">
                   <span>Total vues (30j)</span>
                   <Eye className="w-4 h-4 text-purple-600 dark:text-purple-400" />
@@ -1377,12 +1377,12 @@ export const AdminDashboardView: React.FC<AdminDashboardViewProps> = ({ onNaviga
             </div>
 
             {/* Détail journalier avec barre visuelle */}
-            <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 overflow-hidden shadow-xs">
-              <div className="p-4 border-b border-slate-100 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2">
+            <div className="bg-white dark:bg-black rounded-2xl border border-slate-200 dark:border-neutral-800 overflow-hidden shadow-xs">
+              <div className="p-4 border-b border-slate-100 dark:border-neutral-800 flex flex-wrap items-center justify-between gap-2">
                 <h4 className="text-sm font-bold text-slate-900 dark:text-white">
                   Fréquentation quotidienne ({analyticsPeriod === 'week' ? '7 derniers jours' : '30 derniers jours'})
                 </h4>
-                <span className="text-xs text-slate-500 dark:text-slate-400">
+                <span className="text-xs text-slate-500 dark:text-neutral-400">
                   Visiteurs uniques et pages vues par jour
                 </span>
               </div>
@@ -1390,7 +1390,7 @@ export const AdminDashboardView: React.FC<AdminDashboardViewProps> = ({ onNaviga
               <div className="overflow-x-auto">
                 <table className="min-w-full text-xs">
                   <thead>
-                    <tr className="bg-slate-50 dark:bg-slate-800/70 text-slate-500 dark:text-slate-400 text-left uppercase tracking-wider text-[10px]">
+                    <tr className="bg-slate-50 dark:bg-neutral-900/70 text-slate-500 dark:text-neutral-400 text-left uppercase tracking-wider text-[10px]">
                       <th className="px-4 py-2.5 font-bold">Date</th>
                       <th className="px-4 py-2.5 font-bold">Visiteurs</th>
                       <th className="px-4 py-2.5 font-bold">Vues</th>
@@ -1402,12 +1402,12 @@ export const AdminDashboardView: React.FC<AdminDashboardViewProps> = ({ onNaviga
                       const viewsNum = Number(d.views || 0);
                       const pct = Math.min(100, Math.round((viewsNum / maxDailyViews) * 100));
                       return (
-                        <tr key={d.date} className="hover:bg-slate-50/70 dark:hover:bg-slate-800/40">
-                          <td className="px-4 py-2.5 font-mono text-slate-700 dark:text-slate-300 whitespace-nowrap">{d.date}</td>
+                        <tr key={d.date} className="hover:bg-slate-50/70 dark:hover:bg-neutral-900/40">
+                          <td className="px-4 py-2.5 font-mono text-slate-700 dark:text-neutral-300 whitespace-nowrap">{d.date}</td>
                           <td className="px-4 py-2.5 font-bold text-slate-900 dark:text-white tabular-nums">{d.visitors ?? 0}</td>
                           <td className="px-4 py-2.5 font-bold text-emerald-700 dark:text-emerald-400 tabular-nums">{viewsNum}</td>
                           <td className="px-4 py-2.5 hidden sm:table-cell">
-                            <div className="w-full h-2 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+                            <div className="w-full h-2 bg-slate-100 dark:bg-neutral-900 rounded-full overflow-hidden">
                               <div
                                 className="h-full bg-emerald-500 rounded-full transition-all"
                                 style={{ width: `${viewsNum > 0 ? Math.max(4, pct) : 0}%` }}
@@ -1430,12 +1430,12 @@ export const AdminDashboardView: React.FC<AdminDashboardViewProps> = ({ onNaviga
             </div>
 
             {/* Top 10 biens les plus vus */}
-            <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 overflow-hidden shadow-xs">
-              <div className="p-4 border-b border-slate-100 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2">
+            <div className="bg-white dark:bg-black rounded-2xl border border-slate-200 dark:border-neutral-800 overflow-hidden shadow-xs">
+              <div className="p-4 border-b border-slate-100 dark:border-neutral-800 flex flex-wrap items-center justify-between gap-2">
                 <h4 className="text-sm font-bold text-slate-900 dark:text-white">
                   Top 10 biens les plus vus ({analyticsPeriod === 'week' ? 'Semaine' : 'Mois'})
                 </h4>
-                <span className="text-xs text-slate-500 dark:text-slate-400">
+                <span className="text-xs text-slate-500 dark:text-neutral-400">
                   Classement par consultations récentes
                 </span>
               </div>
@@ -1461,9 +1461,9 @@ export const AdminDashboardView: React.FC<AdminDashboardViewProps> = ({ onNaviga
                             {l.periodViews} vues
                           </span>
                         </div>
-                        <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-500 dark:text-slate-400 pl-8">
+                        <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-500 dark:text-neutral-400 pl-8">
                           <span>{l.neighborhoodName} · {formatFCFA(l.monthlyRent, true)}</span>
-                          <span className="tabular-nums">Total : <strong className="text-slate-700 dark:text-slate-300">{l.totalViews}</strong></span>
+                          <span className="tabular-nums">Total : <strong className="text-slate-700 dark:text-neutral-300">{l.totalViews}</strong></span>
                         </div>
                       </div>
                     ))}
@@ -1473,7 +1473,7 @@ export const AdminDashboardView: React.FC<AdminDashboardViewProps> = ({ onNaviga
                   <div className="hidden md:block overflow-x-auto">
                     <table className="min-w-full text-xs">
                       <thead>
-                        <tr className="bg-slate-50 dark:bg-slate-800/70 text-slate-500 dark:text-slate-400 text-left uppercase tracking-wider text-[10px]">
+                        <tr className="bg-slate-50 dark:bg-neutral-900/70 text-slate-500 dark:text-neutral-400 text-left uppercase tracking-wider text-[10px]">
                           <th className="px-4 py-2.5 font-bold">Rang</th>
                           <th className="px-4 py-2.5 font-bold">Bien</th>
                           <th className="px-4 py-2.5 font-bold">Quartier</th>
@@ -1484,13 +1484,13 @@ export const AdminDashboardView: React.FC<AdminDashboardViewProps> = ({ onNaviga
                       </thead>
                       <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
                         {topListings.map((l: any, idx: number) => (
-                          <tr key={l.listingId} className="hover:bg-slate-50/70 dark:hover:bg-slate-800/40">
+                          <tr key={l.listingId} className="hover:bg-slate-50/70 dark:hover:bg-neutral-900/40">
                             <td className="px-4 py-2.5 font-black text-emerald-700 dark:text-emerald-400">#{idx + 1}</td>
                             <td className="px-4 py-2.5 font-bold text-slate-900 dark:text-white">{l.title}</td>
-                            <td className="px-4 py-2.5 text-slate-600 dark:text-slate-300">{l.neighborhoodName}</td>
-                            <td className="px-4 py-2.5 font-semibold text-slate-800 dark:text-slate-200 tabular-nums">{formatFCFA(l.monthlyRent, true)}</td>
+                            <td className="px-4 py-2.5 text-slate-600 dark:text-neutral-300">{l.neighborhoodName}</td>
+                            <td className="px-4 py-2.5 font-semibold text-slate-800 dark:text-neutral-200 tabular-nums">{formatFCFA(l.monthlyRent, true)}</td>
                             <td className="px-4 py-2.5 font-extrabold text-emerald-700 dark:text-emerald-400 tabular-nums">{l.periodViews}</td>
-                            <td className="px-4 py-2.5 font-semibold text-slate-700 dark:text-slate-300 tabular-nums">{l.totalViews}</td>
+                            <td className="px-4 py-2.5 font-semibold text-slate-700 dark:text-neutral-300 tabular-nums">{l.totalViews}</td>
                           </tr>
                         ))}
                       </tbody>
@@ -1516,14 +1516,14 @@ export const AdminDashboardView: React.FC<AdminDashboardViewProps> = ({ onNaviga
 
         return (
           <div className="mt-6 space-y-4">
-            <div className="bg-white dark:bg-slate-900 p-4 sm:p-5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+            <div className="bg-white dark:bg-black p-4 sm:p-5 rounded-2xl border border-slate-200 dark:border-neutral-800 shadow-xs flex flex-col lg:flex-row lg:items-center justify-between gap-4">
               <div>
                 <h3 className="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white flex items-center gap-2">
                   <Users className="w-5 h-5 text-emerald-600 shrink-0" />
                   <span>Clients connectés ({tenants.length})</span>
                 </h3>
-                <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-                  Synchronisé en temps réel avec la table <code className="font-mono bg-slate-100 dark:bg-slate-800 px-1.5 py-0.5 rounded text-emerald-700 dark:text-emerald-400">public.clients</code> (nom &amp; prénom, téléphone, adresse email). Réservé à l'administrateur.
+                <p className="text-xs text-slate-500 dark:text-neutral-400 mt-0.5">
+                  Synchronisé en temps réel avec la table <code className="font-mono bg-slate-100 dark:bg-neutral-900 px-1.5 py-0.5 rounded text-emerald-700 dark:text-emerald-400">public.clients</code> (nom &amp; prénom, téléphone, adresse email). Réservé à l'administrateur.
                 </p>
               </div>
               <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 w-full lg:w-auto">
@@ -1532,7 +1532,7 @@ export const AdminDashboardView: React.FC<AdminDashboardViewProps> = ({ onNaviga
                   value={tenantSearch}
                   onChange={(e) => setTenantSearch(e.target.value)}
                   placeholder="Rechercher email, nom ou téléphone"
-                  className="px-3 py-2 text-xs rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:ring-2 focus:ring-emerald-500 outline-none sm:w-64"
+                  className="px-3 py-2 text-xs rounded-xl border border-slate-300 dark:border-neutral-700 bg-white dark:bg-neutral-900 text-slate-900 dark:text-white focus:ring-2 focus:ring-emerald-500 outline-none sm:w-64"
                 />
                 <button
                   type="button"
@@ -1542,7 +1542,7 @@ export const AdminDashboardView: React.FC<AdminDashboardViewProps> = ({ onNaviga
                     setCopiedEmails(true);
                     setTimeout(() => setCopiedEmails(false), 2500);
                   }}
-                  className="inline-flex items-center justify-center gap-1.5 px-3 py-2 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-750 rounded-xl text-xs font-bold transition-colors cursor-pointer disabled:opacity-50"
+                  className="inline-flex items-center justify-center gap-1.5 px-3 py-2 bg-white dark:bg-neutral-900 border border-slate-200 dark:border-neutral-700 text-slate-700 dark:text-neutral-200 hover:bg-slate-50 dark:hover:bg-neutral-800 rounded-xl text-xs font-bold transition-colors cursor-pointer disabled:opacity-50"
                 >
                   {copiedEmails ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Mail className="w-3.5 h-3.5 text-emerald-600" />}
                   <span>{copiedEmails ? 'Emails copiés !' : 'Copier les emails'}</span>
@@ -1551,7 +1551,7 @@ export const AdminDashboardView: React.FC<AdminDashboardViewProps> = ({ onNaviga
                   type="button"
                   onClick={() => void loadTenants()}
                   disabled={tenantsLoading}
-                  className="inline-flex items-center justify-center gap-1.5 px-3 py-2 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-750 rounded-xl text-xs font-bold transition-colors cursor-pointer disabled:opacity-50"
+                  className="inline-flex items-center justify-center gap-1.5 px-3 py-2 bg-white dark:bg-neutral-900 border border-slate-200 dark:border-neutral-700 text-slate-700 dark:text-neutral-200 hover:bg-slate-50 dark:hover:bg-neutral-800 rounded-xl text-xs font-bold transition-colors cursor-pointer disabled:opacity-50"
                 >
                   <RefreshCw className={`w-3.5 h-3.5 text-emerald-600 ${tenantsLoading ? 'animate-spin' : ''}`} />
                   <span>Actualiser</span>
@@ -1575,7 +1575,7 @@ export const AdminDashboardView: React.FC<AdminDashboardViewProps> = ({ onNaviga
               </div>
             )}
 
-            <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 overflow-hidden shadow-xs">
+            <div className="bg-white dark:bg-black rounded-2xl border border-slate-200 dark:border-neutral-800 overflow-hidden shadow-xs">
               {filtered.length === 0 && !tenantsError ? (
                 <div className="p-8 text-center text-xs text-slate-400">
                   {tenantsLoading ? 'Chargement…' : 'Aucun client connecté pour le moment.'}
@@ -1593,9 +1593,9 @@ export const AdminDashboardView: React.FC<AdminDashboardViewProps> = ({ onNaviga
                         ) : (
                           <div className="text-sm font-bold text-slate-400">Email non renseigné</div>
                         )}
-                        <div className="text-xs text-slate-700 dark:text-slate-200 font-semibold">{t.fullName}</div>
+                        <div className="text-xs text-slate-700 dark:text-neutral-200 font-semibold">{t.fullName}</div>
                         {t.phone && (
-                          <a href={`tel:${t.phone}`} className="text-xs font-mono text-slate-600 dark:text-slate-300 hover:underline block">
+                          <a href={`tel:${t.phone}`} className="text-xs font-mono text-slate-600 dark:text-neutral-300 hover:underline block">
                             {t.phone}
                           </a>
                         )}
@@ -1610,7 +1610,7 @@ export const AdminDashboardView: React.FC<AdminDashboardViewProps> = ({ onNaviga
                   <div className="hidden md:block overflow-x-auto">
                     <table className="min-w-full text-xs">
                       <thead>
-                        <tr className="bg-slate-50 dark:bg-slate-800/70 text-slate-500 dark:text-slate-400 text-left uppercase tracking-wider text-[10px]">
+                        <tr className="bg-slate-50 dark:bg-neutral-900/70 text-slate-500 dark:text-neutral-400 text-left uppercase tracking-wider text-[10px]">
                           <th className="px-4 py-2.5 font-bold">Nom &amp; Prénom</th>
                           <th className="px-4 py-2.5 font-bold">Numéro de téléphone</th>
                           <th className="px-4 py-2.5 font-bold">Adresse Email</th>
@@ -1621,9 +1621,9 @@ export const AdminDashboardView: React.FC<AdminDashboardViewProps> = ({ onNaviga
                       </thead>
                       <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
                         {filtered.map((t) => (
-                          <tr key={t.id} className="hover:bg-slate-50/70 dark:hover:bg-slate-800/40">
+                          <tr key={t.id} className="hover:bg-slate-50/70 dark:hover:bg-neutral-900/40">
                             <td className="px-4 py-2.5 font-bold text-slate-900 dark:text-white">{t.fullName}</td>
-                            <td className="px-4 py-2.5 font-mono font-semibold text-slate-700 dark:text-slate-300">
+                            <td className="px-4 py-2.5 font-mono font-semibold text-slate-700 dark:text-neutral-300">
                               {t.phone ? (
                                 <a href={`tel:${t.phone}`} className="hover:underline">
                                   {t.phone}
@@ -1641,11 +1641,11 @@ export const AdminDashboardView: React.FC<AdminDashboardViewProps> = ({ onNaviga
                                 <span className="text-slate-400">—</span>
                               )}
                             </td>
-                            <td className="px-4 py-2.5 text-slate-600 dark:text-slate-300">
+                            <td className="px-4 py-2.5 text-slate-600 dark:text-neutral-300">
                               {t.provider === 'google' ? 'Google' : t.provider === 'demande_visite' ? 'Demande de visite' : 'Espace client'}
                             </td>
-                            <td className="px-4 py-2.5 tabular-nums text-slate-700 dark:text-slate-300">{t.loginCount}</td>
-                            <td className="px-4 py-2.5 text-slate-600 dark:text-slate-300 whitespace-nowrap">{formatDateFR(t.lastLoginAt)}</td>
+                            <td className="px-4 py-2.5 tabular-nums text-slate-700 dark:text-neutral-300">{t.loginCount}</td>
+                            <td className="px-4 py-2.5 text-slate-600 dark:text-neutral-300 whitespace-nowrap">{formatDateFR(t.lastLoginAt)}</td>
                           </tr>
                         ))}
                       </tbody>
@@ -1677,7 +1677,7 @@ export const AdminDashboardView: React.FC<AdminDashboardViewProps> = ({ onNaviga
                     {systemHealth ? 'En ligne' : 'Vérification…'}
                   </span>
                 </div>
-                <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+                <p className="text-xs text-slate-500 dark:text-neutral-400 mt-0.5">
                   Base de données, stockage photos, sessions agences et statistiques.
                 </p>
               </div>
@@ -1695,7 +1695,7 @@ export const AdminDashboardView: React.FC<AdminDashboardViewProps> = ({ onNaviga
 
           {/* Grille des 4 Piliers de Résilience */}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            <div className="bg-white dark:bg-slate-900 p-4 rounded-xl border border-slate-200 dark:border-slate-800 shadow-2xs space-y-2">
+            <div className="bg-white dark:bg-black p-4 rounded-xl border border-slate-200 dark:border-neutral-800 shadow-2xs space-y-2">
               <div className="flex items-center justify-between">
                 <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400">Routage &amp; Déploiement</span>
                 <Server className="w-4 h-4 text-emerald-600" />
@@ -1703,12 +1703,12 @@ export const AdminDashboardView: React.FC<AdminDashboardViewProps> = ({ onNaviga
               <div className="text-base font-extrabold text-slate-900 dark:text-white">
                 SPA Vercel Active
               </div>
-              <p className="text-[11px] text-slate-500 dark:text-slate-400 leading-snug">
+              <p className="text-[11px] text-slate-500 dark:text-neutral-400 leading-snug">
                 Passerelles directes pour <code>/admin</code> et <code>/espace-agence</code> adaptées smartphone, tablette et desktop.
               </p>
             </div>
 
-            <div className="bg-white dark:bg-slate-900 p-4 rounded-xl border border-slate-200 dark:border-slate-800 shadow-2xs space-y-2">
+            <div className="bg-white dark:bg-black p-4 rounded-xl border border-slate-200 dark:border-neutral-800 shadow-2xs space-y-2">
               <div className="flex items-center justify-between">
                 <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400">Base de Données</span>
                 <ShieldCheck className="w-4 h-4 text-emerald-600" />
@@ -1716,12 +1716,12 @@ export const AdminDashboardView: React.FC<AdminDashboardViewProps> = ({ onNaviga
               <div className="text-base font-extrabold text-emerald-700 dark:text-emerald-400">
                 Supabase Connecté
               </div>
-              <p className="text-[11px] text-slate-500 dark:text-slate-400 leading-snug">
+              <p className="text-[11px] text-slate-500 dark:text-neutral-400 leading-snug">
                 PostgreSQL + RLS + Sessions isolées par agence et persistance complète en temps réel.
               </p>
             </div>
 
-            <div className="bg-white dark:bg-slate-900 p-4 rounded-xl border border-slate-200 dark:border-slate-800 shadow-2xs space-y-2">
+            <div className="bg-white dark:bg-black p-4 rounded-xl border border-slate-200 dark:border-neutral-800 shadow-2xs space-y-2">
               <div className="flex items-center justify-between">
                 <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400">Stockage &amp; Médias</span>
                 <CheckCircle2 className="w-4 h-4 text-emerald-600" />
@@ -1729,12 +1729,12 @@ export const AdminDashboardView: React.FC<AdminDashboardViewProps> = ({ onNaviga
               <div className="text-base font-extrabold text-slate-900 dark:text-white">
                 Supabase Storage
               </div>
-              <p className="text-[11px] text-slate-500 dark:text-slate-400 leading-snug">
+              <p className="text-[11px] text-slate-500 dark:text-neutral-400 leading-snug">
                 Bucket <code>property-photos</code> connecté avec compression automatique et affichage direct sur les annonces.
               </p>
             </div>
 
-            <div className="bg-white dark:bg-slate-900 p-4 rounded-xl border border-slate-200 dark:border-slate-800 shadow-2xs space-y-2">
+            <div className="bg-white dark:bg-black p-4 rounded-xl border border-slate-200 dark:border-neutral-800 shadow-2xs space-y-2">
               <div className="flex items-center justify-between">
                 <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400">Réception Demandes</span>
                 <Mail className="w-4 h-4 text-emerald-600" />
@@ -1742,7 +1742,7 @@ export const AdminDashboardView: React.FC<AdminDashboardViewProps> = ({ onNaviga
               <div className="text-base font-extrabold text-slate-900 dark:text-white">
                 Centralisation Temps Réel
               </div>
-              <p className="text-[11px] text-slate-500 dark:text-slate-400 leading-snug">
+              <p className="text-[11px] text-slate-500 dark:text-neutral-400 leading-snug">
                 Toutes les demandes locataires et inscriptions d’agences arrivent directement dans ce panneau administrateur.
               </p>
             </div>
@@ -1750,7 +1750,7 @@ export const AdminDashboardView: React.FC<AdminDashboardViewProps> = ({ onNaviga
 
           {/* Rapport d'Audit Système */}
           {aiReport && (
-            <div className="bg-white dark:bg-slate-900 rounded-2xl border border-emerald-200 dark:border-emerald-800 overflow-hidden shadow-xs animate-in fade-in duration-200">
+            <div className="bg-white dark:bg-black rounded-2xl border border-emerald-200 dark:border-emerald-800 overflow-hidden shadow-xs animate-in fade-in duration-200">
               <div className="p-5 bg-emerald-50/70 dark:bg-emerald-950/40 border-b border-emerald-100 dark:border-emerald-900 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
                 <div className="flex items-center gap-2.5">
                   <Activity className="w-5 h-5 text-emerald-600" />
@@ -1764,8 +1764,8 @@ export const AdminDashboardView: React.FC<AdminDashboardViewProps> = ({ onNaviga
                   </div>
                 </div>
 
-                <div className="flex items-center gap-2 bg-white dark:bg-slate-900 px-3 py-1.5 rounded-xl border border-emerald-200 dark:border-emerald-800 shadow-2xs">
-                  <span className="text-xs font-semibold text-slate-600 dark:text-slate-300">Score de santé globale :</span>
+                <div className="flex items-center gap-2 bg-white dark:bg-black px-3 py-1.5 rounded-xl border border-emerald-200 dark:border-emerald-800 shadow-2xs">
+                  <span className="text-xs font-semibold text-slate-600 dark:text-neutral-300">Score de santé globale :</span>
                   <span className={`text-sm font-black ${aiReport.healthScore >= 90 ? 'text-emerald-700 dark:text-emerald-400' : 'text-amber-700'}`}>
                     {typeof aiReport.healthScore === 'number' ? `${aiReport.healthScore} / 100` : 'Non vérifié'}
                   </span>
@@ -1774,8 +1774,8 @@ export const AdminDashboardView: React.FC<AdminDashboardViewProps> = ({ onNaviga
 
               <div className="p-6 space-y-5">
                 {/* Verdict Diagnostic */}
-                <div className="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 text-xs">
-                  <div className="font-bold text-slate-800 dark:text-slate-200 uppercase tracking-wider text-[10px] mb-1">
+                <div className="p-4 rounded-xl bg-slate-50 dark:bg-neutral-900/70 border border-slate-200 dark:border-neutral-700 text-xs">
+                  <div className="font-bold text-slate-800 dark:text-neutral-200 uppercase tracking-wider text-[10px] mb-1">
                     Statut Opérationnel :
                   </div>
                   <p className="text-slate-900 dark:text-white font-semibold leading-relaxed">
@@ -1790,14 +1790,14 @@ export const AdminDashboardView: React.FC<AdminDashboardViewProps> = ({ onNaviga
                   </h5>
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                     {(aiReport.modulesChecked || []).map((m: any, idx: number) => (
-                      <div key={idx} className="p-3 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl text-xs space-y-1">
+                      <div key={idx} className="p-3 bg-white dark:bg-black border border-slate-200 dark:border-neutral-800 rounded-xl text-xs space-y-1">
                         <div className="flex items-center justify-between gap-2">
-                          <span className="font-bold text-slate-800 dark:text-slate-100">{m.name}</span>
+                          <span className="font-bold text-slate-800 dark:text-white">{m.name}</span>
                           <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold shrink-0 ${m.status === 'VALIDE' ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}`}>
                             {m.status}
                           </span>
                         </div>
-                        <p className="text-[11px] text-slate-500 dark:text-slate-400">{m.detail}</p>
+                        <p className="text-[11px] text-slate-500 dark:text-neutral-400">{m.detail}</p>
                       </div>
                     ))}
                   </div>

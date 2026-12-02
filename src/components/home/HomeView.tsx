@@ -31,31 +31,31 @@ export const HomeView: React.FC<HomeViewProps> = ({
     <div className="space-y-10 sm:space-y-16 pb-10 sm:pb-12 transition-colors">
       
       {/* 1. Accueil et recherche */}
-      <section className="bg-white dark:bg-slate-950 text-black dark:text-white border-b border-neutral-200 dark:border-slate-800">
+      <section className="bg-white dark:bg-black text-black dark:text-white border-b border-neutral-200 dark:border-neutral-800">
         <div className="mx-auto grid max-w-7xl items-center gap-8 px-4 pb-10 pt-8 sm:px-6 sm:pb-16 sm:pt-14 lg:grid-cols-[1.05fr_0.95fr] lg:gap-12 lg:px-8 lg:py-20">
           <div className="relative z-10">
-            <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-neutral-300 dark:border-slate-700 bg-neutral-50 dark:bg-slate-900 px-3 py-1.5 text-xs font-semibold text-black dark:text-slate-200">
+            <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-neutral-300 dark:border-neutral-700 bg-neutral-50 dark:bg-black px-3 py-1.5 text-xs font-semibold text-black dark:text-neutral-200">
               <MapPin className="h-3.5 w-3.5 text-black dark:text-white" />
               <span>{t('dakarSenegal')}</span>
             </div>
             <h1 className="max-w-2xl text-3xl font-bold leading-[1.08] tracking-[-0.04em] text-black dark:text-white text-balance sm:text-5xl lg:text-6xl">
               {t('heroTitle')}
             </h1>
-            <p className="mt-5 max-w-xl text-sm leading-7 text-neutral-600 dark:text-slate-300 sm:text-base">
+            <p className="mt-5 max-w-xl text-sm leading-7 text-neutral-600 dark:text-neutral-300 sm:text-base">
               {t('heroSubtitle')}
             </p>
 
-            <div className="mt-8 max-w-2xl rounded-2xl bg-white dark:bg-slate-900 p-2 text-black dark:text-white border border-neutral-300 dark:border-slate-700 shadow-xs sm:p-3">
+            <div className="mt-8 max-w-2xl rounded-2xl bg-white dark:bg-black p-2 text-black dark:text-white border border-neutral-300 dark:border-neutral-700 shadow-xs sm:p-3">
               <SearchBar onSearch={onSearch} />
             </div>
 
-            <div className="mt-5 flex flex-wrap items-center gap-x-2.5 gap-y-2 text-xs text-neutral-600 dark:text-slate-300">
+            <div className="mt-5 flex flex-wrap items-center gap-x-2.5 gap-y-2 text-xs text-neutral-600 dark:text-neutral-300">
               <span className="font-semibold text-black dark:text-white">{t('heroPopularNeighborhoods')}</span>
               {popularNeighborhoods.slice(0, 5).map((n) => (
                 <button
                   key={n.id}
                   onClick={() => onSearch({ neighborhoodSlug: n.slug, propertyType: 'all', maxRent: '' })}
-                  className="rounded-full border border-neutral-300 dark:border-slate-700 px-3 py-1.5 text-black dark:text-slate-200 transition-colors hover:border-black hover:bg-black hover:text-white dark:hover:border-white dark:hover:bg-white dark:hover:text-black cursor-pointer"
+                  className="rounded-full border border-neutral-300 dark:border-neutral-700 px-3 py-1.5 text-black dark:text-neutral-200 transition-colors hover:border-black hover:bg-black hover:text-white dark:hover:border-white dark:hover:bg-white dark:hover:text-black cursor-pointer"
                 >
                   {n.name}
                 </button>
@@ -67,12 +67,12 @@ export const HomeView: React.FC<HomeViewProps> = ({
             <img
               src="/assets/hero-dakar.svg"
               alt="Illustration des immeubles et du littoral de Dakar"
-              className="aspect-[1.13/1] w-full rounded-2xl object-cover border border-neutral-200 dark:border-slate-800 sm:rounded-3xl"
+              className="aspect-[1.13/1] w-full rounded-2xl object-cover border border-neutral-200 dark:border-neutral-800 sm:rounded-3xl"
               fetchPriority="high"
             />
-            <div className="mt-3 flex items-center justify-between rounded-xl border border-neutral-200 dark:border-slate-800 bg-neutral-50 dark:bg-slate-900 px-4 py-3 text-black dark:text-white">
+            <div className="mt-3 flex items-center justify-between rounded-xl border border-neutral-200 dark:border-neutral-800 bg-neutral-50 dark:bg-black px-4 py-3 text-black dark:text-white">
               <div>
-                <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-neutral-500 dark:text-slate-400">Dakar, Sénégal</p>
+                <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-neutral-500 dark:text-neutral-400">Dakar, Sénégal</p>
                 <p className="mt-0.5 text-sm font-semibold text-black dark:text-white">Un logement à votre rythme</p>
               </div>
               <MapPin className="h-4 w-4 text-black dark:text-white" />
@@ -85,7 +85,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
           <div>
-            <div className="text-xs font-bold uppercase tracking-wider text-neutral-500 dark:text-slate-400">
+            <div className="text-xs font-bold uppercase tracking-wider text-neutral-500 dark:text-neutral-400">
               {t('cardAvailable')}
             </div>
             <h2 className="text-2xl font-extrabold text-black dark:text-white tracking-tight mt-1">
@@ -110,7 +110,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
               onClick={() => onSelectListing(listing)}
             />
           )) : (
-            <p className="col-span-full rounded-xl border border-dashed border-slate-300 p-8 text-center text-sm text-slate-600 dark:border-slate-700 dark:text-slate-300">
+            <p className="col-span-full rounded-xl border border-dashed border-slate-300 p-8 text-center text-sm text-slate-600 dark:border-neutral-700 dark:text-neutral-300">
               Les annonces seront affichées ici dès que les agences partenaires auront publié leurs biens.
             </p>
           )}
@@ -118,16 +118,16 @@ export const HomeView: React.FC<HomeViewProps> = ({
       </section>
 
       {/* 3. QUARTIERS POPULAIRES DE DAKAR */}
-      <section className="bg-white dark:bg-slate-900/60 py-10 sm:py-12 border-y border-neutral-200 dark:border-slate-800 transition-colors">
+      <section className="bg-white dark:bg-black/60 py-10 sm:py-12 border-y border-neutral-200 dark:border-neutral-800 transition-colors">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-2xl mx-auto mb-8">
-            <div className="text-xs font-bold uppercase tracking-wider text-neutral-500 dark:text-slate-400">
+            <div className="text-xs font-bold uppercase tracking-wider text-neutral-500 dark:text-neutral-400">
               {t('dakarSenegal')}
             </div>
             <h2 className="text-2xl font-extrabold text-black dark:text-white tracking-tight mt-1">
               {t('heroNeighborhoodLabel')}
             </h2>
-            <p className="text-xs text-neutral-500 dark:text-slate-400 mt-1">
+            <p className="text-xs text-neutral-500 dark:text-neutral-400 mt-1">
               {t('heroPopularNeighborhoods')}
             </p>
           </div>
@@ -142,16 +142,16 @@ export const HomeView: React.FC<HomeViewProps> = ({
                 <button
                   key={neighborhood.id}
                   onClick={() => onSearch({ neighborhoodSlug: neighborhood.slug, propertyType: 'all', maxRent: '' })}
-                  className="p-4 rounded-xl border border-neutral-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:border-black dark:hover:border-white transition-all text-left group cursor-pointer"
+                  className="p-4 rounded-xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-black hover:border-black dark:hover:border-white transition-all text-left group cursor-pointer"
                 >
                   <div className="flex items-center gap-1.5 text-black dark:text-white mb-1">
                     <MapPin className="w-4 h-4" />
-                    <span className="text-xs font-bold uppercase tracking-wider text-neutral-500 dark:text-slate-400">Dakar</span>
+                    <span className="text-xs font-bold uppercase tracking-wider text-neutral-500 dark:text-neutral-400">Dakar</span>
                   </div>
-                  <h3 className="text-sm font-bold text-black dark:text-slate-100">
+                  <h3 className="text-sm font-bold text-black dark:text-white">
                     {neighborhood.name}
                   </h3>
-                  <div className="text-[11px] text-neutral-500 dark:text-slate-400 mt-1">
+                  <div className="text-[11px] text-neutral-500 dark:text-neutral-400 mt-1">
                     {count > 0 ? `${count} ${t('heroPropertiesAvailable')}` : t('heroOnDemand')}
                   </div>
                 </button>
@@ -163,9 +163,9 @@ export const HomeView: React.FC<HomeViewProps> = ({
 
       {/* 4. ENGAGEMENT & PRINCIPE DE FONCTIONNEMENT */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="bg-neutral-50 dark:bg-slate-900 rounded-2xl text-black dark:text-white p-6 sm:p-10 lg:p-12 border border-neutral-200 dark:border-slate-800 transition-colors">
+        <div className="bg-neutral-50 dark:bg-black rounded-2xl text-black dark:text-white p-6 sm:p-10 lg:p-12 border border-neutral-200 dark:border-neutral-800 transition-colors">
           <div className="max-w-3xl">
-            <div className="inline-flex items-center gap-2 bg-white dark:bg-slate-800 border border-neutral-300 dark:border-slate-700 text-black dark:text-white text-xs font-semibold px-3 py-1 rounded-md mb-4">
+            <div className="inline-flex items-center gap-2 bg-white dark:bg-neutral-900 border border-neutral-300 dark:border-neutral-700 text-black dark:text-white text-xs font-semibold px-3 py-1 rounded-md mb-4">
               <ShieldCheck className="w-4 h-4" />
               <span>{t('dakarSenegal')}</span>
             </div>
@@ -174,7 +174,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
               {t('detailPrivacyProtected')}
             </h2>
             
-            <p className="text-sm text-neutral-600 dark:text-slate-300 mt-3 leading-relaxed">
+            <p className="text-sm text-neutral-600 dark:text-neutral-300 mt-3 leading-relaxed">
               {t('detailPrivacyProtectedDesc')}
             </p>
 
@@ -184,7 +184,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
                   1
                 </div>
                 <h4 className="text-sm font-bold text-black dark:text-white">{t('navExplore')}</h4>
-                <p className="text-xs text-neutral-600 dark:text-slate-400 leading-relaxed">
+                <p className="text-xs text-neutral-600 dark:text-neutral-400 leading-relaxed">
                   {t('searchSearchPlaceholder')}
                 </p>
               </div>
@@ -194,7 +194,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
                   2
                 </div>
                 <h4 className="text-sm font-bold text-black dark:text-white">{t('reqModalTitle')}</h4>
-                <p className="text-xs text-neutral-600 dark:text-slate-400 leading-relaxed">
+                <p className="text-xs text-neutral-600 dark:text-neutral-400 leading-relaxed">
                   {t('reqModalSubtitle')}
                 </p>
               </div>
@@ -204,7 +204,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
                   3
                 </div>
                 <h4 className="text-sm font-bold text-black dark:text-white">{t('detailAvailableNow')}</h4>
-                <p className="text-xs text-neutral-600 dark:text-slate-400 leading-relaxed">
+                <p className="text-xs text-neutral-600 dark:text-neutral-400 leading-relaxed">
                   {t('confirmSuccessSubtitle')}
                 </p>
               </div>

@@ -29,14 +29,14 @@ export const ConfirmationView: React.FC<ConfirmationViewProps> = ({ requestId, o
         {t('confirmSuccessTitle')}
       </h1>
       
-      <p className="mt-3 text-base text-slate-600 dark:text-slate-300 leading-relaxed max-w-lg mx-auto">
+      <p className="mt-3 text-base text-slate-600 dark:text-neutral-300 leading-relaxed max-w-lg mx-auto">
         {t('confirmSuccessSubtitle')}
       </p>
 
       {/* Carte récapitulative */}
       {request && (
-        <div className="mt-8 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 text-left shadow-xs transition-colors">
-          <div className="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800">
+        <div className="mt-8 bg-white dark:bg-black border border-slate-200 dark:border-neutral-800 rounded-2xl p-6 text-left shadow-xs transition-colors">
+          <div className="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-neutral-800">
             <span className="text-xs font-bold text-slate-400 uppercase tracking-wider">
               {t('confirmDossierRef')}
             </span>
@@ -45,23 +45,23 @@ export const ConfirmationView: React.FC<ConfirmationViewProps> = ({ requestId, o
             </span>
           </div>
 
-          <div className="mt-4 space-y-2 text-sm text-slate-700 dark:text-slate-200">
+          <div className="mt-4 space-y-2 text-sm text-slate-700 dark:text-neutral-200">
             <div className="flex justify-between">
-              <span className="text-slate-500 dark:text-slate-400">{t('confirmProperty')}</span>
+              <span className="text-slate-500 dark:text-neutral-400">{t('confirmProperty')}</span>
               <span className="font-semibold text-slate-900 dark:text-white truncate max-w-[280px]">
                 {request.listingTitle}
               </span>
             </div>
             <div className="flex justify-between">
-              <span className="text-slate-500 dark:text-slate-400">{t('confirmNeighborhood')}</span>
+              <span className="text-slate-500 dark:text-neutral-400">{t('confirmNeighborhood')}</span>
               <span className="font-semibold text-slate-900 dark:text-white">{request.listingNeighborhood}</span>
             </div>
             <div className="flex justify-between">
-              <span className="text-slate-500 dark:text-slate-400">{t('confirmCandidate')}</span>
+              <span className="text-slate-500 dark:text-neutral-400">{t('confirmCandidate')}</span>
               <span className="font-semibold text-slate-900 dark:text-white">{request.fullName}</span>
             </div>
             <div className="flex justify-between">
-              <span className="text-slate-500 dark:text-slate-400">{t('confirmContactPhone')}</span>
+              <span className="text-slate-500 dark:text-neutral-400">{t('confirmContactPhone')}</span>
               <span className="font-mono font-semibold text-slate-900 dark:text-white">{request.phone}</span>
             </div>
           </div>

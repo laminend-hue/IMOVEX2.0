@@ -15,7 +15,7 @@ export const LegalModal: React.FC<LegalModalProps> = ({ type, onClose }) => {
       aria-modal="true"
       className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs overflow-y-auto"
     >
-      <div className="relative w-full max-w-2xl bg-white dark:bg-slate-900 rounded-2xl shadow-xl border border-slate-200 dark:border-slate-800 overflow-hidden my-8 max-h-[85vh] flex flex-col transition-colors">
+      <div className="relative w-full max-w-2xl bg-white dark:bg-black rounded-2xl shadow-xl border border-slate-200 dark:border-neutral-800 overflow-hidden my-8 max-h-[85vh] flex flex-col transition-colors">
         
         {/* Header */}
         <div className="flex items-center justify-between px-6 py-4 bg-slate-900 text-white shrink-0">
@@ -36,7 +36,7 @@ export const LegalModal: React.FC<LegalModalProps> = ({ type, onClose }) => {
         </div>
 
         {/* Content */}
-        <div className="p-6 space-y-4 overflow-y-auto text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+        <div className="p-6 space-y-4 overflow-y-auto text-xs text-slate-600 dark:text-neutral-300 leading-relaxed">
           {type === 'mentions' && (
             <>
               <h3 className="text-sm font-bold text-slate-900 dark:text-white">1. Éditeur de la plateforme</h3>
@@ -104,7 +104,7 @@ export const LegalModal: React.FC<LegalModalProps> = ({ type, onClose }) => {
         </div>
 
         {/* Footer */}
-        <div className="p-4 bg-slate-50 dark:bg-slate-800/80 border-t border-slate-100 dark:border-slate-800 flex justify-end shrink-0">
+        <div className="p-4 bg-slate-50 dark:bg-neutral-900/80 border-t border-slate-100 dark:border-neutral-800 flex justify-end shrink-0">
           <button
             onClick={onClose}
             className="px-4 py-2 bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold rounded-lg transition-colors cursor-pointer"

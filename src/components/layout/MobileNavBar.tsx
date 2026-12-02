@@ -27,7 +27,7 @@ export const MobileNavBar: React.FC<MobileNavBarProps> = ({
   return (
     <nav
       aria-label="Navigation mobile"
-      className="fixed bottom-0 inset-x-0 z-40 lg:hidden bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-t border-slate-200 dark:border-slate-800 shadow-[0_-4px_20px_rgba(0,0,0,0.06)] dark:shadow-[0_-4px_20px_rgba(0,0,0,0.4)] pb-[max(0.5rem,env(safe-area-inset-bottom,0.5rem))] pt-1 transition-colors"
+      className="fixed bottom-0 inset-x-0 z-40 lg:hidden bg-white/95 dark:bg-black/95 backdrop-blur-md border-t border-slate-200 dark:border-neutral-800 shadow-[0_-4px_20px_rgba(0,0,0,0.06)] dark:shadow-[0_-4px_20px_rgba(0,0,0,0.4)] pb-[max(0.5rem,env(safe-area-inset-bottom,0.5rem))] pt-1 transition-colors"
     >
       <div className="grid grid-cols-4 h-14 max-w-lg mx-auto items-center px-1 sm:px-3">
         
@@ -37,7 +37,7 @@ export const MobileNavBar: React.FC<MobileNavBarProps> = ({
           className={`flex flex-col items-center justify-center h-full py-1 rounded-xl transition-all relative cursor-pointer ${
             isHome
               ? 'text-emerald-600 dark:text-emerald-400 font-bold'
-              : 'text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200'
+              : 'text-slate-500 dark:text-neutral-400 hover:text-slate-800 dark:hover:text-slate-200'
           }`}
         >
           <div className="relative">
@@ -57,7 +57,7 @@ export const MobileNavBar: React.FC<MobileNavBarProps> = ({
           className={`flex flex-col items-center justify-center h-full py-1 rounded-xl transition-all relative cursor-pointer ${
             isSearch
               ? 'text-emerald-600 dark:text-emerald-400 font-bold'
-              : 'text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200'
+              : 'text-slate-500 dark:text-neutral-400 hover:text-slate-800 dark:hover:text-slate-200'
           }`}
         >
           <div className="relative">
@@ -82,7 +82,7 @@ export const MobileNavBar: React.FC<MobileNavBarProps> = ({
           className={`flex flex-col items-center justify-center h-full py-1 rounded-xl transition-all relative cursor-pointer ${
             isAgency
               ? 'text-emerald-600 dark:text-emerald-400 font-bold'
-              : 'text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200'
+              : 'text-slate-500 dark:text-neutral-400 hover:text-slate-800 dark:hover:text-slate-200'
           }`}
         >
           <div className="relative">
@@ -99,7 +99,7 @@ export const MobileNavBar: React.FC<MobileNavBarProps> = ({
         {/* 4. MON COMPTE / LOCATAIRE */}
         <button
           onClick={onOpenTenantAuth}
-          className="flex flex-col items-center justify-center h-full py-1 rounded-xl transition-all relative text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200 cursor-pointer"
+          className="flex flex-col items-center justify-center h-full py-1 rounded-xl transition-all relative text-slate-500 dark:text-neutral-400 hover:text-slate-800 dark:hover:text-slate-200 cursor-pointer"
         >
           <div className="relative">
             <User className="w-5 h-5" />

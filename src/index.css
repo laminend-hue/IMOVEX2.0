@@ -34,8 +34,8 @@
   }
 
   html.dark body {
-    color: #f8fafc;
-    background-color: #070b12;
+    color: #ffffff;
+    background-color: #000000;
   }
 
   html[dir="rtl"] {

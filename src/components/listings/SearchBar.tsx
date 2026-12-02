@@ -38,15 +38,15 @@ export const SearchBar: React.FC<SearchBarProps> = ({
   return (
     <form
       onSubmit={handleSubmit}
-      className={`bg-white dark:bg-slate-900 rounded-2xl shadow-lg border border-slate-200/80 dark:border-slate-800 p-2.5 sm:p-3 transition-colors ${
+      className={`bg-white dark:bg-black rounded-2xl shadow-lg border border-slate-200/80 dark:border-neutral-800 p-2.5 sm:p-3 transition-colors ${
         compact ? 'w-full' : 'max-w-4xl mx-auto'
       }`}
     >
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-7 gap-2 items-center">
         
         {/* Champ 1: Quartier */}
-        <div className="lg:col-span-2 px-3 py-2 rounded-xl hover:bg-slate-50 dark:hover:bg-slate-800/60 transition-colors border border-transparent hover:border-slate-200 dark:hover:border-slate-700 text-left">
-          <label htmlFor="search-neighborhood" className="block text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-0.5">
+        <div className="lg:col-span-2 px-3 py-2 rounded-xl hover:bg-slate-50 dark:hover:bg-neutral-900/60 transition-colors border border-transparent hover:border-slate-200 dark:hover:border-slate-700 text-left">
+          <label htmlFor="search-neighborhood" className="block text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-neutral-400 mb-0.5">
             {t('heroNeighborhoodLabel')}
           </label>
           <div className="flex items-center gap-2">
@@ -55,13 +55,13 @@ export const SearchBar: React.FC<SearchBarProps> = ({
               id="search-neighborhood"
               value={neighborhoodSlug}
               onChange={(e) => setNeighborhoodSlug(e.target.value)}
-              className="w-full text-sm font-medium text-slate-800 dark:text-slate-100 bg-transparent focus:outline-none cursor-pointer truncate"
+              className="w-full text-sm font-medium text-slate-800 dark:text-white bg-transparent focus:outline-none cursor-pointer truncate"
             >
-              <option value="" className="dark:bg-slate-900 dark:text-white">{t('heroAllNeighborhoods')}</option>
+              <option value="" className="dark:bg-black dark:text-white">{t('heroAllNeighborhoods')}</option>
               {neighborhoods
                 .filter((n) => n.isActive)
                 .map((n) => (
-                  <option key={n.id} value={n.slug} className="dark:bg-slate-900 dark:text-white">
+                  <option key={n.id} value={n.slug} className="dark:bg-black dark:text-white">
                     {n.name}
                   </option>
                 ))}
@@ -70,8 +70,8 @@ export const SearchBar: React.FC<SearchBarProps> = ({
         </div>
 
         {/* Champ 2: Type de bien */}
-        <div className="lg:col-span-2 px-3 py-2 rounded-xl hover:bg-slate-50 dark:hover:bg-slate-800/60 transition-colors border border-transparent hover:border-slate-200 dark:hover:border-slate-700 text-left">
-          <label htmlFor="search-type" className="block text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-0.5">
+        <div className="lg:col-span-2 px-3 py-2 rounded-xl hover:bg-slate-50 dark:hover:bg-neutral-900/60 transition-colors border border-transparent hover:border-slate-200 dark:hover:border-slate-700 text-left">
+          <label htmlFor="search-type" className="block text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-neutral-400 mb-0.5">
             {t('heroPropertyTypeLabel')}
           </label>
           <div className="flex items-center gap-2">
@@ -80,21 +80,21 @@ export const SearchBar: React.FC<SearchBarProps> = ({
               id="search-type"
               value={propertyType}
               onChange={(e) => setPropertyType(e.target.value)}
-              className="w-full text-sm font-medium text-slate-800 dark:text-slate-100 bg-transparent focus:outline-none cursor-pointer capitalize"
+              className="w-full text-sm font-medium text-slate-800 dark:text-white bg-transparent focus:outline-none cursor-pointer capitalize"
             >
-              <option value="all" className="dark:bg-slate-900 dark:text-white">{t('heroAllTypes')}</option>
-              <option value="appartement" className="dark:bg-slate-900 dark:text-white">{t('typeApartment')}</option>
-              <option value="villa" className="dark:bg-slate-900 dark:text-white">{t('typeVilla')}</option>
-              <option value="studio" className="dark:bg-slate-900 dark:text-white">{t('typeStudio')}</option>
-              <option value="maison" className="dark:bg-slate-900 dark:text-white">{t('typeHouse')}</option>
-              <option value="chambre" className="dark:bg-slate-900 dark:text-white">{t('typeRoom')}</option>
+              <option value="all" className="dark:bg-black dark:text-white">{t('heroAllTypes')}</option>
+              <option value="appartement" className="dark:bg-black dark:text-white">{t('typeApartment')}</option>
+              <option value="villa" className="dark:bg-black dark:text-white">{t('typeVilla')}</option>
+              <option value="studio" className="dark:bg-black dark:text-white">{t('typeStudio')}</option>
+              <option value="maison" className="dark:bg-black dark:text-white">{t('typeHouse')}</option>
+              <option value="chambre" className="dark:bg-black dark:text-white">{t('typeRoom')}</option>
             </select>
           </div>
         </div>
 
         {/* Champ 3: Budget Max */}
-        <div className="sm:col-span-2 lg:col-span-2 px-3 py-2 rounded-xl hover:bg-slate-50 dark:hover:bg-slate-800/60 transition-colors border border-transparent hover:border-slate-200 dark:hover:border-slate-700 text-left">
-          <label htmlFor="search-budget" className="block text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-0.5">
+        <div className="sm:col-span-2 lg:col-span-2 px-3 py-2 rounded-xl hover:bg-slate-50 dark:hover:bg-neutral-900/60 transition-colors border border-transparent hover:border-slate-200 dark:hover:border-slate-700 text-left">
+          <label htmlFor="search-budget" className="block text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-neutral-400 mb-0.5">
             {t('heroBudgetLabel')}
           </label>
           <div className="flex items-center gap-2">
@@ -103,16 +103,16 @@ export const SearchBar: React.FC<SearchBarProps> = ({
               id="search-budget"
               value={maxRent === '' ? '' : String(maxRent)}
               onChange={(e) => setMaxRent(e.target.value === '' ? '' : Number(e.target.value))}
-              className="w-full text-sm font-medium text-slate-800 dark:text-slate-100 bg-transparent focus:outline-none cursor-pointer tabular-nums"
+              className="w-full text-sm font-medium text-slate-800 dark:text-white bg-transparent focus:outline-none cursor-pointer tabular-nums"
             >
-              <option value="" className="dark:bg-slate-900 dark:text-white">{t('heroNoLimit')}</option>
-              <option value="150000" className="dark:bg-slate-900 dark:text-white">150 000 FCFA</option>
-              <option value="300000" className="dark:bg-slate-900 dark:text-white">300 000 FCFA</option>
-              <option value="500000" className="dark:bg-slate-900 dark:text-white">500 000 FCFA</option>
-              <option value="800000" className="dark:bg-slate-900 dark:text-white">800 000 FCFA</option>
-              <option value="1200000" className="dark:bg-slate-900 dark:text-white">1 200 000 FCFA</option>
-              <option value="2000000" className="dark:bg-slate-900 dark:text-white">2 000 000 FCFA</option>
-              <option value="3500000" className="dark:bg-slate-900 dark:text-white">3 500 000 FCFA</option>
+              <option value="" className="dark:bg-black dark:text-white">{t('heroNoLimit')}</option>
+              <option value="150000" className="dark:bg-black dark:text-white">150 000 FCFA</option>
+              <option value="300000" className="dark:bg-black dark:text-white">300 000 FCFA</option>
+              <option value="500000" className="dark:bg-black dark:text-white">500 000 FCFA</option>
+              <option value="800000" className="dark:bg-black dark:text-white">800 000 FCFA</option>
+              <option value="1200000" className="dark:bg-black dark:text-white">1 200 000 FCFA</option>
+              <option value="2000000" className="dark:bg-black dark:text-white">2 000 000 FCFA</option>
+              <option value="3500000" className="dark:bg-black dark:text-white">3 500 000 FCFA</option>
             </select>
           </div>
         </div>

@@ -133,12 +133,12 @@ export const SearchResultsView: React.FC<SearchResultsViewProps> = ({
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 transition-colors">
       
       {/* En-tête de résultats & recherche textuelle */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-slate-200 dark:border-slate-800">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-slate-200 dark:border-neutral-800">
         <div>
           <h1 className="text-2xl font-extrabold text-slate-900 dark:text-white tracking-tight">
             {t('searchTitle')}
           </h1>
-          <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
+          <p className="text-xs text-slate-500 dark:text-neutral-400 mt-1">
             <span className="font-semibold text-slate-900 dark:text-white tabular-nums">{filteredListings.length}</span> {t('searchResultsCount')}
           </p>
         </div>
@@ -155,7 +155,7 @@ export const SearchResultsView: React.FC<SearchResultsViewProps> = ({
                 setSearchQuery(e.target.value);
                 setCurrentPage(1);
               }}
-              className={`w-full py-2 text-xs bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-slate-100 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500 ${
+              className={`w-full py-2 text-xs bg-white dark:bg-black border border-slate-200 dark:border-neutral-800 text-slate-900 dark:text-white rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500 ${
                 isRTL ? 'pr-9 pl-3' : 'pl-9 pr-3'
               }`}
             />
@@ -166,7 +166,7 @@ export const SearchResultsView: React.FC<SearchResultsViewProps> = ({
             <select
               value={sortBy}
               onChange={(e) => setSortBy(e.target.value as any)}
-              className="text-xs font-medium bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl px-2.5 py-2 text-slate-700 dark:text-slate-200 focus:outline-none focus:ring-1 focus:ring-emerald-500 cursor-pointer"
+              className="text-xs font-medium bg-white dark:bg-black border border-slate-200 dark:border-neutral-800 rounded-xl px-2.5 py-2 text-slate-700 dark:text-neutral-200 focus:outline-none focus:ring-1 focus:ring-emerald-500 cursor-pointer"
             >
               <option value="recent">{t('searchSortRecent')}</option>
               <option value="price_asc">{t('searchSortPriceAsc')}</option>
@@ -192,7 +192,7 @@ export const SearchResultsView: React.FC<SearchResultsViewProps> = ({
           {hasActiveFilters && (
             <button
               onClick={handleResetFilters}
-              className="px-3 py-2.5 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 rounded-xl text-xs font-semibold flex items-center gap-1.5 cursor-pointer"
+              className="px-3 py-2.5 bg-slate-100 dark:bg-neutral-900 text-slate-700 dark:text-neutral-300 rounded-xl text-xs font-semibold flex items-center gap-1.5 cursor-pointer"
             >
               <X className="w-3.5 h-3.5" />
               <span>{t('searchResetFilters')}</span>
@@ -219,7 +219,7 @@ export const SearchResultsView: React.FC<SearchResultsViewProps> = ({
                 className={`px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap transition-all cursor-pointer shrink-0 ${
                   selectedType === typeItem
                     ? 'bg-slate-900 dark:bg-emerald-600 text-white shadow-xs'
-                    : 'bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700'
+                    : 'bg-white dark:bg-neutral-900 text-slate-600 dark:text-neutral-300 border border-slate-200 dark:border-neutral-700'
                 }`}
               >
                 {label}
@@ -232,9 +232,9 @@ export const SearchResultsView: React.FC<SearchResultsViewProps> = ({
       <div className="grid grid-cols-1 lg:grid-cols-4 gap-8 mt-6 lg:mt-8 items-start">
         
         {/* Colonne latérale Filtres Desktop uniquement (1 colonne) */}
-        <aside className="hidden lg:block lg:col-span-1 bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs space-y-6 transition-colors sticky top-20">
-          <div className="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800">
-            <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-slate-800 dark:text-slate-200">
+        <aside className="hidden lg:block lg:col-span-1 bg-white dark:bg-black p-5 rounded-2xl border border-slate-200/90 dark:border-neutral-800 shadow-xs space-y-6 transition-colors sticky top-20">
+          <div className="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-neutral-800">
+            <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-slate-800 dark:text-neutral-200">
               <SlidersHorizontal className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
               <span>{t('searchSortBy')}</span>
             </div>
@@ -251,7 +251,7 @@ export const SearchResultsView: React.FC<SearchResultsViewProps> = ({
 
           {/* Quartier */}
           <div>
-            <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-2">
+            <label className="block text-xs font-bold text-slate-700 dark:text-neutral-300 mb-2">
               {t('searchFilterNeighborhood')} (Dakar)
             </label>
             <select
@@ -260,7 +260,7 @@ export const SearchResultsView: React.FC<SearchResultsViewProps> = ({
                 setSelectedNeighborhood(e.target.value);
                 setCurrentPage(1);
               }}
-              className="w-full text-xs bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-2.5 text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-emerald-500 cursor-pointer"
+              className="w-full text-xs bg-slate-50 dark:bg-neutral-900 border border-slate-200 dark:border-neutral-700 rounded-xl p-2.5 text-slate-800 dark:text-white focus:outline-none focus:ring-2 focus:ring-emerald-500 cursor-pointer"
             >
               <option value="">{t('heroAllNeighborhoods')}</option>
               {neighborhoods.filter(n => n.isActive).map((n) => (
@@ -273,7 +273,7 @@ export const SearchResultsView: React.FC<SearchResultsViewProps> = ({
 
           {/* Type de bien */}
           <div>
-            <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-2">
+            <label className="block text-xs font-bold text-slate-700 dark:text-neutral-300 mb-2">
               {t('searchFilterType')}
             </label>
             <div className="grid grid-cols-2 gap-1.5">
@@ -296,7 +296,7 @@ export const SearchResultsView: React.FC<SearchResultsViewProps> = ({
                     className={`px-2 py-1.5 text-xs rounded-xl font-medium text-center transition-colors cursor-pointer ${
                       selectedType === typeItem
                         ? 'bg-emerald-600 text-white font-semibold shadow-xs'
-                        : 'bg-slate-50 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700'
+                        : 'bg-slate-50 dark:bg-neutral-900 text-slate-600 dark:text-neutral-300 hover:bg-slate-100 dark:hover:bg-neutral-800'
                     }`}
                   >
                     {label}
@@ -308,7 +308,7 @@ export const SearchResultsView: React.FC<SearchResultsViewProps> = ({
 
           {/* Budget Min / Max (FCFA) */}
           <div>
-            <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-2">
+            <label className="block text-xs font-bold text-slate-700 dark:text-neutral-300 mb-2">
               {t('cardMonthlyRent')} (FCFA)
             </label>
             <div className="grid grid-cols-2 gap-2">
@@ -321,7 +321,7 @@ export const SearchResultsView: React.FC<SearchResultsViewProps> = ({
                     setMinRent(e.target.value ? Number(e.target.value) : '');
                     setCurrentPage(1);
                   }}
-                  className="w-full text-xs bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-2 text-slate-800 dark:text-slate-100 tabular-nums focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                  className="w-full text-xs bg-slate-50 dark:bg-neutral-900 border border-slate-200 dark:border-neutral-700 rounded-xl p-2 text-slate-800 dark:text-white tabular-nums focus:outline-none focus:ring-2 focus:ring-emerald-500"
                 />
               </div>
               <div>
@@ -333,7 +333,7 @@ export const SearchResultsView: React.FC<SearchResultsViewProps> = ({
                     setMaxRent(e.target.value ? Number(e.target.value) : '');
                     setCurrentPage(1);
                   }}
-                  className="w-full text-xs bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-2 text-slate-800 dark:text-slate-100 tabular-nums focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                  className="w-full text-xs bg-slate-50 dark:bg-neutral-900 border border-slate-200 dark:border-neutral-700 rounded-xl p-2 text-slate-800 dark:text-white tabular-nums focus:outline-none focus:ring-2 focus:ring-emerald-500"
                 />
               </div>
             </div>
@@ -341,7 +341,7 @@ export const SearchResultsView: React.FC<SearchResultsViewProps> = ({
 
           {/* Chambres minimum */}
           <div>
-            <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-2">
+            <label className="block text-xs font-bold text-slate-700 dark:text-neutral-300 mb-2">
               {t('searchFilterBedrooms')}
             </label>
             <div className="flex gap-1.5">
@@ -356,7 +356,7 @@ export const SearchResultsView: React.FC<SearchResultsViewProps> = ({
                   className={`flex-1 py-1.5 text-xs rounded-xl font-medium text-center transition-colors cursor-pointer ${
                     bedrooms === c
                       ? 'bg-emerald-600 text-white font-semibold'
-                      : 'bg-slate-50 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700'
+                      : 'bg-slate-50 dark:bg-neutral-900 text-slate-600 dark:text-neutral-300 hover:bg-slate-100 dark:hover:bg-neutral-800'
                   }`}
                 >
                   {c === 'all' ? t('searchFilterAll') : `${c}+`}
@@ -367,7 +367,7 @@ export const SearchResultsView: React.FC<SearchResultsViewProps> = ({
 
           {/* Meublé */}
           <div>
-            <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-2">
+            <label className="block text-xs font-bold text-slate-700 dark:text-neutral-300 mb-2">
               {t('searchFilterFurnished')}
             </label>
             <div className="grid grid-cols-3 gap-1">
@@ -386,7 +386,7 @@ export const SearchResultsView: React.FC<SearchResultsViewProps> = ({
                   className={`py-1.5 text-xs rounded-xl font-medium text-center transition-colors cursor-pointer ${
                     isFurnished === m.value
                       ? 'bg-emerald-600 text-white font-semibold'
-                      : 'bg-slate-50 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700'
+                      : 'bg-slate-50 dark:bg-neutral-900 text-slate-600 dark:text-neutral-300 hover:bg-slate-100 dark:hover:bg-neutral-800'
                   }`}
                 >
                   {m.label}
@@ -400,12 +400,12 @@ export const SearchResultsView: React.FC<SearchResultsViewProps> = ({
         {/* Colonne principale : Grille des annonces (3 colonnes) */}
         <div className="lg:col-span-3 space-y-6">
           {filteredListings.length === 0 ? (
-            <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-12 text-center transition-colors">
+            <div className="bg-white dark:bg-black rounded-2xl border border-slate-200 dark:border-neutral-800 p-12 text-center transition-colors">
               <ImovexLogo size="lg" className="mx-auto mb-4 shadow-sm border-slate-700/40" />
               <h3 className="text-base font-bold text-slate-900 dark:text-white">
                 {t('searchNoResults')}
               </h3>
-              <p className="text-xs text-slate-500 dark:text-slate-400 max-w-sm mx-auto mt-1 mb-5">
+              <p className="text-xs text-slate-500 dark:text-neutral-400 max-w-sm mx-auto mt-1 mb-5">
                 {t('searchNoResultsTip')}
               </p>
               <button
@@ -429,22 +429,22 @@ export const SearchResultsView: React.FC<SearchResultsViewProps> = ({
 
               {/* Pagination */}
               {totalPages > 1 && (
-                <div className="pt-6 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between">
-                  <span className="text-xs text-slate-500 dark:text-slate-400">
-                    Page <strong className="text-slate-800 dark:text-slate-200">{currentPage}</strong> / {totalPages}
+                <div className="pt-6 border-t border-slate-200 dark:border-neutral-800 flex items-center justify-between">
+                  <span className="text-xs text-slate-500 dark:text-neutral-400">
+                    Page <strong className="text-slate-800 dark:text-neutral-200">{currentPage}</strong> / {totalPages}
                   </span>
                   <div className="flex gap-2">
                     <button
                       onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
                       disabled={currentPage === 1}
-                      className="px-3 py-1.5 text-xs font-semibold text-slate-600 dark:text-slate-300 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl hover:bg-slate-50 dark:hover:bg-slate-800 disabled:opacity-40 cursor-pointer"
+                      className="px-3 py-1.5 text-xs font-semibold text-slate-600 dark:text-neutral-300 bg-white dark:bg-black border border-slate-200 dark:border-neutral-800 rounded-xl hover:bg-slate-50 dark:hover:bg-neutral-900 disabled:opacity-40 cursor-pointer"
                     >
                       {isRTL ? '→' : '←'}
                     </button>
                     <button
                       onClick={() => setCurrentPage((p) => Math.min(totalPages, p + 1))}
                       disabled={currentPage === totalPages}
-                      className="px-3 py-1.5 text-xs font-semibold text-slate-600 dark:text-slate-300 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl hover:bg-slate-50 dark:hover:bg-slate-800 disabled:opacity-40 cursor-pointer"
+                      className="px-3 py-1.5 text-xs font-semibold text-slate-600 dark:text-neutral-300 bg-white dark:bg-black border border-slate-200 dark:border-neutral-800 rounded-xl hover:bg-slate-50 dark:hover:bg-neutral-900 disabled:opacity-40 cursor-pointer"
                     >
                       {isRTL ? '←' : '→'}
                     </button>
@@ -464,12 +464,12 @@ export const SearchResultsView: React.FC<SearchResultsViewProps> = ({
           onClick={() => setIsMobileFilterOpen(false)}
         >
           <div 
-            className="bg-white dark:bg-slate-900 w-full rounded-t-3xl border-t border-slate-200 dark:border-slate-800 shadow-2xl flex flex-col max-h-[88vh] animate-in slide-in-from-bottom duration-250 transition-colors"
+            className="bg-white dark:bg-black w-full rounded-t-3xl border-t border-slate-200 dark:border-neutral-800 shadow-2xl flex flex-col max-h-[88vh] animate-in slide-in-from-bottom duration-250 transition-colors"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Poignée tactile & En-tête */}
-            <div className="pt-2.5 pb-2 px-5 border-b border-slate-100 dark:border-slate-800">
-              <div className="w-10 h-1.5 bg-slate-300 dark:bg-slate-700 rounded-full mx-auto mb-2" />
+            <div className="pt-2.5 pb-2 px-5 border-b border-slate-100 dark:border-neutral-800">
+              <div className="w-10 h-1.5 bg-slate-300 dark:bg-neutral-800 rounded-full mx-auto mb-2" />
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2">
                   <SlidersHorizontal className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
@@ -479,7 +479,7 @@ export const SearchResultsView: React.FC<SearchResultsViewProps> = ({
                 </div>
                 <button
                   onClick={() => setIsMobileFilterOpen(false)}
-                  className="p-1.5 text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer"
+                  className="p-1.5 text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 rounded-lg hover:bg-slate-100 dark:hover:bg-neutral-900 cursor-pointer"
                   aria-label={t('close')}
                 >
                   <X className="w-5 h-5" />
@@ -491,7 +491,7 @@ export const SearchResultsView: React.FC<SearchResultsViewProps> = ({
             <div className="p-5 overflow-y-auto space-y-5 flex-1">
               {/* Quartier */}
               <div>
-                <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-2">
+                <label className="block text-xs font-bold text-slate-700 dark:text-neutral-300 mb-2">
                   {t('searchFilterNeighborhood')} (Dakar)
                 </label>
                 <select
@@ -500,7 +500,7 @@ export const SearchResultsView: React.FC<SearchResultsViewProps> = ({
                     setSelectedNeighborhood(e.target.value);
                     setCurrentPage(1);
                   }}
-                  className="w-full text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-3 text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-emerald-500 cursor-pointer"
+                  className="w-full text-sm bg-slate-50 dark:bg-neutral-900 border border-slate-200 dark:border-neutral-700 rounded-xl p-3 text-slate-800 dark:text-white focus:outline-none focus:ring-2 focus:ring-emerald-500 cursor-pointer"
                 >
                   <option value="">{t('heroAllNeighborhoods')}</option>
                   {neighborhoods.filter(n => n.isActive).map((n) => (
@@ -513,7 +513,7 @@ export const SearchResultsView: React.FC<SearchResultsViewProps> = ({
 
               {/* Type de bien */}
               <div>
-                <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-2">
+                <label className="block text-xs font-bold text-slate-700 dark:text-neutral-300 mb-2">
                   {t('searchFilterType')}
                 </label>
                 <div className="grid grid-cols-2 gap-2">
@@ -536,7 +536,7 @@ export const SearchResultsView: React.FC<SearchResultsViewProps> = ({
                         className={`py-2 px-3 text-xs rounded-xl font-medium text-center transition-colors cursor-pointer ${
                           selectedType === typeItem
                             ? 'bg-emerald-600 text-white font-semibold shadow-xs'
-                            : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300'
+                            : 'bg-slate-100 dark:bg-neutral-900 text-slate-700 dark:text-neutral-300'
                         }`}
                       >
                         {label}
@@ -548,7 +548,7 @@ export const SearchResultsView: React.FC<SearchResultsViewProps> = ({
 
               {/* Budget Min / Max */}
               <div>
-                <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-2">
+                <label className="block text-xs font-bold text-slate-700 dark:text-neutral-300 mb-2">
                   {t('cardMonthlyRent')} (FCFA)
                 </label>
                 <div className="grid grid-cols-2 gap-2">
@@ -560,7 +560,7 @@ export const SearchResultsView: React.FC<SearchResultsViewProps> = ({
                       setMinRent(e.target.value === '' ? '' : Number(e.target.value));
                       setCurrentPage(1);
                     }}
-                    className="w-full text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-2.5 text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                    className="w-full text-sm bg-slate-50 dark:bg-neutral-900 border border-slate-200 dark:border-neutral-700 rounded-xl p-2.5 text-slate-800 dark:text-white focus:outline-none focus:ring-2 focus:ring-emerald-500"
                   />
                   <input
                     type="number"
@@ -570,14 +570,14 @@ export const SearchResultsView: React.FC<SearchResultsViewProps> = ({
                       setMaxRent(e.target.value === '' ? '' : Number(e.target.value));
                       setCurrentPage(1);
                     }}
-                    className="w-full text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-2.5 text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                    className="w-full text-sm bg-slate-50 dark:bg-neutral-900 border border-slate-200 dark:border-neutral-700 rounded-xl p-2.5 text-slate-800 dark:text-white focus:outline-none focus:ring-2 focus:ring-emerald-500"
                   />
                 </div>
               </div>
 
               {/* Nombre de chambres */}
               <div>
-                <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-2">
+                <label className="block text-xs font-bold text-slate-700 dark:text-neutral-300 mb-2">
                   {t('cardBedrooms')}
                 </label>
                 <div className="grid grid-cols-5 gap-1.5">
@@ -592,7 +592,7 @@ export const SearchResultsView: React.FC<SearchResultsViewProps> = ({
                       className={`py-2 text-xs rounded-xl font-medium text-center transition-colors cursor-pointer ${
                         bedrooms === b
                           ? 'bg-emerald-600 text-white font-semibold'
-                          : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300'
+                          : 'bg-slate-100 dark:bg-neutral-900 text-slate-700 dark:text-neutral-300'
                       }`}
                     >
                       {b === 'all' ? t('searchFilterAll') : `${b}+`}
@@ -603,7 +603,7 @@ export const SearchResultsView: React.FC<SearchResultsViewProps> = ({
 
               {/* Meublé */}
               <div>
-                <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-2">
+                <label className="block text-xs font-bold text-slate-700 dark:text-neutral-300 mb-2">
                   {t('searchFilterFurnished')}
                 </label>
                 <div className="grid grid-cols-3 gap-2">
@@ -622,7 +622,7 @@ export const SearchResultsView: React.FC<SearchResultsViewProps> = ({
                       className={`py-2 text-xs rounded-xl font-medium text-center transition-colors cursor-pointer ${
                         isFurnished === m.value
                           ? 'bg-emerald-600 text-white font-semibold'
-                          : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300'
+                          : 'bg-slate-100 dark:bg-neutral-900 text-slate-700 dark:text-neutral-300'
                       }`}
                     >
                       {m.label}
@@ -633,7 +633,7 @@ export const SearchResultsView: React.FC<SearchResultsViewProps> = ({
             </div>
 
             {/* Pied fixe du tiroir avec actions */}
-            <div className="p-4 border-t border-slate-100 dark:border-slate-800 flex items-center gap-3 bg-slate-50/80 dark:bg-slate-900/80 pb-safe">
+            <div className="p-4 border-t border-slate-100 dark:border-neutral-800 flex items-center gap-3 bg-slate-50/80 dark:bg-black/80 pb-safe">
               {hasActiveFilters && (
                 <button
                   onClick={handleResetFilters}

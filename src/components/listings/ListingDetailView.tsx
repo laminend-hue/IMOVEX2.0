@@ -59,7 +59,7 @@ export const ListingDetailView: React.FC<ListingDetailViewProps> = ({
       <div className="flex items-center justify-between mb-5">
         <button
           onClick={onBack}
-          className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 px-3 py-1.5 rounded-xl shadow-2xs transition-colors cursor-pointer"
+          className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 dark:text-neutral-300 hover:text-slate-900 dark:hover:text-white bg-white dark:bg-black border border-slate-200 dark:border-neutral-800 px-3 py-1.5 rounded-xl shadow-2xs transition-colors cursor-pointer"
         >
           <ArrowLeft className={`w-4 h-4 ${isRTL ? 'rotate-180' : ''}`} />
           <span>{t('detailBackToList')}</span>
@@ -80,9 +80,9 @@ export const ListingDetailView: React.FC<ListingDetailViewProps> = ({
 
           <button
             onClick={handleShare}
-            className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 px-3 py-1.5 rounded-xl shadow-2xs transition-colors cursor-pointer"
+            className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-600 dark:text-neutral-300 hover:text-slate-900 dark:hover:text-white bg-white dark:bg-black border border-slate-200 dark:border-neutral-800 px-3 py-1.5 rounded-xl shadow-2xs transition-colors cursor-pointer"
           >
-            <Share2 className="w-3.5 h-3.5 text-slate-500 dark:text-slate-400" />
+            <Share2 className="w-3.5 h-3.5 text-slate-500 dark:text-neutral-400" />
             <span>{copiedShare ? t('copySuccess') : t('detailShare')}</span>
           </button>
         </div>
@@ -90,7 +90,7 @@ export const ListingDetailView: React.FC<ListingDetailViewProps> = ({
 
       {/* Bandeau « Déjà loué » si l'annonce est au statut 'loue' */}
       {isRented && (
-        <div className="mb-6 p-4 rounded-2xl bg-slate-900 dark:bg-slate-950 text-white flex items-center justify-between gap-4 shadow-sm border border-slate-800">
+        <div className="mb-6 p-4 rounded-2xl bg-slate-900 dark:bg-black text-white flex items-center justify-between gap-4 shadow-sm border border-slate-800">
           <div className="flex items-center gap-3">
             <div className="w-9 h-9 rounded-xl bg-amber-500/20 text-amber-400 flex items-center justify-center font-bold">
               !
@@ -132,10 +132,10 @@ export const ListingDetailView: React.FC<ListingDetailViewProps> = ({
 
           {/* En-tête de l'annonce */}
           <div>
-            <div className="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400 mb-2">
+            <div className="flex items-center gap-2 text-xs text-slate-500 dark:text-neutral-400 mb-2">
               <span className="capitalize font-semibold text-emerald-700 dark:text-emerald-400">{t(typeKey as any)}</span>
               <span aria-hidden="true">·</span>
-              <span className="flex items-center gap-1 font-medium text-slate-700 dark:text-slate-300">
+              <span className="flex items-center gap-1 font-medium text-slate-700 dark:text-neutral-300">
                 <MapPin className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
                 {listing.neighborhoodName}, Dakar
               </span>
@@ -148,7 +148,7 @@ export const ListingDetailView: React.FC<ListingDetailViewProps> = ({
             </h1>
 
             {/* Rangée métriques d'espace */}
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-5 p-3.5 bg-slate-50 dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 transition-colors">
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-5 p-3.5 bg-slate-50 dark:bg-black rounded-2xl border border-slate-200/80 dark:border-neutral-800 transition-colors">
               <div>
                 <div className="text-[11px] text-slate-400 font-semibold uppercase">{t('cardBedrooms')}</div>
                 <div className="text-base font-bold text-slate-900 dark:text-white flex items-center gap-1.5 mt-0.5">
@@ -182,23 +182,23 @@ export const ListingDetailView: React.FC<ListingDetailViewProps> = ({
           </div>
 
           {/* Description */}
-          <div className="pt-6 border-t border-slate-200 dark:border-slate-800">
+          <div className="pt-6 border-t border-slate-200 dark:border-neutral-800">
             <h2 className="text-lg font-bold text-slate-900 dark:text-white mb-3">
               {t('detailDescription')}
             </h2>
-            <div className="text-slate-600 dark:text-slate-300 text-sm leading-relaxed whitespace-pre-line">
+            <div className="text-slate-600 dark:text-neutral-300 text-sm leading-relaxed whitespace-pre-line">
               {listing.description}
             </div>
           </div>
 
           {/* Caractéristiques & Équipements */}
-          <div className="pt-6 border-t border-slate-200 dark:border-slate-800">
+          <div className="pt-6 border-t border-slate-200 dark:border-neutral-800">
             <h2 className="text-lg font-bold text-slate-900 dark:text-white mb-3">
               {t('detailAmenities')}
             </h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
               {listing.features.map((feat, idx) => (
-                <div key={idx} className="flex items-center gap-2.5 text-xs text-slate-700 dark:text-slate-200 p-2.5 bg-white dark:bg-slate-900 rounded-xl border border-slate-200/80 dark:border-slate-800">
+                <div key={idx} className="flex items-center gap-2.5 text-xs text-slate-700 dark:text-neutral-200 p-2.5 bg-white dark:bg-black rounded-xl border border-slate-200/80 dark:border-neutral-800">
                   <div className="w-5 h-5 rounded-md bg-emerald-50 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0">
                     <Check className="w-3.5 h-3.5" />
                   </div>
@@ -209,18 +209,18 @@ export const ListingDetailView: React.FC<ListingDetailViewProps> = ({
           </div>
 
           {/* Agence partenaire */}
-          <div className="pt-6 border-t border-slate-200 dark:border-slate-800">
+          <div className="pt-6 border-t border-slate-200 dark:border-neutral-800">
             <h2 className="text-lg font-bold text-slate-900 dark:text-white mb-2">
               {t('detailPartnerAgency')}
             </h2>
-            <div className="p-4 bg-slate-50 dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 flex items-center justify-between">
+            <div className="p-4 bg-slate-50 dark:bg-black rounded-2xl border border-slate-200/90 dark:border-neutral-800 flex items-center justify-between">
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-xl bg-slate-900 dark:bg-slate-800 text-white flex items-center justify-center font-bold text-sm">
+                <div className="w-10 h-10 rounded-xl bg-slate-900 dark:bg-neutral-900 text-white flex items-center justify-center font-bold text-sm">
                   <Building className="w-5 h-5 text-emerald-400" />
                 </div>
                 <div>
                   <h4 className="text-sm font-bold text-slate-900 dark:text-white">{listing.agencyName}</h4>
-                  <p className="text-xs text-slate-500 dark:text-slate-400">
+                  <p className="text-xs text-slate-500 dark:text-neutral-400">
                     {t('cardCertifiedAgency')} · {t('dakarSenegal')}
                   </p>
                 </div>
@@ -229,13 +229,13 @@ export const ListingDetailView: React.FC<ListingDetailViewProps> = ({
                 {t('cardCertifiedAgency')}
               </div>
             </div>
-            <p className="text-[11px] text-slate-400 dark:text-slate-500 mt-2">
+            <p className="text-[11px] text-slate-400 dark:text-neutral-400 mt-2">
               {t('detailPrivacyProtectedDesc')}
             </p>
           </div>
 
           {/* Fraîcheur de l'annonce */}
-          <div className="pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs text-slate-400 dark:text-slate-500">
+          <div className="pt-4 border-t border-slate-100 dark:border-neutral-800 flex items-center justify-between text-xs text-slate-400 dark:text-neutral-400">
             <span className="flex items-center gap-1.5">
               <Clock className="w-3.5 h-3.5" />
               {t('date')} : {formatDateFR(listing.lastAvailabilityConfirmedAt)}
@@ -248,34 +248,34 @@ export const ListingDetailView: React.FC<ListingDetailViewProps> = ({
         {/* Colonne droite (4 colonnes) : Module de Loyer Contigu & Bouton d'action Sticky */}
         <div className="lg:col-span-4 lg:sticky lg:top-24 space-y-4">
           
-          <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 shadow-md transition-colors">
+          <div className="bg-white dark:bg-black rounded-2xl border border-slate-200 dark:border-neutral-800 p-6 shadow-md transition-colors">
             
             {/* Loyer mensuel principal */}
-            <div className="pb-4 border-b border-slate-100 dark:border-slate-800">
+            <div className="pb-4 border-b border-slate-100 dark:border-neutral-800">
               <div className="text-xs uppercase tracking-wider font-bold text-slate-400">
                 {t('detailMonthlyRent')}
               </div>
               <div className="text-3xl font-black text-slate-900 dark:text-white tabular-nums mt-1">
                 {formatFCFA(listing.monthlyRent, false)}
               </div>
-              <div className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+              <div className="text-xs text-slate-500 dark:text-neutral-400 mt-0.5">
                 {listing.chargesIncluded ? t('cardChargesIncluded') : t('cardPerMonth')}
               </div>
             </div>
 
             {/* Conditions financières détaillées */}
-            <div className="py-4 space-y-2 text-xs border-b border-slate-100 dark:border-slate-800">
-              <div className="flex justify-between text-slate-600 dark:text-slate-400">
+            <div className="py-4 space-y-2 text-xs border-b border-slate-100 dark:border-neutral-800">
+              <div className="flex justify-between text-slate-600 dark:text-neutral-400">
                 <span>{t('detailDepositAdvance')} :</span>
                 <span className="font-semibold text-slate-900 dark:text-white tabular-nums">
                   {listing.depositAdvance > 0 ? formatFCFA(listing.depositAdvance) : t('heroOnDemand')}
                 </span>
               </div>
-              <div className="flex justify-between text-slate-600 dark:text-slate-400">
+              <div className="flex justify-between text-slate-600 dark:text-neutral-400">
                 <span>Bail standard :</span>
                 <span className="font-semibold text-slate-900 dark:text-white">1 an</span>
               </div>
-              <div className="flex justify-between text-slate-600 dark:text-slate-400 pt-2 border-t border-slate-100 dark:border-slate-800 font-bold text-sm text-slate-900 dark:text-white">
+              <div className="flex justify-between text-slate-600 dark:text-neutral-400 pt-2 border-t border-slate-100 dark:border-neutral-800 font-bold text-sm text-slate-900 dark:text-white">
                 <span>{t('detailTotalMoveIn')} :</span>
                 <span className="tabular-nums text-emerald-700 dark:text-emerald-400">
                   {formatFCFA(moveInCost.total)}
@@ -288,7 +288,7 @@ export const ListingDetailView: React.FC<ListingDetailViewProps> = ({
               {isRented ? (
                 <button
                   disabled
-                  className="w-full py-3.5 bg-slate-200 dark:bg-slate-800 text-slate-500 dark:text-slate-400 font-bold text-sm rounded-xl cursor-not-allowed text-center"
+                  className="w-full py-3.5 bg-slate-200 dark:bg-neutral-900 text-slate-500 dark:text-neutral-400 font-bold text-sm rounded-xl cursor-not-allowed text-center"
                 >
                   {t('cardRented')}
                 </button>
@@ -307,19 +307,19 @@ export const ListingDetailView: React.FC<ListingDetailViewProps> = ({
                 href={getWhatsAppListingShareUrl(listing, language)}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full mt-2.5 py-3 bg-emerald-50 hover:bg-[#25D366] text-emerald-800 hover:text-white dark:bg-slate-800 dark:hover:bg-[#25D366] dark:text-emerald-300 dark:hover:text-white font-semibold text-xs rounded-xl border border-emerald-200/80 dark:border-slate-700 transition-all flex items-center justify-center gap-2 cursor-pointer shadow-2xs"
+                className="w-full mt-2.5 py-3 bg-emerald-50 hover:bg-[#25D366] text-emerald-800 hover:text-white dark:bg-neutral-900 dark:hover:bg-[#25D366] dark:text-emerald-300 dark:hover:text-white font-semibold text-xs rounded-xl border border-emerald-200/80 dark:border-neutral-700 transition-all flex items-center justify-center gap-2 cursor-pointer shadow-2xs"
               >
                 <WhatsAppIcon className="w-4 h-4 fill-current" />
                 <span>{t('shareWhatsApp')}</span>
               </a>
 
-              <p className="text-[11px] text-center text-slate-400 dark:text-slate-500 mt-3 leading-tight">
+              <p className="text-[11px] text-center text-slate-400 dark:text-neutral-400 mt-3 leading-tight">
                 {t('reqModalSubtitle')}
               </p>
             </div>
 
             {/* Garanties et sécurité */}
-            <div className="mt-6 pt-5 border-t border-slate-100 dark:border-slate-800 space-y-2 text-xs text-slate-500 dark:text-slate-400">
+            <div className="mt-6 pt-5 border-t border-slate-100 dark:border-neutral-800 space-y-2 text-xs text-slate-500 dark:text-neutral-400">
               <div className="flex items-center gap-2">
                 <ShieldCheck className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
                 <span>{t('heroCertifiedBadge')}</span>
@@ -337,7 +337,7 @@ export const ListingDetailView: React.FC<ListingDetailViewProps> = ({
       </div>
 
       {/* Barre d'action collante pour téléphone et tablette (Sticky Mobile/Tablet Action Bar) */}
-      <div className="fixed bottom-16 lg:hidden inset-x-0 z-30 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-t border-slate-200 dark:border-slate-800 px-4 py-2.5 shadow-[0_-4px_16px_rgba(0,0,0,0.08)] flex items-center justify-between gap-3 transition-colors">
+      <div className="fixed bottom-16 lg:hidden inset-x-0 z-30 bg-white/95 dark:bg-black/95 backdrop-blur-md border-t border-slate-200 dark:border-neutral-800 px-4 py-2.5 shadow-[0_-4px_16px_rgba(0,0,0,0.08)] flex items-center justify-between gap-3 transition-colors">
         <div className="min-w-0">
           <div className="text-[10px] uppercase font-bold text-slate-400 truncate">
             {listing.chargesIncluded ? t('cardChargesIncluded') : t('cardPerMonth')}
@@ -361,7 +361,7 @@ export const ListingDetailView: React.FC<ListingDetailViewProps> = ({
           {isRented ? (
             <button
               disabled
-              className="px-4 py-2.5 bg-slate-200 dark:bg-slate-800 text-slate-400 text-xs font-bold rounded-xl cursor-not-allowed"
+              className="px-4 py-2.5 bg-slate-200 dark:bg-neutral-900 text-slate-400 text-xs font-bold rounded-xl cursor-not-allowed"
             >
               {t('cardRented')}
             </button>

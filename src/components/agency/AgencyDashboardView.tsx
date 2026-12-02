@@ -112,13 +112,13 @@ export const AgencyDashboardView: React.FC<AgencyDashboardViewProps> = ({ onOpen
   if (!isAgencyAuthenticated) {
     return (
       <div className="min-h-[80vh] flex items-center justify-center p-4">
-        <div className="bg-white dark:bg-slate-900 max-w-md w-full rounded-2xl shadow-xl border border-slate-200 dark:border-slate-800 p-6 sm:p-8 space-y-6 transition-colors">
+        <div className="bg-white dark:bg-black max-w-md w-full rounded-2xl shadow-xl border border-slate-200 dark:border-neutral-800 p-6 sm:p-8 space-y-6 transition-colors">
           <div className="text-center space-y-2.5">
-            <ImovexLogo size="lg" className="mx-auto shadow-xs border-slate-200 dark:border-slate-700" />
+            <ImovexLogo size="lg" className="mx-auto shadow-xs border-slate-200 dark:border-neutral-700" />
             <h2 className="text-xl font-bold text-slate-900 dark:text-white tracking-tight">
               Espace Agence
             </h2>
-            <p className="text-xs text-slate-500 dark:text-slate-400">
+            <p className="text-xs text-slate-500 dark:text-neutral-400">
               Connectez-vous pour gérer vos annonces immobilières.
             </p>
           </div>
@@ -139,7 +139,7 @@ export const AgencyDashboardView: React.FC<AgencyDashboardViewProps> = ({ onOpen
 
           <div className="space-y-3">
             <form onSubmit={handlePasskeySubmit} className="space-y-3">
-              <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300">
+              <label className="block text-xs font-semibold text-slate-700 dark:text-neutral-300">
                 Identifiant ou email de l'agence
                 <input
                   type="text"
@@ -148,11 +148,11 @@ export const AgencyDashboardView: React.FC<AgencyDashboardViewProps> = ({ onOpen
                   placeholder="Email, nom de l'agence ou téléphone"
                   value={loginEmail}
                   onChange={(e) => setLoginEmail(e.target.value)}
-                  className="mt-1 w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-900 focus:ring-2 focus:ring-emerald-500 dark:border-slate-700 dark:bg-slate-800 dark:text-white"
+                  className="mt-1 w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-900 focus:ring-2 focus:ring-emerald-500 dark:border-neutral-700 dark:bg-neutral-900 dark:text-white"
                 />
               </label>
               <div>
-                <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
+                <label className="block text-xs font-semibold text-slate-700 dark:text-neutral-300 mb-1">
                   Mot de passe
                 </label>
                 <div className="relative">
@@ -162,7 +162,7 @@ export const AgencyDashboardView: React.FC<AgencyDashboardViewProps> = ({ onOpen
                     autoComplete="current-password"
                     value={loginPassword}
                     onChange={(e) => setLoginPassword(e.target.value)}
-                    className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 pr-10 text-sm text-slate-900 focus:ring-2 focus:ring-emerald-500 dark:border-slate-700 dark:bg-slate-800 dark:text-white"
+                    className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 pr-10 text-sm text-slate-900 focus:ring-2 focus:ring-emerald-500 dark:border-neutral-700 dark:bg-neutral-900 dark:text-white"
                   />
                   <button
                     type="button"
@@ -185,13 +185,13 @@ export const AgencyDashboardView: React.FC<AgencyDashboardViewProps> = ({ onOpen
              </form>
           </div>
 
-          <div className="pt-2 border-t border-slate-100 dark:border-slate-800 space-y-2.5">
+          <div className="pt-2 border-t border-slate-100 dark:border-neutral-800 space-y-2.5">
             <button
               type="button"
               onClick={() => setWaveModalOpen(true)}
               className="w-full py-2.5 px-3 rounded-xl bg-sky-50 hover:bg-sky-100 dark:bg-sky-950/50 dark:hover:bg-sky-900/60 border border-sky-200 dark:border-sky-800 text-sky-800 dark:text-sky-200 text-xs font-bold transition-colors cursor-pointer inline-flex items-center justify-center gap-2"
             >
-              <Smartphone className="w-4 h-4 text-sky-600 dark:text-sky-400" />
+              <Smartphone className="w-4 h-4 text-sky-600 dark:text-neutral-300" />
               <span>Payer par Wave (20 000 FCFA — 77 344 53 00)</span>
             </button>
 
@@ -228,8 +228,8 @@ export const AgencyDashboardView: React.FC<AgencyDashboardViewProps> = ({ onOpen
             aria-modal="true"
             className="fixed inset-0 z-50 flex items-center justify-center p-2.5 sm:p-4 bg-slate-900/60 backdrop-blur-xs overflow-y-auto"
           >
-            <div className="bg-white dark:bg-slate-900 rounded-2xl max-w-md w-full p-4 sm:p-6 shadow-xl border border-slate-200 dark:border-slate-800 my-4 max-h-[92vh] overflow-y-auto">
-              <div className="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800">
+            <div className="bg-white dark:bg-black rounded-2xl max-w-md w-full p-4 sm:p-6 shadow-xl border border-slate-200 dark:border-neutral-800 my-4 max-h-[92vh] overflow-y-auto">
+              <div className="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-neutral-800">
                 <h3 className="text-base font-bold text-slate-900 dark:text-white">
                   Inscrire une agence partenaire
                 </h3>
@@ -243,32 +243,32 @@ export const AgencyDashboardView: React.FC<AgencyDashboardViewProps> = ({ onOpen
 
               <form onSubmit={handleRegisterSubmit} className="mt-4 space-y-3">
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Nom de l'agence *</label>
+                  <label className="block text-xs font-bold text-slate-700 dark:text-neutral-300 mb-1">Nom de l'agence *</label>
                   <input
                     type="text"
                     required
                     placeholder="Ex : Dakar Immo Prestige"
                     value={regName}
                     onChange={(e) => setRegName(e.target.value)}
-                    className="w-full px-3 py-2 text-xs border border-slate-300 dark:border-slate-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500 bg-white dark:bg-slate-800 text-slate-900 dark:text-white"
+                    className="w-full px-3 py-2 text-xs border border-slate-300 dark:border-neutral-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500 bg-white dark:bg-neutral-900 text-slate-900 dark:text-white"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Email de contact professionnel *</label>
+                  <label className="block text-xs font-bold text-slate-700 dark:text-neutral-300 mb-1">Email de contact professionnel *</label>
                   <input
                     type="email"
                     required
                     placeholder="contact@agence.sn"
                     value={regEmail}
                     onChange={(e) => setRegEmail(e.target.value)}
-                    className="w-full px-3 py-2 text-xs border border-slate-300 dark:border-slate-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500 bg-white dark:bg-slate-800 text-slate-900 dark:text-white"
+                    className="w-full px-3 py-2 text-xs border border-slate-300 dark:border-neutral-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500 bg-white dark:bg-neutral-900 text-slate-900 dark:text-white"
                   />
                   <span className="text-[10px] text-slate-400">Strictement confidentiel, jamais affiché aux locataires.</span>
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
+                  <label className="block text-xs font-bold text-slate-700 dark:text-neutral-300 mb-1">
                     Mot de passe du compte *
                   </label>
                   <div className="relative">
@@ -279,7 +279,7 @@ export const AgencyDashboardView: React.FC<AgencyDashboardViewProps> = ({ onOpen
                       autoComplete="new-password" 
                       value={regPassword} 
                       onChange={(e) => setRegPassword(e.target.value)} 
-                      className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 pr-10 text-sm text-slate-900 focus:ring-2 focus:ring-emerald-500 dark:border-slate-700 dark:bg-slate-800 dark:text-white" 
+                      className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 pr-10 text-sm text-slate-900 focus:ring-2 focus:ring-emerald-500 dark:border-neutral-700 dark:bg-neutral-900 dark:text-white" 
                     />
                     <button
                       type="button"
@@ -294,35 +294,35 @@ export const AgencyDashboardView: React.FC<AgencyDashboardViewProps> = ({ onOpen
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Téléphone de l'agence *</label>
+                  <label className="block text-xs font-bold text-slate-700 dark:text-neutral-300 mb-1">Téléphone de l'agence *</label>
                   <input
                     type="tel"
                     required
                     value={regPhone}
                     onChange={(e) => setRegPhone(e.target.value)}
-                    className="w-full px-3 py-2 text-xs border border-slate-300 dark:border-slate-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500 font-mono bg-white dark:bg-slate-800 text-slate-900 dark:text-white"
+                    className="w-full px-3 py-2 text-xs border border-slate-300 dark:border-neutral-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500 font-mono bg-white dark:bg-neutral-900 text-slate-900 dark:text-white"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Numéro NINEA (Sénégal)</label>
+                  <label className="block text-xs font-bold text-slate-700 dark:text-neutral-300 mb-1">Numéro NINEA (Sénégal)</label>
                   <input
                     type="text"
                     placeholder="001234567 2X9"
                     value={regNinea}
                     onChange={(e) => setRegNinea(e.target.value)}
-                    className="w-full px-3 py-2 text-xs border border-slate-300 dark:border-slate-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500 font-mono bg-white dark:bg-slate-800 text-slate-900 dark:text-white"
+                    className="w-full px-3 py-2 text-xs border border-slate-300 dark:border-neutral-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500 font-mono bg-white dark:bg-neutral-900 text-slate-900 dark:text-white"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Adresse à Dakar</label>
+                  <label className="block text-xs font-bold text-slate-700 dark:text-neutral-300 mb-1">Adresse à Dakar</label>
                   <input
                     type="text"
                     placeholder="Route de Ouakam, Dakar"
                     value={regAddress}
                     onChange={(e) => setRegAddress(e.target.value)}
-                    className="w-full px-3 py-2 text-xs border border-slate-300 dark:border-slate-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500 bg-white dark:bg-slate-800 text-slate-900 dark:text-white"
+                    className="w-full px-3 py-2 text-xs border border-slate-300 dark:border-neutral-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500 bg-white dark:bg-neutral-900 text-slate-900 dark:text-white"
                   />
                 </div>
 
@@ -331,7 +331,7 @@ export const AgencyDashboardView: React.FC<AgencyDashboardViewProps> = ({ onOpen
                   <button
                     type="button"
                     onClick={() => setRegisterModalOpen(false)}
-                    className="px-3 py-1.5 text-xs text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white cursor-pointer"
+                    className="px-3 py-1.5 text-xs text-slate-600 dark:text-neutral-400 hover:text-slate-900 dark:hover:text-white cursor-pointer"
                   >
                     Annuler
                   </button>
@@ -370,7 +370,7 @@ export const AgencyDashboardView: React.FC<AgencyDashboardViewProps> = ({ onOpen
       )}
 
       {/* En-tête de l'espace agence strictement isolé */}
-      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-6 border-b border-slate-200 dark:border-slate-800 transition-colors">
+      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-6 border-b border-slate-200 dark:border-neutral-800 transition-colors">
         <div className="space-y-1.5 min-w-0">
           <div className="flex flex-wrap items-center gap-2 text-xs font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
             <Building2 className="w-4 h-4 shrink-0" />
@@ -382,24 +382,24 @@ export const AgencyDashboardView: React.FC<AgencyDashboardViewProps> = ({ onOpen
           <h1 className="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white tracking-tight truncate">
             {activeAgency?.name || 'Tableau de bord agence'}
           </h1>
-          <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-slate-500 dark:text-slate-400">
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-slate-500 dark:text-neutral-400">
             {activeAgency?.contactEmail && (
-              <span>Email : <strong className="text-slate-700 dark:text-slate-300">{activeAgency.contactEmail}</strong></span>
+              <span>Email : <strong className="text-slate-700 dark:text-neutral-300">{activeAgency.contactEmail}</strong></span>
             )}
             {activeAgency?.phone && (
               <>
                 <span aria-hidden="true" className="hidden sm:inline">·</span>
-                <span>Tél : <strong className="text-slate-700 dark:text-slate-300">{activeAgency.phone}</strong></span>
+                <span>Tél : <strong className="text-slate-700 dark:text-neutral-300">{activeAgency.phone}</strong></span>
               </>
             )}
             {activeAgency?.ninea && (
               <>
                 <span aria-hidden="true" className="hidden sm:inline">·</span>
-                <span>NINEA : <strong className="font-mono text-slate-700 dark:text-slate-300">{activeAgency.ninea}</strong></span>
+                <span>NINEA : <strong className="font-mono text-slate-700 dark:text-neutral-300">{activeAgency.ninea}</strong></span>
               </>
             )}
           </div>
-          <p className="text-xs text-slate-500 dark:text-slate-400">
+          <p className="text-xs text-slate-500 dark:text-neutral-400">
             Gérez uniquement vos propres annonces, ajustez leur disponibilité en temps réel et préservez leur visibilité.
           </p>
         </div>
@@ -410,13 +410,13 @@ export const AgencyDashboardView: React.FC<AgencyDashboardViewProps> = ({ onOpen
             onClick={() => setWaveModalOpen(true)}
             className="inline-flex items-center justify-center gap-1.5 px-3 py-2 text-xs font-bold bg-sky-50 dark:bg-sky-950/50 border border-sky-300 dark:border-sky-700/60 text-sky-800 dark:text-sky-200 hover:bg-sky-100 rounded-xl transition-colors shadow-2xs cursor-pointer"
           >
-            <Smartphone className="w-3.5 h-3.5 text-sky-600 dark:text-sky-400 shrink-0" />
+            <Smartphone className="w-3.5 h-3.5 text-sky-600 dark:text-neutral-300 shrink-0" />
             <span>Wave 20 000 F</span>
           </button>
 
           <button
             onClick={handleCopyDirectLink}
-            className="inline-flex items-center justify-center gap-1.5 px-3 py-2 text-xs font-bold bg-white dark:bg-slate-800 border border-emerald-300 dark:border-emerald-700/60 text-emerald-800 dark:text-emerald-300 hover:bg-emerald-50 dark:hover:bg-emerald-950/40 rounded-xl transition-colors shadow-2xs cursor-pointer"
+            className="inline-flex items-center justify-center gap-1.5 px-3 py-2 text-xs font-bold bg-white dark:bg-neutral-900 border border-emerald-300 dark:border-emerald-700/60 text-emerald-800 dark:text-emerald-300 hover:bg-emerald-50 dark:hover:bg-emerald-950/40 rounded-xl transition-colors shadow-2xs cursor-pointer"
             title="Copier le lien direct vers l'espace agence"
           >
             {copiedDirectLink ? (
@@ -435,7 +435,7 @@ export const AgencyDashboardView: React.FC<AgencyDashboardViewProps> = ({ onOpen
           {onNavigate && (
             <button
               onClick={() => onNavigate('home')}
-              className="inline-flex items-center justify-center gap-1.5 px-3 py-2 text-xs font-semibold bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-750 rounded-xl transition-colors cursor-pointer"
+              className="inline-flex items-center justify-center gap-1.5 px-3 py-2 text-xs font-semibold bg-white dark:bg-neutral-900 border border-slate-200 dark:border-neutral-700 text-slate-700 dark:text-neutral-200 hover:bg-slate-50 dark:hover:bg-neutral-800 rounded-xl transition-colors cursor-pointer"
             >
               Voir site public
             </button>
@@ -443,7 +443,7 @@ export const AgencyDashboardView: React.FC<AgencyDashboardViewProps> = ({ onOpen
 
           <button
             onClick={logoutAgency}
-            className="inline-flex items-center justify-center gap-1.5 px-3 py-2 text-xs font-semibold bg-white dark:bg-slate-800 border border-rose-200 dark:border-rose-900/60 text-rose-700 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/40 rounded-xl transition-colors shadow-2xs cursor-pointer"
+            className="inline-flex items-center justify-center gap-1.5 px-3 py-2 text-xs font-semibold bg-white dark:bg-neutral-900 border border-rose-200 dark:border-rose-900/60 text-rose-700 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/40 rounded-xl transition-colors shadow-2xs cursor-pointer"
             title="Verrouiller et quitter l'espace agence"
           >
             <LogOut className="w-3.5 h-3.5 shrink-0" />
@@ -479,25 +479,25 @@ export const AgencyDashboardView: React.FC<AgencyDashboardViewProps> = ({ onOpen
 
       {/* Résumé des statistiques agence */}
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-6">
-        <div className="bg-white dark:bg-slate-900 p-4 rounded-xl border border-slate-200 dark:border-slate-800 shadow-xs transition-colors">
+        <div className="bg-white dark:bg-black p-4 rounded-xl border border-slate-200 dark:border-neutral-800 shadow-xs transition-colors">
           <div className="text-[11px] font-bold uppercase tracking-wider text-slate-400">Total Annonces</div>
           <div className="text-2xl font-black text-slate-900 dark:text-white mt-1 tabular-nums">
             {agencyListings.length}
           </div>
         </div>
-        <div className="bg-white dark:bg-slate-900 p-4 rounded-xl border border-slate-200 dark:border-slate-800 shadow-xs transition-colors">
+        <div className="bg-white dark:bg-black p-4 rounded-xl border border-slate-200 dark:border-neutral-800 shadow-xs transition-colors">
           <div className="text-[11px] font-bold uppercase tracking-wider text-slate-400">Disponibles</div>
           <div className="text-2xl font-black text-emerald-600 dark:text-emerald-400 mt-1 tabular-nums">
             {agencyListings.filter(l => l.status === 'disponible').length}
           </div>
         </div>
-        <div className="bg-white dark:bg-slate-900 p-4 rounded-xl border border-slate-200 dark:border-slate-800 shadow-xs transition-colors">
+        <div className="bg-white dark:bg-black p-4 rounded-xl border border-slate-200 dark:border-neutral-800 shadow-xs transition-colors">
           <div className="text-[11px] font-bold uppercase tracking-wider text-slate-400">Réservés / Loués</div>
           <div className="text-2xl font-black text-amber-600 dark:text-amber-400 mt-1 tabular-nums">
             {agencyListings.filter(l => l.status === 'reserve' || l.status === 'loue').length}
           </div>
         </div>
-        <div className="bg-white dark:bg-slate-900 p-4 rounded-xl border border-slate-200 dark:border-slate-800 shadow-xs transition-colors">
+        <div className="bg-white dark:bg-black p-4 rounded-xl border border-slate-200 dark:border-neutral-800 shadow-xs transition-colors">
           <div className="text-[11px] font-bold uppercase tracking-wider text-slate-400">Consultations totales</div>
           <div className="text-2xl font-black text-slate-900 dark:text-white mt-1 tabular-nums">
             {agencyListings.reduce((sum, l) => sum + l.viewsCount, 0)}
@@ -517,12 +517,12 @@ export const AgencyDashboardView: React.FC<AgencyDashboardViewProps> = ({ onOpen
         </div>
 
         {agencyListings.length === 0 ? (
-          <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-8 sm:p-12 text-center">
+          <div className="bg-white dark:bg-black rounded-2xl border border-slate-200 dark:border-neutral-800 p-8 sm:p-12 text-center">
             <Building2 className="w-12 h-12 text-slate-300 dark:text-slate-600 mx-auto mb-3" />
             <h3 className="text-base font-bold text-slate-900 dark:text-white">
               Aucune annonce publiée pour le moment
             </h3>
-            <p className="text-xs text-slate-500 dark:text-slate-400 max-w-sm mx-auto mt-1 mb-4">
+            <p className="text-xs text-slate-500 dark:text-neutral-400 max-w-sm mx-auto mt-1 mb-4">
               Commencez à publier vos appartements et villas pour recevoir des demandes qualifiées.
             </p>
             <button
@@ -544,11 +544,11 @@ export const AgencyDashboardView: React.FC<AgencyDashboardViewProps> = ({ onOpen
               return (
                 <div
                   key={listing.id}
-                  className="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-4 sm:p-5 shadow-xs flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4 transition-colors"
+                  className="bg-white dark:bg-black rounded-xl border border-slate-200 dark:border-neutral-800 p-4 sm:p-5 shadow-xs flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4 transition-colors"
                 >
                   {/* Photo miniature & Informations */}
                   <div className="flex flex-col sm:flex-row items-start gap-3.5 sm:gap-4 min-w-0 flex-1 w-full">
-                    <div className="w-full sm:w-28 h-40 sm:h-22 rounded-xl sm:rounded-lg bg-slate-100 dark:bg-slate-800 overflow-hidden shrink-0 border border-slate-100 dark:border-slate-800">
+                    <div className="w-full sm:w-28 h-40 sm:h-22 rounded-xl sm:rounded-lg bg-slate-100 dark:bg-neutral-900 overflow-hidden shrink-0 border border-slate-100 dark:border-neutral-800">
                       {primaryPhoto ? (
                         <img
                           src={primaryPhoto.publicUrl}
@@ -563,8 +563,8 @@ export const AgencyDashboardView: React.FC<AgencyDashboardViewProps> = ({ onOpen
                     </div>
 
                     <div className="min-w-0 flex-1 w-full">
-                      <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-slate-500 dark:text-slate-400">
-                        <span className="font-semibold text-slate-800 dark:text-slate-200">{listing.neighborhoodName}</span>
+                      <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-slate-500 dark:text-neutral-400">
+                        <span className="font-semibold text-slate-800 dark:text-neutral-200">{listing.neighborhoodName}</span>
                         <span aria-hidden="true">·</span>
                         <span className="capitalize">{listing.propertyType}</span>
                         <span aria-hidden="true">·</span>
@@ -628,7 +628,7 @@ export const AgencyDashboardView: React.FC<AgencyDashboardViewProps> = ({ onOpen
                   </div>
 
                   {/* Contrôles de statut rapide & actions */}
-                  <div className="flex items-center gap-3 w-full lg:w-auto justify-between lg:justify-end pt-3 lg:pt-0 border-t lg:border-t-0 border-slate-100 dark:border-slate-800">
+                  <div className="flex items-center gap-3 w-full lg:w-auto justify-between lg:justify-end pt-3 lg:pt-0 border-t lg:border-t-0 border-slate-100 dark:border-neutral-800">
                     
                     {/* Sélecteur de statut rapide */}
                     <div className="flex flex-col flex-1 sm:flex-initial">
@@ -654,7 +654,7 @@ export const AgencyDashboardView: React.FC<AgencyDashboardViewProps> = ({ onOpen
                               : listing.status === 'reserve'
                               ? 'bg-amber-50 text-amber-800 border-amber-200 dark:bg-amber-950/60 dark:text-amber-300 dark:border-amber-800'
                               : listing.status === 'loue'
-                              ? 'bg-slate-900 text-white border-slate-900 dark:bg-slate-700 dark:border-slate-600'
+                              ? 'bg-slate-900 text-white border-slate-900 dark:bg-neutral-800 dark:border-neutral-700'
                               : 'bg-rose-50 text-rose-800 border-rose-200 dark:bg-rose-950/60 dark:text-rose-300 dark:border-rose-800'
                           }`}
                         >
@@ -674,7 +674,7 @@ export const AgencyDashboardView: React.FC<AgencyDashboardViewProps> = ({ onOpen
                           setModalOpen(true);
                         }}
                         title="Modifier l'annonce"
-                        className="p-2 sm:p-1.5 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors cursor-pointer"
+                        className="p-2 sm:p-1.5 rounded-lg border border-slate-200 dark:border-neutral-700 text-slate-600 dark:text-neutral-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-50 dark:hover:bg-neutral-900 transition-colors cursor-pointer"
                       >
                         <Edit className="w-4 h-4" />
                       </button>
@@ -686,7 +686,7 @@ export const AgencyDashboardView: React.FC<AgencyDashboardViewProps> = ({ onOpen
                           }
                         }}
                         title="Supprimer l'annonce"
-                        className="p-2 sm:p-1.5 rounded-lg border border-slate-200 dark:border-slate-700 text-rose-600 dark:text-rose-400 hover:text-white hover:bg-rose-600 hover:border-rose-600 transition-colors cursor-pointer"
+                        className="p-2 sm:p-1.5 rounded-lg border border-slate-200 dark:border-neutral-700 text-rose-600 dark:text-rose-400 hover:text-white hover:bg-rose-600 hover:border-rose-600 transition-colors cursor-pointer"
                       >
                         <Trash2 className="w-4 h-4" />
                       </button>

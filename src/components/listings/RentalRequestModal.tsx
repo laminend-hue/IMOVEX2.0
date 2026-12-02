@@ -92,25 +92,25 @@ export const RentalRequestModal: React.FC<RentalRequestModalProps> = ({
 
   return (
     <div className="fixed inset-0 z-50 overflow-y-auto bg-slate-900/60 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4">
-      <div className="relative w-full max-w-lg bg-white dark:bg-slate-900 rounded-t-3xl sm:rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-800 overflow-hidden max-h-[92vh] flex flex-col transition-colors">
+      <div className="relative w-full max-w-lg bg-white dark:bg-black rounded-t-3xl sm:rounded-2xl shadow-2xl border border-slate-200 dark:border-neutral-800 overflow-hidden max-h-[92vh] flex flex-col transition-colors">
         
         {/* Poignée tactile mobile */}
-        <div className="w-10 h-1 bg-slate-300 dark:bg-slate-700 rounded-full mx-auto mt-2 sm:hidden shrink-0" />
+        <div className="w-10 h-1 bg-slate-300 dark:bg-neutral-800 rounded-full mx-auto mt-2 sm:hidden shrink-0" />
 
         {/* Header */}
-        <div className="px-5 sm:px-6 py-3.5 sm:py-4 bg-slate-50 dark:bg-slate-800/80 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between shrink-0">
+        <div className="px-5 sm:px-6 py-3.5 sm:py-4 bg-slate-50 dark:bg-neutral-900/80 border-b border-slate-100 dark:border-neutral-800 flex items-center justify-between shrink-0">
           <div>
             <h3 className="text-base font-bold text-slate-900 dark:text-white">
               {t('reqModalTitle')}
             </h3>
-            <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+            <p className="text-xs text-slate-500 dark:text-neutral-400 mt-0.5">
               {t('reqModalSubtitle')}
             </p>
           </div>
           <button
             onClick={onClose}
             aria-label={t('close')}
-            className="p-1.5 text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 rounded-lg hover:bg-slate-200/60 dark:hover:bg-slate-700 transition-colors cursor-pointer"
+            className="p-1.5 text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 rounded-lg hover:bg-slate-200/60 dark:hover:bg-neutral-800 transition-colors cursor-pointer"
           >
             <X className="w-5 h-5" />
           </button>
@@ -152,7 +152,7 @@ export const RentalRequestModal: React.FC<RentalRequestModalProps> = ({
 
           {/* Nom complet (obligatoire) */}
           <div>
-            <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
+            <label className="block text-xs font-semibold text-slate-700 dark:text-neutral-300 mb-1">
               {t('reqFullName')} <span className="text-red-500">*</span>
             </label>
             <div className="relative">
@@ -163,7 +163,7 @@ export const RentalRequestModal: React.FC<RentalRequestModalProps> = ({
                 placeholder={t('reqFullNamePlaceholder')}
                 value={fullName}
                 onChange={(e) => setFullName(e.target.value)}
-                className={`w-full text-sm py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 transition-all ${
+                className={`w-full text-sm py-2.5 rounded-xl border border-slate-300 dark:border-neutral-700 bg-white dark:bg-neutral-900 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 transition-all ${
                   isRTL ? 'pr-9 pl-3' : 'pl-9 pr-3'
                 }`}
               />
@@ -172,7 +172,7 @@ export const RentalRequestModal: React.FC<RentalRequestModalProps> = ({
 
           {/* Téléphone (obligatoire) */}
           <div>
-            <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
+            <label className="block text-xs font-semibold text-slate-700 dark:text-neutral-300 mb-1">
               {t('reqPhone')} <span className="text-red-500">*</span>
             </label>
             <div className="relative">
@@ -183,7 +183,7 @@ export const RentalRequestModal: React.FC<RentalRequestModalProps> = ({
                 placeholder={t('reqPhonePlaceholder')}
                 value={phone}
                 onChange={(e) => setPhone(e.target.value)}
-                className={`w-full text-sm py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 transition-all font-mono ${
+                className={`w-full text-sm py-2.5 rounded-xl border border-slate-300 dark:border-neutral-700 bg-white dark:bg-neutral-900 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 transition-all font-mono ${
                   isRTL ? 'pr-9 pl-3' : 'pl-9 pr-3'
                 }`}
               />
@@ -192,7 +192,7 @@ export const RentalRequestModal: React.FC<RentalRequestModalProps> = ({
 
           {/* Email (optionnel) */}
           <div>
-            <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
+            <label className="block text-xs font-semibold text-slate-700 dark:text-neutral-300 mb-1">
               {t('reqEmail')}
             </label>
             <div className="relative">
@@ -202,7 +202,7 @@ export const RentalRequestModal: React.FC<RentalRequestModalProps> = ({
                 placeholder={t('reqEmailPlaceholder')}
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                className={`w-full text-sm py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 transition-all ${
+                className={`w-full text-sm py-2.5 rounded-xl border border-slate-300 dark:border-neutral-700 bg-white dark:bg-neutral-900 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 transition-all ${
                   isRTL ? 'pr-9 pl-3' : 'pl-9 pr-3'
                 }`}
               />
@@ -211,7 +211,7 @@ export const RentalRequestModal: React.FC<RentalRequestModalProps> = ({
 
           {/* Date de visite souhaitée (optionnel) */}
           <div>
-            <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
+            <label className="block text-xs font-semibold text-slate-700 dark:text-neutral-300 mb-1">
               {t('reqDesiredDate')}
             </label>
             <div className="relative">
@@ -221,7 +221,7 @@ export const RentalRequestModal: React.FC<RentalRequestModalProps> = ({
                 min={new Date().toISOString().split('T')[0]}
                 value={desiredVisitDate}
                 onChange={(e) => setDesiredVisitDate(e.target.value)}
-                className={`w-full text-sm py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 transition-all ${
+                className={`w-full text-sm py-2.5 rounded-xl border border-slate-300 dark:border-neutral-700 bg-white dark:bg-neutral-900 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 transition-all ${
                   isRTL ? 'pr-9 pl-3' : 'pl-9 pr-3'
                 }`}
               />
@@ -230,7 +230,7 @@ export const RentalRequestModal: React.FC<RentalRequestModalProps> = ({
 
           {/* Message libre (optionnel) */}
           <div>
-            <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
+            <label className="block text-xs font-semibold text-slate-700 dark:text-neutral-300 mb-1">
               {t('reqMessage')}
             </label>
             <textarea
@@ -238,7 +238,7 @@ export const RentalRequestModal: React.FC<RentalRequestModalProps> = ({
               placeholder={t('reqMessagePlaceholder')}
               value={message}
               onChange={(e) => setMessage(e.target.value)}
-              className="w-full text-sm p-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 transition-all"
+              className="w-full text-sm p-3 rounded-xl border border-slate-300 dark:border-neutral-700 bg-white dark:bg-neutral-900 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 transition-all"
             />
           </div>
 
@@ -250,9 +250,9 @@ export const RentalRequestModal: React.FC<RentalRequestModalProps> = ({
                 required
                 checked={consentCdp}
                 onChange={(e) => setConsentCdp(e.target.checked)}
-                className="mt-0.5 rounded border-slate-300 dark:border-slate-600 text-emerald-600 focus:ring-emerald-500 h-4 w-4"
+                className="mt-0.5 rounded border-slate-300 dark:border-neutral-700 text-emerald-600 focus:ring-emerald-500 h-4 w-4"
               />
-              <span className="text-[11px] text-slate-600 dark:text-slate-400 leading-snug">
+              <span className="text-[11px] text-slate-600 dark:text-neutral-400 leading-snug">
                 {t('reqCdpConsent')}
               </span>
             </label>
