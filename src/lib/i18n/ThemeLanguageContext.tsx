@@ -28,16 +28,12 @@ export const ThemeLanguageProvider: React.FC<{ children: React.ReactNode }> = ({
     return 'fr';
   });
 
-  // 2. Theme state: 'light' (Blanc) | 'dark' (Noir) - defaults to 'light'
+  // 2. Theme state: 'light' (Blanc) | 'dark' (Noir) - defaults strictly to 'light'
   const [theme, setThemeState] = useState<Theme>(() => {
     if (typeof window !== 'undefined') {
       const saved = localStorage.getItem(STORAGE_KEY_THEME);
       if (saved === 'dark' || saved === 'light') {
         return saved;
-      }
-      // Check system preference if no manual setting
-      if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
-        return 'dark';
       }
     }
     return 'light';

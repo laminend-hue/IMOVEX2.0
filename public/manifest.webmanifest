@@ -4,8 +4,8 @@
   "description": "Trouvez et louez appartements, villas, studios et maisons à Dakar auprès d'agences immobilières vérifiées.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#0b162c",
-  "theme_color": "#0b162c",
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff",
   "lang": "fr",
   "icons": [
     {

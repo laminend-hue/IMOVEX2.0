@@ -123,10 +123,10 @@ export const Header: React.FC<HeaderProps> = ({ currentView, onNavigate, onOpenT
             ) : (
               <button
                 onClick={onOpenTenantAuth}
-                className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 text-xs font-bold text-slate-800 dark:text-slate-200 bg-emerald-50 dark:bg-emerald-950/40 hover:bg-emerald-100 dark:hover:bg-emerald-900/50 border border-emerald-300 dark:border-emerald-700/60 rounded-xl transition-all shadow-2xs cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 text-xs font-semibold text-black dark:text-slate-200 bg-neutral-100 dark:bg-slate-800 hover:bg-neutral-200 dark:hover:bg-slate-700 border border-neutral-300 dark:border-slate-700 rounded-xl transition-colors cursor-pointer"
                 title={t('tenantModalTitle')}
               >
-                <User className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
+                <User className="w-3.5 h-3.5 text-black dark:text-white" />
                 <span className="hidden sm:inline">{t('navTenantLogin')}</span>
                 <span className="sm:hidden">{t('tenantTabProfile')}</span>
               </button>
