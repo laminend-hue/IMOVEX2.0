@@ -115,7 +115,7 @@ export const Header: React.FC<HeaderProps> = ({ currentView, onNavigate, onOpenT
                 className="inline-flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-3 py-1.5 text-xs font-semibold text-emerald-900 dark:text-emerald-200 bg-emerald-50 dark:bg-emerald-950/60 hover:bg-emerald-100 dark:hover:bg-emerald-900/60 border border-emerald-200 dark:border-emerald-800 rounded-xl transition-all shadow-2xs cursor-pointer"
                 title={t('tenantTabProfile')}
               >
-                <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                <span className="w-2 h-2 rounded-full bg-emerald-500"></span>
                 <span className="max-w-[100px] sm:max-w-[140px] truncate">
                   {tenantProfile.fullName.split(' ')[0]}
                 </span>

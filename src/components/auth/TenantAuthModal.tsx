@@ -393,7 +393,7 @@ export const TenantAuthModal: React.FC<TenantAuthModalProps> = ({
               </form>
 
               <div className="text-[11px] text-slate-500 dark:text-slate-400 bg-slate-50 dark:bg-slate-800/70 p-3 rounded-xl border border-slate-200 dark:border-slate-700">
-                🔒 <strong>100% In-App :</strong> {t('footerDisclaimer')}
+                {t('footerDisclaimer')}
               </div>
             </div>
           )}

@@ -54,11 +54,9 @@ export const ImovexLoader: React.FC<ImovexLoaderProps> = ({
   const logoSize = size === 'sm' ? 'w-12 h-12 rounded-xl' : size === 'lg' ? 'w-24 h-24 rounded-3xl' : 'w-16 h-16 rounded-2xl';
 
   const content = (
-    <div className="flex flex-col items-center justify-center p-6 text-center select-none animate-in fade-in duration-300">
-      {/* Logo animé avec halo lumineux */}
-      <div className="relative mb-5">
-        <div className="absolute -inset-2 bg-gradient-to-r from-sky-500 to-emerald-500 rounded-3xl opacity-35 blur-md animate-pulse" />
-        <div className={`relative ${logoSize} overflow-hidden bg-[#0b162c] border border-sky-500/40 shadow-xl flex items-center justify-center`}>
+    <div className="flex flex-col items-center justify-center p-6 text-center select-none">
+      <div className="mb-5">
+        <div className={`${logoSize} overflow-hidden bg-[#0b162c] border border-slate-200 dark:border-slate-700 shadow-sm flex items-center justify-center`}>
           <img
             src={IMOVE_LOGO_SRC}
             alt="imovex Dakar"

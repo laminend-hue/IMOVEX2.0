@@ -60,7 +60,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenLegal, onNavigate, onOpenT
                   className="hover:text-emerald-400 transition-colors cursor-pointer text-left flex items-center gap-1.5"
                 >
                   <Building2 className="w-3.5 h-3.5 text-emerald-500 shrink-0" />
-                  <span>{t('navAgencyPortal')} (<code className="text-slate-300 font-mono text-[11px]">/espace-agence</code>)</span>
+                  <span>{t('navAgencyPortal')}</span>
                 </button>
               </li>
               <li>

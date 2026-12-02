@@ -88,17 +88,17 @@ export const WavePaymentModal: React.FC<WavePaymentModalProps> = ({
     >
       <div className="bg-white dark:bg-slate-900 rounded-2xl max-w-lg w-full shadow-2xl border border-sky-200 dark:border-sky-900/60 overflow-hidden my-4 max-h-[92vh] overflow-y-auto">
         {/* En-tête Wave */}
-        <div className="bg-gradient-to-r from-sky-500 via-cyan-500 to-blue-600 p-5 text-white flex items-center justify-between gap-3">
+        <div className="bg-slate-900 p-5 text-white flex items-center justify-between gap-3 border-b border-slate-800">
           <div className="flex items-center gap-3">
-            <div className="w-11 h-11 rounded-2xl bg-white/20 backdrop-blur-xs flex items-center justify-center shrink-0">
-              <Smartphone className="w-6 h-6 text-white" />
+            <div className="w-10 h-10 rounded-xl bg-sky-600 flex items-center justify-center shrink-0">
+              <Smartphone className="w-5 h-5 text-white" />
             </div>
             <div>
-              <div className="text-[11px] font-bold uppercase tracking-wider text-sky-100">
-                Paiement Partenaire Express
+              <div className="text-[11px] font-semibold uppercase tracking-wider text-sky-400">
+                Paiement partenaire
               </div>
-              <h3 className="text-lg font-black tracking-tight">
-                Payer avec Wave — 20 000 FCFA
+              <h3 className="text-base font-bold tracking-tight">
+                Wave — 20 000 FCFA
               </h3>
             </div>
           </div>

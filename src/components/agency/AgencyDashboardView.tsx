@@ -101,7 +101,7 @@ export const AgencyDashboardView: React.FC<AgencyDashboardViewProps> = ({ onOpen
       });
       setRegisterModalOpen(false);
       setPasskeyError(null);
-      setConfirmationNotice('✅ Demande envoyée ! Réglez les 20 000 FCFA par Wave pour accélérer la validation de votre agence.');
+      setConfirmationNotice('Demande envoyée. Réglez les 20 000 FCFA par Wave pour activer votre espace agence.');
       setWaveModalOpen(true);
     } catch (error: any) {
       setRegistrationError(error?.message || 'Erreur lors de l\'enregistrement de votre agence.');
@@ -113,17 +113,14 @@ export const AgencyDashboardView: React.FC<AgencyDashboardViewProps> = ({ onOpen
     return (
       <div className="min-h-[80vh] flex items-center justify-center p-4">
         <div className="bg-white dark:bg-slate-900 max-w-md w-full rounded-2xl shadow-xl border border-slate-200 dark:border-slate-800 p-6 sm:p-8 space-y-6 transition-colors">
-          <div className="text-center space-y-3">
-            <ImovexLogo size="lg" className="mx-auto shadow-md border-emerald-500/30" />
-            <h2 className="text-xl font-black text-slate-900 dark:text-white tracking-tight">
-              Portail Agence Partenaire Sécurisé
+          <div className="text-center space-y-2.5">
+            <ImovexLogo size="lg" className="mx-auto shadow-xs border-slate-200 dark:border-slate-700" />
+            <h2 className="text-xl font-bold text-slate-900 dark:text-white tracking-tight">
+              Espace Agence
             </h2>
             <p className="text-xs text-slate-500 dark:text-slate-400">
-              Cet espace est accessible par son lien direct : <code className="font-mono bg-slate-100 dark:bg-slate-800 px-1.5 py-0.5 rounded text-emerald-700 dark:text-emerald-400 font-semibold">/espace-agence</code>
+              Connectez-vous pour gérer vos annonces immobilières.
             </p>
-            <div className="p-3 rounded-xl bg-emerald-50/80 dark:bg-emerald-950/40 border border-emerald-200/80 dark:border-emerald-900/60 text-[11px] text-emerald-900 dark:text-emerald-200 leading-relaxed text-left">
-              Accès strictement personnel : chaque agence partenaire validée par l'administrateur accède uniquement à sa propre page et à ses propres biens.
-            </div>
           </div>
 
           {confirmationNotice && (
@@ -378,8 +375,8 @@ export const AgencyDashboardView: React.FC<AgencyDashboardViewProps> = ({ onOpen
           <div className="flex flex-wrap items-center gap-2 text-xs font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
             <Building2 className="w-4 h-4 shrink-0" />
             <span>Espace Personnel Agence</span>
-            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-950/70 text-emerald-800 dark:text-emerald-300 text-[10px] font-extrabold border border-emerald-200 dark:border-emerald-800 normal-case tracking-normal">
-              ✓ Agence validée par l'administrateur
+            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-950/70 text-emerald-800 dark:text-emerald-300 text-[10px] font-semibold border border-emerald-200 dark:border-emerald-800 normal-case tracking-normal">
+              Compte validé
             </span>
           </div>
           <h1 className="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white tracking-tight truncate">
