@@ -200,43 +200,6 @@ export const Header: React.FC<HeaderProps> = ({ currentView, onNavigate, onOpenT
                     </div>
                   </div>
 
-                  {/* Lien Portail Admin */}
-                  <div className="p-1">
-                    <div className="flex items-center justify-between p-2 rounded-xl hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors">
-                      <button
-                        onClick={() => {
-                          setProDropdownOpen(false);
-                          onNavigate('admin_dashboard');
-                        }}
-                        className="flex items-center gap-2 text-left flex-1 cursor-pointer"
-                      >
-                        <div className="w-7 h-7 rounded-lg bg-purple-100 dark:bg-purple-950/80 text-purple-700 dark:text-purple-300 flex items-center justify-center font-bold">
-                          <Shield className="w-4 h-4" />
-                        </div>
-                        <div>
-                          <div className="text-xs font-bold text-slate-900 dark:text-slate-100">
-                            {t('navAdminPortal')}
-                          </div>
-                          <div className="text-[10px] text-slate-500 dark:text-slate-400 font-mono">
-                            {t('proAdminPath')}
-                          </div>
-                        </div>
-                      </button>
-
-                      <button
-                        onClick={() => copyDirectLink('/admin', 'admin')}
-                        title={t('navCopyDirectLink')}
-                        className="p-1.5 text-slate-400 hover:text-purple-600 hover:bg-purple-50 dark:hover:bg-purple-950/50 rounded-lg transition-colors cursor-pointer"
-                      >
-                        {copiedLink === 'admin' ? (
-                          <Check className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
-                        ) : (
-                          <Link2 className="w-3.5 h-3.5" />
-                        )}
-                      </button>
-                    </div>
-                  </div>
-
                   {copiedLink && (
                     <div className="text-[10px] text-center py-1 text-emerald-700 dark:text-emerald-300 font-semibold bg-emerald-50 dark:bg-emerald-950/60 rounded-lg mx-1 mt-1">
                       {t('directLinkCopied')}

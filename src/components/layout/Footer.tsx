@@ -65,15 +65,6 @@ export const Footer: React.FC<FooterProps> = ({ onOpenLegal, onNavigate, onOpenT
               </li>
               <li>
                 <button
-                  onClick={() => onNavigate && onNavigate('admin_dashboard')}
-                  className="hover:text-purple-400 transition-colors cursor-pointer text-left flex items-center gap-1.5"
-                >
-                  <Shield className="w-3.5 h-3.5 text-purple-400 shrink-0" />
-                  <span>{t('navAdminPortal')} (<code className="text-slate-300 font-mono text-[11px]">/admin</code>)</span>
-                </button>
-              </li>
-              <li>
-                <button
                   onClick={() => onOpenTenantAuth && onOpenTenantAuth()}
                   className="hover:text-emerald-400 transition-colors cursor-pointer text-left flex items-center gap-1.5"
                 >

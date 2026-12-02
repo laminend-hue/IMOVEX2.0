@@ -15,7 +15,7 @@ import {
 } from 'firebase/firestore';
 import { User, createUserWithEmailAndPassword, deleteUser, sendEmailVerification, signInWithEmailAndPassword } from 'firebase/auth';
 import { Agency, Listing, ListingPhoto, ListingStatus, Neighborhood, RentalRequest, RequestStatus } from '../../types/database.ts';
-import { INITIAL_AGENCIES, INITIAL_LISTINGS, INITIAL_NEIGHBORHOODS } from '../data/initialData.ts';
+import { INITIAL_NEIGHBORHOODS } from '../data/initialData.ts';
 import { generateListingSlug } from '../utils/slugify.ts';
 import { validateRentalRequest } from '../utils/validation.ts';
 import { sanitizeImageUrl } from '../utils/sanitize.ts';
@@ -121,7 +121,6 @@ interface AppContextType {
   updateRequestStatus: (requestId: string, status: RequestStatus) => void;
   resendRequestEmail: (requestId: string) => Promise<{ success: boolean; message: string }>;
   toggleNeighborhoodStatus: (id: string) => void;
-  resetToInitialData: () => void;
 }
 
 const AppContext = createContext<AppContextType | null>(null);
@@ -133,7 +132,6 @@ const STORAGE_KEY_ADMIN_SESSION = 'imovex_admin_session_v1';
 const STORAGE_KEY_AGENCY_SESSION = 'imovex_agency_session_v1';
 const STORAGE_KEY_AGENCY_TOKEN = 'imovex_agency_token_v1';
 const STORAGE_KEY_ADMIN_TOKEN = 'imovex_admin_token_v1';
-const DEMO_MODE = import.meta.env.DEV;
 
 function normalizeListings(raw: any[]): Listing[] {
   if (!Array.isArray(raw)) return [];
@@ -318,15 +316,14 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     }
   });
 
-  const [agencies, setAgencies] = useState<Agency[]>(DEMO_MODE ? INITIAL_AGENCIES : []);
+  const [agencies, setAgencies] = useState<Agency[]>([]);
 
   const [listings, setListings] = useState<Listing[]>(() => {
-    if (!DEMO_MODE) return [];
     try {
       const saved = localStorage.getItem(STORAGE_KEY_LISTINGS);
-      return saved ? JSON.parse(saved) : (DEMO_MODE ? INITIAL_LISTINGS : []);
+      return saved ? normalizeListings(JSON.parse(saved)) : [];
     } catch {
-      return DEMO_MODE ? INITIAL_LISTINGS : [];
+      return [];
     }
   });
 
@@ -1286,15 +1283,6 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     }
   };
 
-  const resetToInitialData = () => {
-    localStorage.removeItem(STORAGE_KEY_LISTINGS);
-    localStorage.removeItem(STORAGE_KEY_NEIGHBORHOODS);
-    setListings(INITIAL_LISTINGS);
-    setAgencies(INITIAL_AGENCIES);
-    setRequests([]);
-    setNeighborhoods(INITIAL_NEIGHBORHOODS);
-  };
-
   return (
     <AppContext.Provider
       value={{
@@ -1340,7 +1328,6 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         updateRequestStatus,
         resendRequestEmail,
         toggleNeighborhoodStatus,
-        resetToInitialData,
       }}
     >
       {children}

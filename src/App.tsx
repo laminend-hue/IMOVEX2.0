@@ -9,6 +9,7 @@ import { HomeView } from './components/home/HomeView.tsx';
 import { MobileNavBar } from './components/layout/MobileNavBar.tsx';
 import { TenantAuthModal } from './components/auth/TenantAuthModal.tsx';
 import { ImovexLoader } from './components/common/ImovexLogo.tsx';
+import { ErrorBoundary } from './components/common/ErrorBoundary.tsx';
 import { Listing } from './types/database.ts';
 
 // Lazy-loaded views — only downloaded when actually visited
@@ -267,11 +268,13 @@ function MainApp() {
 
 export default function App() {
   return (
-    <ThemeLanguageProvider>
-      <AppProvider>
-        <MainApp />
-        <Analytics />
-      </AppProvider>
-    </ThemeLanguageProvider>
+    <ErrorBoundary>
+      <ThemeLanguageProvider>
+        <AppProvider>
+          <MainApp />
+          <Analytics />
+        </AppProvider>
+      </ThemeLanguageProvider>
+    </ErrorBoundary>
   );
 }

@@ -29,7 +29,7 @@ export const MobileNavBar: React.FC<MobileNavBarProps> = ({
       aria-label="Navigation mobile"
       className="fixed bottom-0 inset-x-0 z-40 lg:hidden bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-t border-slate-200 dark:border-slate-800 shadow-[0_-4px_20px_rgba(0,0,0,0.06)] dark:shadow-[0_-4px_20px_rgba(0,0,0,0.4)] pb-[max(0.5rem,env(safe-area-inset-bottom,0.5rem))] pt-1 transition-colors"
     >
-      <div className="grid grid-cols-5 h-14 max-w-lg mx-auto items-center px-1 sm:px-3">
+      <div className="grid grid-cols-4 h-14 max-w-lg mx-auto items-center px-1 sm:px-3">
         
         {/* 1. ACCUEIL */}
         <button
@@ -96,27 +96,7 @@ export const MobileNavBar: React.FC<MobileNavBarProps> = ({
           </span>
         </button>
 
-        {/* 4. ADMIN */}
-        <button
-          onClick={() => onNavigate('admin_dashboard')}
-          className={`flex flex-col items-center justify-center h-full py-1 rounded-xl transition-all relative cursor-pointer ${
-            isAdmin
-              ? 'text-purple-600 dark:text-purple-400 font-bold'
-              : 'text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200'
-          }`}
-        >
-          <div className="relative">
-            <Shield className={`w-5 h-5 transition-transform ${isAdmin ? 'scale-110 text-purple-600 dark:text-purple-400' : ''}`} />
-            {isAdmin && (
-              <span className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-1 h-1 rounded-full bg-purple-600 dark:bg-purple-400" />
-            )}
-          </div>
-          <span className="text-[10px] mt-0.5 tracking-tight truncate max-w-[56px]">
-            {t('mobileNavAdmin')}
-          </span>
-        </button>
-
-        {/* 5. MON COMPTE / LOCATAIRE */}
+        {/* 4. MON COMPTE / LOCATAIRE */}
         <button
           onClick={onOpenTenantAuth}
           className="flex flex-col items-center justify-center h-full py-1 rounded-xl transition-all relative text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200 cursor-pointer"

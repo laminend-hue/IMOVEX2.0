@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /espace-agence
+
+Sitemap: https://imovex-2-0.vercel.app/sitemap.xml
