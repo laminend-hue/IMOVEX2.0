@@ -86,9 +86,11 @@ export const AdminDashboardView: React.FC<AdminDashboardViewProps> = ({ onNaviga
       void refreshAdminOverview();
       void loadTenants();
       void loadPartnerPayments();
+      void loadAnalytics();
       const interval = setInterval(() => {
         void refreshAdminOverview();
-      }, 6000);
+        void loadAnalytics();
+      }, 10000);
       return () => clearInterval(interval);
     }
   }, [isAdminAuthenticated, refreshAdminOverview]);
@@ -536,8 +538,8 @@ export const AdminDashboardView: React.FC<AdminDashboardViewProps> = ({ onNaviga
         </div>
       )}
 
-      {/* Cartes de statistiques 30 jours */}
-      <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-6">
+      {/* Cartes de statistiques réelles */}
+      <div className="grid grid-cols-2 sm:grid-cols-5 gap-3 sm:gap-4 mt-6">
         <div className="bg-white dark:bg-black p-4 rounded-xl border border-slate-200 dark:border-neutral-800 shadow-xs transition-colors">
           <div className="text-[11px] font-bold uppercase tracking-wider text-slate-400">Annonces Actives</div>
           <div className="text-2xl font-black text-slate-900 dark:text-white mt-1 tabular-nums">
@@ -546,13 +548,31 @@ export const AdminDashboardView: React.FC<AdminDashboardViewProps> = ({ onNaviga
           <div className="text-[11px] text-slate-400 mt-1">sur {listings.length} biens au total</div>
         </div>
 
-        <div className="bg-white dark:bg-black p-4 rounded-xl border border-slate-200 dark:border-neutral-800 shadow-xs transition-colors">
-          <div className="text-[11px] font-bold uppercase tracking-wider text-slate-400">Vues Cumulées (30j)</div>
+        <button
+          type="button"
+          onClick={() => { setActiveTab('analytics'); void loadAnalytics(); }}
+          className="text-left bg-white dark:bg-black p-4 rounded-xl border border-slate-200 dark:border-neutral-800 hover:border-black dark:hover:border-white shadow-xs transition-colors cursor-pointer"
+        >
+          <div className="text-[11px] font-bold uppercase tracking-wider text-slate-400">Visites du Site</div>
+          <div className="text-2xl font-black text-slate-900 dark:text-white mt-1 tabular-nums">
+            {analyticsReport?.allTime?.totalVisits ?? analyticsReport?.month?.totalViews ?? 0}
+          </div>
+          <div className="text-[11px] text-slate-400 mt-1 tabular-nums">
+            {analyticsReport?.allTime?.uniqueVisitors ?? analyticsReport?.month?.uniqueVisitors ?? 0} visiteurs uniques
+          </div>
+        </button>
+
+        <button
+          type="button"
+          onClick={() => { setActiveTab('analytics'); void loadAnalytics(); }}
+          className="text-left bg-white dark:bg-black p-4 rounded-xl border border-slate-200 dark:border-neutral-800 hover:border-black dark:hover:border-white shadow-xs transition-colors cursor-pointer"
+        >
+          <div className="text-[11px] font-bold uppercase tracking-wider text-slate-400">Vues Réelles Biens</div>
           <div className="text-2xl font-black text-emerald-600 dark:text-emerald-400 mt-1 tabular-nums">
             {totalViews}
           </div>
-          <div className="text-[11px] text-slate-400 mt-1">trafic organique locataires</div>
-        </div>
+          <div className="text-[11px] text-slate-400 mt-1">clics réels par logement</div>
+        </button>
 
         <div className="bg-white dark:bg-black p-4 rounded-xl border border-slate-200 dark:border-neutral-800 shadow-xs transition-colors">
           <div className="text-[11px] font-bold uppercase tracking-wider text-slate-400">Demandes Reçues</div>
@@ -567,7 +587,7 @@ export const AdminDashboardView: React.FC<AdminDashboardViewProps> = ({ onNaviga
         <button
           type="button"
           onClick={() => setActiveTab('agencies')}
-          className="text-left bg-white dark:bg-black p-4 rounded-xl border border-slate-200 dark:border-neutral-800 hover:border-amber-300 shadow-xs transition-colors cursor-pointer"
+          className="col-span-2 sm:col-span-1 text-left bg-white dark:bg-black p-4 rounded-xl border border-slate-200 dark:border-neutral-800 hover:border-amber-300 shadow-xs transition-colors cursor-pointer"
         >
           <div className="text-[11px] font-bold uppercase tracking-wider text-slate-400">Agences en attente</div>
           <div className={`text-2xl font-black mt-1 tabular-nums ${pendingAgenciesCount > 0 ? 'text-amber-600' : 'text-slate-400'}`}>
