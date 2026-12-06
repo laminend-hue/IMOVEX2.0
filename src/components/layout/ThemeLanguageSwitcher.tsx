@@ -34,23 +34,23 @@ export const ThemeLanguageSwitcher: React.FC<{ compact?: boolean }> = ({ compact
       {/* 1. SÉLECTEUR DE COULEUR (BLANC / NOIR) */}
       <button
         onClick={toggleTheme}
-        className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl border text-xs font-semibold transition-all cursor-pointer shadow-2xs ${
+        className={`inline-flex items-center gap-1.5 px-2 sm:px-2.5 py-1.5 rounded-xl border text-xs font-semibold transition-all cursor-pointer shadow-2xs ${
           theme === 'dark'
-            ? 'bg-slate-800 hover:bg-slate-700 text-amber-300 border-slate-700 hover:border-amber-400/40'
-            : 'bg-white hover:bg-slate-50 text-slate-700 border-slate-200 hover:border-slate-300'
+            ? 'bg-neutral-900 hover:bg-neutral-800 text-amber-300 border-neutral-700'
+            : 'bg-white hover:bg-neutral-50 text-black border-neutral-300'
         }`}
         title={theme === 'dark' ? `${t('themeWhite')} (Mode Clair)` : `${t('themeBlack')} (Mode Sombre)`}
         aria-label={t('themeToggle')}
       >
         {theme === 'dark' ? (
           <>
-            <Moon className="w-3.5 h-3.5 fill-amber-300 text-amber-300 animate-in spin-in-12 duration-300" />
-            {!compact && <span className="text-[11px] text-slate-200 hidden sm:inline">{t('themeBlack')}</span>}
+            <Moon className="w-3.5 h-3.5 fill-amber-300 text-amber-300" />
+            {!compact && <span className="text-[11px] text-neutral-200 hidden sm:inline">{t('themeBlack')}</span>}
           </>
         ) : (
           <>
-            <Sun className="w-3.5 h-3.5 text-amber-500 fill-amber-400 animate-in spin-in-45 duration-300" />
-            {!compact && <span className="text-[11px] text-slate-700 hidden sm:inline">{t('themeWhite')}</span>}
+            <Sun className="w-3.5 h-3.5 text-amber-500 fill-amber-400" />
+            {!compact && <span className="text-[11px] text-black hidden sm:inline">{t('themeWhite')}</span>}
           </>
         )}
       </button>
@@ -59,16 +59,16 @@ export const ThemeLanguageSwitcher: React.FC<{ compact?: boolean }> = ({ compact
       <div className="relative" ref={dropdownRef}>
         <button
           onClick={() => setIsLangOpen(!isLangOpen)}
-          className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl border text-xs font-semibold transition-all cursor-pointer shadow-2xs ${
+          className={`inline-flex items-center gap-1 sm:gap-1.5 px-2 sm:px-2.5 py-1.5 rounded-xl border text-xs font-semibold transition-all cursor-pointer shadow-2xs ${
             theme === 'dark'
-              ? 'bg-slate-800 hover:bg-slate-700 text-slate-200 border-slate-700'
-              : 'bg-white hover:bg-slate-50 text-slate-700 border-slate-200'
+              ? 'bg-neutral-900 hover:bg-neutral-800 text-white border-neutral-700'
+              : 'bg-white hover:bg-neutral-50 text-black border-neutral-300'
           }`}
           title={t('languageSelect')}
           aria-haspopup="true"
           aria-expanded={isLangOpen}
         >
-          <span className="text-sm leading-none" role="img" aria-label={currentLangObj.name}>
+          <span className="text-sm leading-none hidden sm:inline" role="img" aria-label={currentLangObj.name}>
             {currentLangObj.flag}
           </span>
           <span className="text-[11px] font-bold uppercase tracking-wide">
@@ -83,8 +83,8 @@ export const ThemeLanguageSwitcher: React.FC<{ compact?: boolean }> = ({ compact
               isRTL ? 'left-0' : 'right-0'
             } ${
               theme === 'dark'
-                ? 'bg-slate-900 border-slate-700 text-slate-100 shadow-black/60'
-                : 'bg-white border-slate-200 text-slate-900 shadow-slate-300/40'
+                ? 'bg-black border-neutral-800 text-white shadow-black/80'
+                : 'bg-white border-neutral-200 text-black shadow-neutral-300/40'
             }`}
           >
             <div className={`px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider ${

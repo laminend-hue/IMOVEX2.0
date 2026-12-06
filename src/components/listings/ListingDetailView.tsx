@@ -56,7 +56,7 @@ export const ListingDetailView: React.FC<ListingDetailViewProps> = ({
     <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 pt-4 sm:pt-6 pb-24 lg:pb-6 transition-colors">
       
       {/* Bouton retour et barre d'actions supérieure */}
-      <div className="flex items-center justify-between mb-5">
+      <div className="flex flex-wrap items-center justify-between gap-2 mb-5">
         <button
           onClick={onBack}
           className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 dark:text-neutral-300 hover:text-slate-900 dark:hover:text-white bg-white dark:bg-black border border-slate-200 dark:border-neutral-800 px-3 py-1.5 rounded-xl shadow-2xs transition-colors cursor-pointer"

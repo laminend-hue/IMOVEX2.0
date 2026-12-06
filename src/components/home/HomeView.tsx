@@ -32,20 +32,20 @@ export const HomeView: React.FC<HomeViewProps> = ({
       
       {/* 1. Accueil et recherche */}
       <section className="bg-white dark:bg-black text-black dark:text-white border-b border-neutral-200 dark:border-neutral-800">
-        <div className="mx-auto grid max-w-7xl items-center gap-8 px-4 pb-10 pt-8 sm:px-6 sm:pb-16 sm:pt-14 lg:grid-cols-[1.05fr_0.95fr] lg:gap-12 lg:px-8 lg:py-20">
-          <div className="relative z-10">
-            <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-neutral-300 dark:border-neutral-700 bg-neutral-50 dark:bg-black px-3 py-1.5 text-xs font-semibold text-black dark:text-neutral-200">
+        <div className="mx-auto grid max-w-7xl items-center gap-6 sm:gap-8 px-3.5 pb-8 pt-6 sm:px-6 sm:pb-14 sm:pt-12 lg:grid-cols-[1.05fr_0.95fr] lg:gap-12 lg:px-8 lg:py-20">
+          <div className="relative z-10 min-w-0">
+            <div className="mb-4 sm:mb-5 inline-flex items-center gap-2 rounded-full border border-neutral-300 dark:border-neutral-700 bg-neutral-50 dark:bg-black px-3 py-1 text-xs font-semibold text-black dark:text-neutral-200">
               <MapPin className="h-3.5 w-3.5 text-black dark:text-white" />
               <span>{t('dakarSenegal')}</span>
             </div>
-            <h1 className="max-w-2xl text-3xl font-bold leading-[1.08] tracking-[-0.04em] text-black dark:text-white text-balance sm:text-5xl lg:text-6xl">
+            <h1 className="max-w-2xl text-2xl font-bold leading-[1.12] tracking-[-0.03em] text-black dark:text-white text-balance sm:text-4xl md:text-5xl lg:text-6xl">
               {t('heroTitle')}
             </h1>
-            <p className="mt-5 max-w-xl text-sm leading-7 text-neutral-600 dark:text-neutral-300 sm:text-base">
+            <p className="mt-3 sm:mt-5 max-w-xl text-sm leading-6 sm:leading-7 text-neutral-600 dark:text-neutral-300 sm:text-base">
               {t('heroSubtitle')}
             </p>
 
-            <div className="mt-8 max-w-2xl rounded-2xl bg-white dark:bg-black p-2 text-black dark:text-white border border-neutral-300 dark:border-neutral-700 shadow-xs sm:p-3">
+            <div className="mt-6 sm:mt-8 max-w-2xl rounded-2xl bg-white dark:bg-black p-2 text-black dark:text-white border border-neutral-300 dark:border-neutral-700 shadow-xs sm:p-3">
               <SearchBar onSearch={onSearch} />
             </div>
 

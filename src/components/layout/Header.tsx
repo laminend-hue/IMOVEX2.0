@@ -103,16 +103,16 @@ export const Header: React.FC<HeaderProps> = ({ currentView, onNavigate, onOpenT
           </nav>
 
           {/* Zone 3: Commandes Droite (Langues, Thème Blanc/Noir, Locataire, Portails Pro) */}
-          <div className="flex items-center gap-2 sm:gap-2.5 shrink-0">
+          <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
             
             {/* SÉLECTEUR DE THÈME (NOIR/BLANC) & LANGUE (FR/EN/AR/ES) */}
             <ThemeLanguageSwitcher />
 
-            {/* 1. CONNEXION DIRECTE LOCATAIRE (In-app, sans redirection externe) */}
+            {/* 1. CONNEXION DIRECTE LOCATAIRE (sur tablette/desktop; sur mobile via barre inférieure) */}
             {tenantProfile ? (
               <button
                 onClick={onOpenTenantAuth}
-                className="inline-flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-3 py-1.5 text-xs font-semibold text-emerald-900 dark:text-emerald-200 bg-emerald-50 dark:bg-emerald-950/60 hover:bg-emerald-100 dark:hover:bg-emerald-900/60 border border-emerald-200 dark:border-emerald-800 rounded-xl transition-all shadow-2xs cursor-pointer"
+                className="hidden sm:inline-flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-3 py-1.5 text-xs font-semibold text-emerald-900 dark:text-emerald-200 bg-emerald-50 dark:bg-emerald-950/60 hover:bg-emerald-100 dark:hover:bg-emerald-900/60 border border-emerald-200 dark:border-emerald-800 rounded-xl transition-all shadow-2xs cursor-pointer"
                 title={t('tenantTabProfile')}
               >
                 <span className="w-2 h-2 rounded-full bg-emerald-500"></span>
@@ -123,12 +123,11 @@ export const Header: React.FC<HeaderProps> = ({ currentView, onNavigate, onOpenT
             ) : (
               <button
                 onClick={onOpenTenantAuth}
-                className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 text-xs font-semibold text-black dark:text-neutral-200 bg-neutral-100 dark:bg-neutral-900 hover:bg-neutral-200 dark:hover:bg-neutral-800 border border-neutral-300 dark:border-neutral-700 rounded-xl transition-colors cursor-pointer"
+                className="hidden sm:inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 text-xs font-semibold text-black dark:text-neutral-200 bg-neutral-100 dark:bg-neutral-900 hover:bg-neutral-200 dark:hover:bg-neutral-800 border border-neutral-300 dark:border-neutral-700 rounded-xl transition-colors cursor-pointer"
                 title={t('tenantModalTitle')}
               >
                 <User className="w-3.5 h-3.5 text-black dark:text-white" />
-                <span className="hidden sm:inline">{t('navTenantLogin')}</span>
-                <span className="sm:hidden">{t('tenantTabProfile')}</span>
+                <span>{t('navTenantLogin')}</span>
               </button>
             )}
 

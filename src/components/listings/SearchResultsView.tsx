@@ -130,12 +130,12 @@ export const SearchResultsView: React.FC<SearchResultsViewProps> = ({
   );
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 transition-colors">
+    <div className="max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8 py-5 sm:py-8 transition-colors">
       
       {/* En-tête de résultats & recherche textuelle */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-slate-200 dark:border-neutral-800">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-5 sm:pb-6 border-b border-slate-200 dark:border-neutral-800">
         <div>
-          <h1 className="text-2xl font-extrabold text-slate-900 dark:text-white tracking-tight">
+          <h1 className="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white tracking-tight">
             {t('searchTitle')}
           </h1>
           <p className="text-xs text-slate-500 dark:text-neutral-400 mt-1">
@@ -180,7 +180,7 @@ export const SearchResultsView: React.FC<SearchResultsViewProps> = ({
         <div className="flex items-center gap-2">
           <button
             onClick={() => setIsMobileFilterOpen(true)}
-            className="flex-1 flex items-center justify-center gap-2 py-2.5 px-3 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-bold shadow-xs cursor-pointer active:scale-98 transition-all"
+            className="flex-1 flex items-center justify-center gap-2 py-2.5 px-3 bg-black hover:bg-neutral-800 dark:bg-white dark:text-black dark:hover:bg-neutral-200 text-white rounded-xl text-xs font-bold shadow-xs cursor-pointer active:scale-98 transition-all"
           >
             <SlidersHorizontal className="w-4 h-4" />
             <span>{t('mobileFiltersBtn')}</span>
