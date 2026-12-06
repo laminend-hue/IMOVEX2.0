@@ -28,10 +28,10 @@ export const HomeView: React.FC<HomeViewProps> = ({
   const popularNeighborhoods = neighborhoods.filter((n) => n.isPopular).slice(0, 8);
 
   return (
-    <div className="space-y-10 sm:space-y-16 pb-10 sm:pb-12 transition-colors">
+    <div className="w-full max-w-full overflow-x-hidden space-y-10 sm:space-y-16 pb-10 sm:pb-12 transition-colors">
       
       {/* 1. Accueil et recherche */}
-      <section className="bg-white dark:bg-black text-black dark:text-white border-b border-neutral-200 dark:border-neutral-800">
+      <section className="w-full max-w-full overflow-hidden bg-white dark:bg-black text-black dark:text-white border-b border-neutral-200 dark:border-neutral-800">
         <div className="mx-auto grid max-w-7xl items-center gap-6 sm:gap-8 px-3.5 pb-8 pt-6 sm:px-6 sm:pb-14 sm:pt-12 lg:grid-cols-[1.05fr_0.95fr] lg:gap-12 lg:px-8 lg:py-20">
           <div className="relative z-10 min-w-0">
             <div className="mb-4 sm:mb-5 inline-flex items-center gap-2 rounded-full border border-neutral-300 dark:border-neutral-700 bg-neutral-50 dark:bg-black px-3 py-1 text-xs font-semibold text-black dark:text-neutral-200">
@@ -63,7 +63,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
             </div>
           </div>
 
-          <div className="relative mx-auto w-full max-w-[560px] lg:max-w-none">
+          <div className="relative mx-auto w-full min-w-0 max-w-[560px] lg:max-w-none">
             <img
               src="/assets/hero-dakar.svg"
               alt="Illustration des immeubles et du littoral de Dakar"
