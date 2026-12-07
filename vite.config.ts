@@ -11,6 +11,10 @@ export default defineConfig(() => {
         '@': path.resolve('.'),
       },
     },
+    esbuild: {
+      legalComments: 'none',
+      drop: ['debugger'],
+    },
     build: {
       sourcemap: false,
       // Warn when any single chunk exceeds 500 KB
