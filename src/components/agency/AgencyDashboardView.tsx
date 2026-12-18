@@ -2,14 +2,13 @@ import React, { useState } from 'react';
 import { 
   PlusCircle, Edit, Trash2, Clock, CheckCircle, AlertTriangle, 
   Eye, EyeOff, RefreshCw, Building2, ShieldAlert, Check, ShieldCheck, Link2,
-  Lock, LogOut, AlertCircle, Smartphone
+  Lock, LogOut, AlertCircle
 } from 'lucide-react';
 import { Listing, ListingStatus } from '../../types/database.ts';
 import { useApp } from '../../lib/store/appStore.tsx';
 import { formatFCFA, formatDateFR } from '../../lib/utils/formatters.ts';
 import { evaluateListingFreshness } from '../../lib/utils/staleCheck.ts';
 import { AgencyListingFormModal } from './AgencyListingFormModal.tsx';
-import { WavePaymentModal } from './WavePaymentModal.tsx';
 import { ImovexLogo } from '../common/ImovexLogo.tsx';
 
 interface AgencyDashboardViewProps {
@@ -27,10 +26,6 @@ export const AgencyDashboardView: React.FC<AgencyDashboardViewProps> = ({ onOpen
   const [modalOpen, setModalOpen] = useState(Boolean(onOpenCreateModal));
   const [listingToEdit, setListingToEdit] = useState<Listing | null>(null);
   const [registerModalOpen, setRegisterModalOpen] = useState(false);
-  const [waveModalOpen, setWaveModalOpen] = useState<boolean>(() => {
-    if (typeof window === 'undefined') return false;
-    return new URLSearchParams(window.location.search).get('paiement') === 'wave';
-  });
   const [confirmationNotice, setConfirmationNotice] = useState<string | null>(null);
   const [copiedDirectLink, setCopiedDirectLink] = useState(false);
 
@@ -101,8 +96,7 @@ export const AgencyDashboardView: React.FC<AgencyDashboardViewProps> = ({ onOpen
       });
       setRegisterModalOpen(false);
       setPasskeyError(null);
-      setConfirmationNotice('Demande envoyée. Réglez les 20 000 FCFA par Wave pour activer votre espace agence.');
-      setWaveModalOpen(true);
+      setConfirmationNotice('Demande envoyée. Elle sera examinée par l’administrateur pour validation.');
     } catch (error: any) {
       setRegistrationError(error?.message || 'Erreur lors de l\'enregistrement de votre agence.');
     }
@@ -185,41 +179,23 @@ export const AgencyDashboardView: React.FC<AgencyDashboardViewProps> = ({ onOpen
              </form>
           </div>
 
-          <div className="pt-2 border-t border-slate-100 dark:border-neutral-800 space-y-2.5">
+          <div className="pt-2 border-t border-slate-100 dark:border-neutral-800 flex items-center justify-between text-xs text-slate-500">
             <button
-              type="button"
-              onClick={() => setWaveModalOpen(true)}
-              className="w-full py-2.5 px-3 rounded-xl bg-sky-50 hover:bg-sky-100 dark:bg-sky-950/50 dark:hover:bg-sky-900/60 border border-sky-200 dark:border-sky-800 text-sky-800 dark:text-sky-200 text-xs font-bold transition-colors cursor-pointer inline-flex items-center justify-center gap-2"
+              onClick={() => setRegisterModalOpen(true)}
+              className="text-xs font-semibold text-emerald-600 dark:text-emerald-400 hover:underline cursor-pointer"
             >
-              <Smartphone className="w-4 h-4 text-sky-600 dark:text-neutral-300" />
-              <span>Payer par Wave (20 000 FCFA — 77 344 53 00)</span>
+              Inscrire une nouvelle agence
             </button>
-
-            <div className="flex items-center justify-between text-xs text-slate-500">
+            {onNavigate && (
               <button
-                onClick={() => setRegisterModalOpen(true)}
-                className="text-xs font-semibold text-emerald-600 dark:text-emerald-400 hover:underline cursor-pointer"
+                onClick={() => onNavigate('home')}
+                className="hover:underline cursor-pointer"
               >
-                Inscrire une nouvelle agence
+                Retour au site public
               </button>
-              {onNavigate && (
-                <button
-                  onClick={() => onNavigate('home')}
-                  className="hover:underline cursor-pointer"
-                >
-                  Retour au site public
-                </button>
-              )}
-            </div>
+            )}
           </div>
         </div>
-
-        <WavePaymentModal
-          isOpen={waveModalOpen}
-          onClose={() => setWaveModalOpen(false)}
-          defaultAgencyIdentifier={regEmail || regName || loginEmail}
-          defaultSenderPhone={regPhone}
-        />
 
         {/* Modal inscription agence partenaire accessible même déconnecté */}
         {registerModalOpen && (
@@ -405,15 +381,6 @@ export const AgencyDashboardView: React.FC<AgencyDashboardViewProps> = ({ onOpen
         </div>
 
         <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2 sm:gap-2.5 w-full lg:w-auto">
-          <button
-            type="button"
-            onClick={() => setWaveModalOpen(true)}
-            className="inline-flex items-center justify-center gap-1.5 px-3 py-2 text-xs font-bold bg-sky-50 dark:bg-sky-950/50 border border-sky-300 dark:border-sky-700/60 text-sky-800 dark:text-sky-200 hover:bg-sky-100 rounded-xl transition-colors shadow-2xs cursor-pointer"
-          >
-            <Smartphone className="w-3.5 h-3.5 text-sky-600 dark:text-neutral-300 shrink-0" />
-            <span>Wave 20 000 F</span>
-          </button>
-
           <button
             onClick={handleCopyDirectLink}
             className="inline-flex items-center justify-center gap-1.5 px-3 py-2 text-xs font-bold bg-white dark:bg-neutral-900 border border-emerald-300 dark:border-emerald-700/60 text-emerald-800 dark:text-emerald-300 hover:bg-emerald-50 dark:hover:bg-emerald-950/40 rounded-xl transition-colors shadow-2xs cursor-pointer"
@@ -709,14 +676,6 @@ export const AgencyDashboardView: React.FC<AgencyDashboardViewProps> = ({ onOpen
           setListingToEdit(null);
         }}
         listingToEdit={listingToEdit}
-      />
-
-      {/* Modal Paiement Wave Partenaire (20 000 FCFA -> 77 344 53 00) */}
-      <WavePaymentModal
-        isOpen={waveModalOpen}
-        onClose={() => setWaveModalOpen(false)}
-        defaultAgencyIdentifier={activeAgency?.contactEmail || activeAgency?.name || ''}
-        defaultSenderPhone={activeAgency?.phone || ''}
       />
 
     </div>
