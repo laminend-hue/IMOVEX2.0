@@ -3,4 +3,4 @@ Allow: /
 Disallow: /admin
 Disallow: /espace-agence
 
-Sitemap: https://imovex.site/sitemap.xml
+Sitemap: https://www.imovex.site/sitemap.xml
