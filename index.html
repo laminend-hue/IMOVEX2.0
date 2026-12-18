@@ -34,19 +34,24 @@
         window.addEventListener('error', suppress, true);
       })();
     </script>
-    <title>imovex – Location Immobilière à Dakar (Sénégal)</title>
-    <meta name="description" content="Trouvez et louez appartements, villas, studios et maisons à Dakar. Annonces vérifiées d'agences immobilières partenaires avec demandes directes." />
+    <title>imovex — Location Immobilière à Dakar | Appartements, Villas &amp; Studios</title>
+    <meta name="description" content="imovex : plateforme de location immobilière à Dakar (Sénégal). Trouvez et louez appartements, villas, studios, maisons et chambres aux Almadies, Ngor, Mermoz, Plateau, Fann et Sacré-Cœur." />
+    <meta name="keywords" content="imovex, immobilier, location, location immobilière, location Dakar, immobilier Dakar, appartement à louer Dakar, villa à louer Dakar, studio Dakar, maison Dakar, agence immobilière Sénégal" />
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+    <meta name="googlebot" content="index, follow" />
+    <meta name="author" content="imovex" />
     <link rel="canonical" href="https://imovex-2-0.vercel.app/" />
     <link rel="manifest" href="/manifest.webmanifest" />
-    <meta property="og:title" content="imovex – Location Immobilière à Dakar (Sénégal)" />
-    <meta property="og:description" content="Trouvez et louez appartements, villas, studios et maisons à Dakar. Annonces vérifiées d'agences partenaires." />
+    <meta property="og:title" content="imovex — Location Immobilière à Dakar (Sénégal)" />
+    <meta property="og:description" content="Trouvez et louez appartements, villas, studios et maisons à Dakar sur imovex. Annonces immobilières vérifiées d'agences partenaires." />
     <meta property="og:type" content="website" />
+    <meta property="og:locale" content="fr_SN" />
     <meta property="og:url" content="https://imovex-2-0.vercel.app/" />
     <meta property="og:image" content="https://imovex-2-0.vercel.app/assets/brand/logo.jpg" />
     <meta property="og:site_name" content="imovex" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="imovex – Location Immobilière à Dakar (Sénégal)" />
-    <meta name="twitter:description" content="Trouvez et louez appartements, villas, studios et maisons à Dakar auprès d'agences vérifiées." />
+    <meta name="twitter:title" content="imovex — Location Immobilière à Dakar (Sénégal)" />
+    <meta name="twitter:description" content="Location immobilière à Dakar : appartements, villas, studios, maisons et chambres sur imovex." />
     <meta name="twitter:image" content="https://imovex-2-0.vercel.app/assets/brand/logo.jpg" />
     <link rel="icon" type="image/jpeg" href="/assets/brand/logo.jpg" />
     <link rel="apple-touch-icon" href="/assets/brand/logo.jpg" />
@@ -56,19 +61,36 @@
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
-      "@type": "RealEstateAgent",
-      "name": "imovex",
-      "description": "Plateforme de location immobilière au Sénégal (Dakar)",
-      "url": "https://imovex-2-0.vercel.app",
-      "areaServed": {
-        "@type": "City",
-        "name": "Dakar",
-        "containedInPlace": {
-          "@type": "Country",
-          "name": "Sénégal"
+      "@graph": [
+        {
+          "@type": "WebSite",
+          "name": "imovex",
+          "alternateName": ["IMOVEX", "imovex Dakar", "imovex immobilier"],
+          "url": "https://imovex-2-0.vercel.app/",
+          "inLanguage": "fr-SN",
+          "potentialAction": {
+            "@type": "SearchAction",
+            "target": "https://imovex-2-0.vercel.app/recherche",
+            "query-input": "required name=search_term_string"
+          }
+        },
+        {
+          "@type": "RealEstateAgent",
+          "name": "imovex",
+          "description": "Plateforme de location immobilière à Dakar au Sénégal : appartements, villas, studios, maisons et chambres.",
+          "url": "https://imovex-2-0.vercel.app/",
+          "image": "https://imovex-2-0.vercel.app/assets/brand/logo.jpg",
+          "areaServed": {
+            "@type": "City",
+            "name": "Dakar",
+            "containedInPlace": {
+              "@type": "Country",
+              "name": "Sénégal"
+            }
+          },
+          "priceRange": "50 000 FCFA - 3 500 000 FCFA"
         }
-      },
-      "priceRange": "50 000 FCFA - 3 500 000 FCFA"
+      ]
     }
     </script>
   </head>
@@ -90,6 +112,12 @@
         }
       </style>
     </div>
+    <noscript>
+      <main style="max-width:800px;margin:40px auto;padding:20px;font-family:sans-serif;color:#000;background:#fff;">
+        <h1>imovex — Location Immobilière à Dakar (Sénégal)</h1>
+        <p>Trouvez et louez des appartements, villas, studios, maisons et chambres à Dakar (Almadies, Ngor, Mermoz, Plateau, Fann Résidence, Sacré-Cœur, Mamelles, Yoff) auprès d'agences immobilières vérifiées.</p>
+      </main>
+    </noscript>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
