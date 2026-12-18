@@ -51,7 +51,7 @@ export function getWhatsAppListingShareUrl(listing: {
   id: string;
 }, lang: string = 'fr'): string {
   const formattedRent = formatFCFA(listing.monthlyRent, true);
-  const baseUrl = typeof window !== 'undefined' && window.location.origin ? window.location.origin : 'https://imovex.sn';
+  const baseUrl = typeof window !== 'undefined' && window.location.origin ? window.location.origin : 'https://imovex.site';
   const itemUrl = `${baseUrl}/?view=listing_detail&id=${listing.id}`;
 
   let intro = 'Regarde ce logement disponible à Dakar sur imovex';

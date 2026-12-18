@@ -12,7 +12,7 @@ export function getWavePaymentLink(): string {
   if (typeof window !== 'undefined' && window.location?.origin) {
     return `${window.location.origin}/espace-agence?paiement=wave`;
   }
-  return 'https://imovex-2-0.vercel.app/espace-agence?paiement=wave';
+  return 'https://imovex.site/espace-agence?paiement=wave';
 }
 
 interface WavePaymentModalProps {
