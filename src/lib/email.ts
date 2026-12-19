@@ -6,6 +6,7 @@
  * Resend restent exclusivement côté serveur (server.ts).
  */
 import { escapeHtml, sanitizePhone, sanitizeEmail } from './utils/sanitize.ts';
+import { supabase } from './supabase.ts';
 
 export const ADMIN_EMAIL = 'laminend2462@gmail.com';
 
@@ -144,8 +145,8 @@ export function buildVisitEmailHtml(payload: EmailVisitPayload): { subject: stri
 }
 
 /**
- * Send a visit notification email via the Express server endpoint.
- * The server uses Resend with a server-side API key — no OAuth token needed here.
+ * Send a visit notification email via Supabase Edge Function (`send-visit-email` -> Resend).
+ * The Resend API key stays strictly server-side in Supabase Edge Function secrets.
  */
 export async function sendVisitEmailViaGmail(payload: EmailVisitPayload): Promise<{
   success: boolean;
@@ -156,21 +157,25 @@ export async function sendVisitEmailViaGmail(payload: EmailVisitPayload): Promis
   const { subject, html } = buildVisitEmailHtml(payload);
 
   try {
-    const res = await fetch('/api/notifications/send', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ subject, html }),
+    const { data, error } = await supabase.functions.invoke('send-visit-email', {
+      body: { subject, html },
     });
 
-    const result = await res.json();
+    if (!error && data?.success === true) {
+      return {
+        success: true,
+        ...(data.id ? { messageId: String(data.id) } : {}),
+        channel: 'server_proxy',
+      };
+    }
+
     return {
-      success: res.ok && result.success === true,
-      ...(result.id ? { messageId: String(result.id) } : {}),
-      ...(!res.ok || result.success !== true ? { error: result.error || 'Notification non envoyée.' } : {}),
+      success: false,
+      error: data?.error || error?.message || 'Notification non envoyée.',
       channel: 'server_proxy',
     };
-  } catch (err: any) {
-    console.warn('[imovex Notification] Échec de l\'envoi ; la demande reste enregistrée dans Firestore.');
+  } catch {
+    console.warn('[imovex Notification] Échec de l\'envoi ; la demande reste enregistrée dans Supabase.');
     return { success: false, error: 'Notification non envoyée.', channel: 'simulated' };
   }
 }
