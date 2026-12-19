@@ -11,14 +11,16 @@ interface HomeViewProps {
   onSearch: (params: { neighborhoodSlug: string; propertyType: string; maxRent: number | '' }) => void;
   onSelectListing: (listing: Listing) => void;
   onExploreAll: () => void;
+  onNavigate?: (view: string) => void;
 }
 
 export const HomeView: React.FC<HomeViewProps> = ({
   onSearch,
   onSelectListing,
   onExploreAll,
+  onNavigate,
 }) => {
-  const { listings, neighborhoods } = useApp();
+  const { listings, neighborhoods, favoriteIds } = useApp();
   const { t, isRTL } = useThemeLanguage();
   const [quickFilter, setQuickFilter] = useState<string>('all');
 
@@ -36,16 +38,18 @@ export const HomeView: React.FC<HomeViewProps> = ({
     return availableListings
       .filter((l) => {
         if (quickFilter === 'all') return true;
+        if (quickFilter === 'favorites') return favoriteIds.includes(l.id);
         if (quickFilter === 'furnished') return l.isFurnished;
         return l.propertyType === quickFilter;
       })
       .slice(0, 6);
-  }, [availableListings, quickFilter]);
+  }, [availableListings, quickFilter, favoriteIds]);
 
   const popularNeighborhoods = neighborhoods.filter((n) => n.isPopular).slice(0, 8);
 
   const categoryTabs = [
     { id: 'all', label: 'Tout voir', count: availableListings.length },
+    ...(favoriteIds.length > 0 ? [{ id: 'favorites', label: '♥ Favoris', count: favoriteIds.length }] : []),
     { id: 'appartement', label: t('typeApartment') },
     { id: 'villa', label: t('typeVilla') },
     { id: 'maison', label: t('typeHouse') },
@@ -312,6 +316,70 @@ export const HomeView: React.FC<HomeViewProps> = ({
                 <span>Made in Senegal · Dakar</span>
                 <span className="font-mono">imovex.site</span>
               </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 5. FAQ LOCATAIRES & DEVENIR AGENCE PARTENAIRE */}
+      <section className="max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          {/* FAQ Locataires */}
+          <div className="bg-white dark:bg-black rounded-2xl border border-neutral-200 dark:border-neutral-800 p-6 space-y-4">
+            <h3 className="text-lg font-extrabold text-black dark:text-white tracking-tight">
+              Questions fréquentes — Locataires
+            </h3>
+            <div className="space-y-3 text-xs leading-relaxed">
+              <div className="p-3.5 rounded-xl bg-neutral-50 dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800">
+                <div className="font-bold text-black dark:text-white">Comment planifier une visite ?</div>
+                <p className="text-neutral-600 dark:text-neutral-400 mt-1">
+                  Ouvrez le bien de votre choix, cliquez sur « Planifier une visite » et indiquez vos coordonnées. Votre demande est immédiatement transmise pour organiser le rendez-vous.
+                </p>
+              </div>
+              <div className="p-3.5 rounded-xl bg-neutral-50 dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800">
+                <div className="font-bold text-black dark:text-white">Les annonces sont-elles vérifiées ?</div>
+                <p className="text-neutral-600 dark:text-neutral-400 mt-1">
+                  Oui, seules les agences validées par l’administration IMOVEX peuvent publier des logements sur la plateforme.
+                </p>
+              </div>
+              <div className="p-3.5 rounded-xl bg-neutral-50 dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800">
+                <div className="font-bold text-black dark:text-white">Mes données personnelles sont-elles protégées ?</div>
+                <p className="text-neutral-600 dark:text-neutral-400 mt-1">
+                  Vos informations sont protégées conformément à la Loi sénégalaise CDP n° 2008-12 et ne sont jamais revendues.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          {/* Devenir Agence Partenaire */}
+          <div className="bg-black dark:bg-neutral-950 text-white rounded-2xl border border-neutral-800 p-6 sm:p-8 flex flex-col justify-between gap-6">
+            <div className="space-y-3">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 text-white text-[11px] font-bold uppercase tracking-wider">
+                <Building2 className="w-3.5 h-3.5" />
+                <span>Agences immobilières</span>
+              </div>
+              <h3 className="text-xl sm:text-2xl font-extrabold tracking-tight">
+                Publiez vos biens sur IMOVEX
+              </h3>
+              <p className="text-xs sm:text-sm text-neutral-300 leading-relaxed">
+                Rejoignez le réseau d’agences vérifiées à Dakar. Chaque partenaire dispose d’un espace privé sécurisé pour publier ses biens, gérer les disponibilités en temps réel et recevoir des demandes qualifiées.
+              </p>
+              <ul className="space-y-2 text-xs text-neutral-200 pt-2">
+                <li>• Espace personnel isolé par agence</li>
+                <li>• Suivi réel des vues par appartement et villa</li>
+                <li>• Validation rapide de votre compte par l’administration</li>
+              </ul>
+            </div>
+
+            <div>
+              <button
+                type="button"
+                onClick={() => onNavigate && onNavigate('agency_dashboard')}
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-white hover:bg-neutral-200 text-black text-xs font-extrabold transition-colors cursor-pointer"
+              >
+                <span>Accéder à l’Espace Agence</span>
+                <ArrowRight className={`w-4 h-4 ${isRTL ? 'rotate-180' : ''}`} />
+              </button>
             </div>
           </div>
         </div>

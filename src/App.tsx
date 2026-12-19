@@ -70,7 +70,20 @@ function getInitialViewFromUrl(): string {
   if (path === '/recherche' || path === '/search' || hash === '#search' || hash.startsWith('#/search') || portal === 'search') {
     return 'search';
   }
+  if (path.startsWith('/annonce/') || portal === 'listing_detail') {
+    return 'listing_detail';
+  }
   return 'home';
+}
+
+function getRequestedListingKeyFromUrl(): string | null {
+  if (typeof window === 'undefined') return null;
+  const path = window.location.pathname.replace(/\/+$/, '');
+  if (path.toLowerCase().startsWith('/annonce/')) {
+    return decodeURIComponent(path.slice('/annonce/'.length));
+  }
+  const search = new URLSearchParams(window.location.search);
+  return search.get('id');
 }
 
 function MainApp() {
@@ -100,6 +113,13 @@ function MainApp() {
     const handleUrlChange = () => {
       const v = getInitialViewFromUrl();
       setCurrentView(v);
+      if (v === 'listing_detail') {
+        const key = getRequestedListingKeyFromUrl();
+        if (key && listings.length > 0) {
+          const found = listings.find((l) => l.id === key || l.slug === key) || null;
+          setSelectedListing(found);
+        }
+      }
     };
     window.addEventListener('popstate', handleUrlChange);
     window.addEventListener('hashchange', handleUrlChange);
@@ -107,7 +127,21 @@ function MainApp() {
       window.removeEventListener('popstate', handleUrlChange);
       window.removeEventListener('hashchange', handleUrlChange);
     };
-  }, []);
+  }, [listings]);
+
+  // Résoudre automatiquement un bien ouvert par lien direct (/annonce/<slug> ou ?view=listing_detail&id=...)
+  useEffect(() => {
+    if (currentView !== 'listing_detail' || listings.length === 0) return;
+    const key = getRequestedListingKeyFromUrl();
+    if (!key) return;
+    if (!selectedListing || (selectedListing.id !== key && selectedListing.slug !== key)) {
+      const found = listings.find((l) => l.id === key || l.slug === key);
+      if (found) {
+        setSelectedListing(found);
+        incrementListingViews(found.id);
+      }
+    }
+  }, [currentView, listings, selectedListing]);
 
   // Scroll to top on navigation
   useEffect(() => {
@@ -157,6 +191,14 @@ function MainApp() {
     setSelectedListing(listing);
     incrementListingViews(listing.id);
     setCurrentView('listing_detail');
+    const targetPath = `/annonce/${encodeURIComponent(listing.slug || listing.id)}`;
+    if (window.location.pathname !== targetPath) {
+      try {
+        window.history.pushState({ view: 'listing_detail', id: listing.id }, '', targetPath);
+      } catch {
+        // ignore
+      }
+    }
   };
 
   const handleRequestSuccess = (requestId: string) => {
@@ -181,6 +223,7 @@ function MainApp() {
             onSearch={handleHeroSearch}
             onSelectListing={handleSelectListing}
             onExploreAll={() => handleNavigate('search')}
+            onNavigate={handleNavigate}
           />
         )}
 

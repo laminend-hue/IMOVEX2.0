@@ -95,6 +95,11 @@ interface AppContextType {
   requests: RentalRequest[];
   isFirestoreSyncing: boolean;
 
+  // Favoris locataire
+  favoriteIds: string[];
+  toggleFavorite: (listingId: string) => void;
+  isFavorite: (listingId: string) => boolean;
+
   // Actions Locataire
   submitRentalRequest: (params: {
     listingId: string;
@@ -132,6 +137,7 @@ const STORAGE_KEY_ADMIN_SESSION = 'imovex_admin_session_v1';
 const STORAGE_KEY_AGENCY_SESSION = 'imovex_agency_session_v1';
 const STORAGE_KEY_AGENCY_TOKEN = 'imovex_agency_token_v1';
 const STORAGE_KEY_ADMIN_TOKEN = 'imovex_admin_token_v1';
+const STORAGE_KEY_FAVORITES = 'imovex_favorites_v1';
 
 function normalizeListings(raw: any[]): Listing[] {
   if (!Array.isArray(raw)) return [];
@@ -328,6 +334,32 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   });
 
   const [requests, setRequests] = useState<RentalRequest[]>([]);
+
+  const [favoriteIds, setFavoriteIds] = useState<string[]>(() => {
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY_FAVORITES);
+      const parsed = saved ? JSON.parse(saved) : [];
+      return Array.isArray(parsed) ? parsed.filter((x) => typeof x === 'string') : [];
+    } catch {
+      return [];
+    }
+  });
+
+  const toggleFavorite = useCallback((listingId: string) => {
+    setFavoriteIds((prev) => {
+      const next = prev.includes(listingId)
+        ? prev.filter((id) => id !== listingId)
+        : [...prev, listingId];
+      try {
+        localStorage.setItem(STORAGE_KEY_FAVORITES, JSON.stringify(next));
+      } catch {
+        // ignore
+      }
+      return next;
+    });
+  }, []);
+
+  const isFavorite = useCallback((listingId: string) => favoriteIds.includes(listingId), [favoriteIds]);
 
   // Firebase identity controls optional tenant/partner auth; admin requires Supabase server session.
   useEffect(() => {
@@ -1316,6 +1348,9 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         agencies,
         requests,
         isFirestoreSyncing,
+        favoriteIds,
+        toggleFavorite,
+        isFavorite,
         submitRentalRequest,
         incrementListingViews,
         addListing,

@@ -2,10 +2,11 @@ import React, { useState } from 'react';
 import { 
   MapPin, Check, ShieldCheck, Clock, Share2, 
   ArrowLeft, Bed, Bath, Maximize, AlertTriangle, Building, Send,
-  Zap, Droplets, Car, Shield, Wifi, Home
+  Zap, Droplets, Car, Shield, Wifi, Home, Heart
 } from 'lucide-react';
 import { Listing } from '../../types/database.ts';
 import { formatFCFA, formatDateFR, calculateTotalMoveInCost, getWhatsAppListingShareUrl } from '../../lib/utils/formatters.ts';
+import { useApp } from '../../lib/store/appStore.tsx';
 import { useThemeLanguage } from '../../lib/i18n/ThemeLanguageContext.tsx';
 import { WhatsAppIcon } from '../common/WhatsAppIcon.tsx';
 import { ListingGallery } from './ListingGallery.tsx';
@@ -23,6 +24,8 @@ export const ListingDetailView: React.FC<ListingDetailViewProps> = ({
   onRequestSuccess,
 }) => {
   const { t, language, isRTL } = useThemeLanguage();
+  const { isFavorite, toggleFavorite } = useApp();
+  const liked = isFavorite(listing.id);
   const [modalOpen, setModalOpen] = useState(false);
   const [copiedShare, setCopiedShare] = useState(false);
 
@@ -66,6 +69,19 @@ export const ListingDetailView: React.FC<ListingDetailViewProps> = ({
         </button>
 
         <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={() => toggleFavorite(listing.id)}
+            className={`inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-xl border shadow-2xs transition-colors cursor-pointer ${
+              liked
+                ? 'bg-rose-600 text-white border-rose-600'
+                : 'text-slate-700 dark:text-neutral-200 bg-white dark:bg-black border-slate-200 dark:border-neutral-800 hover:border-rose-400'
+            }`}
+          >
+            <Heart className={`w-3.5 h-3.5 ${liked ? 'fill-current' : ''}`} />
+            <span>{liked ? 'Sauvegardé' : 'Favori'}</span>
+          </button>
+
           {/* Partage direct WhatsApp */}
           <a
             href={getWhatsAppListingShareUrl(listing, language)}

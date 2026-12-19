@@ -1,9 +1,10 @@
 import React from 'react';
 import { Listing } from '../../types/database.ts';
 import { formatFCFA, getWhatsAppListingShareUrl } from '../../lib/utils/formatters.ts';
+import { useApp } from '../../lib/store/appStore.tsx';
 import { useThemeLanguage } from '../../lib/i18n/ThemeLanguageContext.tsx';
 import { WhatsAppIcon } from '../common/WhatsAppIcon.tsx';
-import { Camera, MapPin, Building, BedDouble, Bath, Maximize2 } from 'lucide-react';
+import { Camera, MapPin, Building, BedDouble, Bath, Maximize2, Heart } from 'lucide-react';
 
 interface ListingCardProps {
   listing: Listing;
@@ -12,6 +13,8 @@ interface ListingCardProps {
 
 export const ListingCard: React.FC<ListingCardProps> = ({ listing, onClick }) => {
   const { t, language } = useThemeLanguage();
+  const { isFavorite, toggleFavorite } = useApp();
+  const liked = isFavorite(listing.id);
   const primaryPhoto = listing.photos[0]?.publicUrl || '';
   const isRented = listing.status === 'loue';
   const isReserved = listing.status === 'reserve';
@@ -66,20 +69,39 @@ export const ListingCard: React.FC<ListingCardProps> = ({ listing, onClick }) =>
           )}
         </div>
 
-        {/* Bouton de partage rapide WhatsApp */}
-        <button
-          type="button"
-          onClick={(e) => {
-            e.stopPropagation();
-            const url = getWhatsAppListingShareUrl(listing, language);
-            window.open(url, '_blank', 'noopener,noreferrer');
-          }}
-          className="absolute top-3 right-3 w-8 h-8 rounded-full bg-white/95 dark:bg-black/95 hover:bg-[#25D366] text-[#25D366] hover:text-white dark:text-[#25D366] dark:hover:text-white shadow-md flex items-center justify-center transition-all duration-200 z-10 cursor-pointer group/wa"
-          title={t('shareWhatsAppTooltip')}
-          aria-label={t('shareWhatsAppTooltip')}
-        >
-          <WhatsAppIcon className="w-4 h-4 fill-current group-hover/wa:scale-110 transition-transform" />
-        </button>
+        {/* Boutons rapides : Favori & WhatsApp */}
+        <div className="absolute top-3 right-3 flex items-center gap-1.5 z-10">
+          <button
+            type="button"
+            onClick={(e) => {
+              e.stopPropagation();
+              toggleFavorite(listing.id);
+            }}
+            className={`w-8 h-8 rounded-full shadow-md flex items-center justify-center transition-all duration-200 cursor-pointer ${
+              liked
+                ? 'bg-rose-600 text-white'
+                : 'bg-white/95 dark:bg-black/95 text-neutral-700 dark:text-neutral-200 hover:text-rose-600'
+            }`}
+            title={liked ? 'Retirer des favoris' : 'Ajouter aux favoris'}
+            aria-label={liked ? 'Retirer des favoris' : 'Ajouter aux favoris'}
+          >
+            <Heart className={`w-4 h-4 ${liked ? 'fill-current' : ''}`} />
+          </button>
+
+          <button
+            type="button"
+            onClick={(e) => {
+              e.stopPropagation();
+              const url = getWhatsAppListingShareUrl(listing, language);
+              window.open(url, '_blank', 'noopener,noreferrer');
+            }}
+            className="w-8 h-8 rounded-full bg-white/95 dark:bg-black/95 hover:bg-[#25D366] text-[#25D366] hover:text-white dark:text-[#25D366] dark:hover:text-white shadow-md flex items-center justify-center transition-all duration-200 cursor-pointer group/wa"
+            title={t('shareWhatsAppTooltip')}
+            aria-label={t('shareWhatsAppTooltip')}
+          >
+            <WhatsAppIcon className="w-4 h-4 fill-current group-hover/wa:scale-110 transition-transform" />
+          </button>
+        </div>
 
         <div className="absolute bottom-3 right-3 bg-black/60 backdrop-blur-xs text-white text-[11px] font-medium px-2 py-0.5 rounded flex items-center gap-1">
           <Camera className="w-3 h-3" />
