@@ -124,19 +124,17 @@ export const ListingCard: React.FC<ListingCardProps> = ({ listing, onClick }) =>
           </div>
         </div>
 
-        {/* Footer: Price in FCFA and Attributed Agency Name */}
-        <div className="pt-3 border-t border-slate-100 dark:border-neutral-800 flex items-end justify-between gap-2">
+        {/* Footer: Price in FCFA and Call to Action */}
+        <div className="pt-3 border-t border-neutral-100 dark:border-neutral-800 flex items-center justify-between gap-2">
           <div>
-            <div className="text-[11px] text-slate-500 dark:text-neutral-400 font-medium">{t('cardMonthlyRent')}</div>
-            <div className="text-base font-bold text-slate-900 dark:text-white tabular-nums">
+            <div className="text-[11px] text-neutral-500 dark:text-neutral-400 font-medium">{t('cardMonthlyRent')}</div>
+            <div className="text-base font-extrabold text-black dark:text-white tabular-nums">
               {formatFCFA(listing.monthlyRent, true)}
             </div>
           </div>
-          <div className="text-right">
-            <span className="text-[11px] text-slate-400 dark:text-neutral-400 block truncate max-w-[130px]">
-              {listing.agencyName}
-            </span>
-          </div>
+          <span className="inline-flex items-center px-3 py-1.5 rounded-lg bg-black text-white dark:bg-white dark:text-black text-[11px] font-bold group-hover:opacity-85 transition-opacity shrink-0">
+            Voir &amp; visiter →
+          </span>
         </div>
       </div>
     </article>

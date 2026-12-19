@@ -1,8 +1,9 @@
-import React from 'react';
-import { ArrowRight, MapPin, ShieldCheck } from 'lucide-react';
+import React, { useState, useMemo } from 'react';
+import { ArrowRight, MapPin, ShieldCheck, Building2, Home, Sparkles, BedDouble } from 'lucide-react';
 import { Listing } from '../../types/database.ts';
 import { useApp } from '../../lib/store/appStore.tsx';
 import { useThemeLanguage } from '../../lib/i18n/ThemeLanguageContext.tsx';
+import { formatFCFA } from '../../lib/utils/formatters.ts';
 import { SearchBar } from '../listings/SearchBar.tsx';
 import { ListingCard } from '../listings/ListingCard.tsx';
 
@@ -19,13 +20,39 @@ export const HomeView: React.FC<HomeViewProps> = ({
 }) => {
   const { listings, neighborhoods } = useApp();
   const { t, isRTL } = useThemeLanguage();
+  const [quickFilter, setQuickFilter] = useState<string>('all');
 
-  // Annonces récentes disponibles uniquement (exclure loué/masqué de l'accueil)
-  const recentAvailableListings = listings
-    .filter((l) => l.status === 'disponible' || l.status === 'reserve')
-    .slice(0, 6);
+  const availableListings = useMemo(
+    () => listings.filter((l) => l.status === 'disponible' || l.status === 'reserve'),
+    [listings]
+  );
+
+  const featuredListing = useMemo(
+    () => availableListings.find((l) => l.photos?.[0]?.publicUrl) || availableListings[0] || null,
+    [availableListings]
+  );
+
+  const filteredHomeListings = useMemo(() => {
+    return availableListings
+      .filter((l) => {
+        if (quickFilter === 'all') return true;
+        if (quickFilter === 'furnished') return l.isFurnished;
+        return l.propertyType === quickFilter;
+      })
+      .slice(0, 6);
+  }, [availableListings, quickFilter]);
 
   const popularNeighborhoods = neighborhoods.filter((n) => n.isPopular).slice(0, 8);
+
+  const categoryTabs = [
+    { id: 'all', label: 'Tout voir', count: availableListings.length },
+    { id: 'appartement', label: t('typeApartment') },
+    { id: 'villa', label: t('typeVilla') },
+    { id: 'maison', label: t('typeHouse') },
+    { id: 'studio', label: t('typeStudio') },
+    { id: 'chambre', label: t('typeRoom') },
+    { id: 'furnished', label: t('cardFurnished') },
+  ];
 
   return (
     <div className="w-full max-w-full overflow-x-hidden space-y-10 sm:space-y-16 pb-10 sm:pb-12 transition-colors">
@@ -64,31 +91,58 @@ export const HomeView: React.FC<HomeViewProps> = ({
           </div>
 
           <div className="relative mx-auto w-full min-w-0 max-w-[560px] lg:max-w-none">
-            <img
-              src="/assets/hero-dakar.svg"
-              alt="Illustration des immeubles et du littoral de Dakar"
-              className="aspect-[1.13/1] w-full rounded-2xl object-cover border border-neutral-200 dark:border-neutral-800 sm:rounded-3xl"
-              fetchPriority="high"
-            />
-            <div className="mt-3 flex items-center justify-between rounded-xl border border-neutral-200 dark:border-neutral-800 bg-neutral-50 dark:bg-black px-4 py-3 text-black dark:text-white">
-              <div>
-                <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-neutral-500 dark:text-neutral-400">Dakar, Sénégal</p>
-                <p className="mt-0.5 text-sm font-semibold text-black dark:text-white">Un logement à votre rythme</p>
-              </div>
-              <MapPin className="h-4 w-4 text-black dark:text-white" />
-            </div>
+            {featuredListing ? (
+              <button
+                type="button"
+                onClick={() => onSelectListing(featuredListing)}
+                className="group relative block w-full text-left overflow-hidden rounded-2xl sm:rounded-3xl border border-neutral-200 dark:border-neutral-800 bg-neutral-100 dark:bg-neutral-900 cursor-pointer"
+              >
+                <img
+                  src={featuredListing.photos?.[0]?.publicUrl || '/assets/hero-dakar.svg'}
+                  alt={featuredListing.title}
+                  className="aspect-[1.15/1] w-full object-cover group-hover:scale-105 transition-transform duration-500"
+                  fetchPriority="high"
+                />
+                <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 via-black/45 to-transparent p-4 sm:p-6 text-white">
+                  <div className="flex items-end justify-between gap-3">
+                    <div className="min-w-0">
+                      <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-neutral-300">
+                        À la une · {featuredListing.neighborhoodName}
+                      </p>
+                      <p className="mt-1 text-sm sm:text-base font-bold truncate">
+                        {featuredListing.title}
+                      </p>
+                      <p className="mt-0.5 text-xs sm:text-sm font-extrabold text-white tabular-nums">
+                        {formatFCFA(featuredListing.monthlyRent, true)} / mois
+                      </p>
+                    </div>
+                    <span className="shrink-0 inline-flex items-center gap-1 rounded-full bg-white text-black px-3 py-1.5 text-xs font-bold group-hover:bg-neutral-200 transition-colors">
+                      <span>Visiter</span>
+                      <ArrowRight className={`w-3.5 h-3.5 ${isRTL ? 'rotate-180' : ''}`} />
+                    </span>
+                  </div>
+                </div>
+              </button>
+            ) : (
+              <img
+                src="/assets/hero-dakar.svg"
+                alt="Illustration des immeubles et du littoral de Dakar"
+                className="aspect-[1.13/1] w-full rounded-2xl object-cover border border-neutral-200 dark:border-neutral-800 sm:rounded-3xl"
+                fetchPriority="high"
+              />
+            )}
           </div>
         </div>
       </section>
 
-      {/* 2. ANNONCES RÉCENTES */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+      {/* 2. ANNONCES RÉCENTES AVEC FILTRES INSTANTANÉS */}
+      <section className="max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-5">
           <div>
             <div className="text-xs font-bold uppercase tracking-wider text-neutral-500 dark:text-neutral-400">
               {t('cardAvailable')}
             </div>
-            <h2 className="text-2xl font-extrabold text-black dark:text-white tracking-tight mt-1">
+            <h2 className="text-xl sm:text-2xl font-extrabold text-black dark:text-white tracking-tight mt-1">
               {t('searchTitle')}
             </h2>
           </div>
@@ -97,24 +151,59 @@ export const HomeView: React.FC<HomeViewProps> = ({
             onClick={onExploreAll}
             className="inline-flex items-center gap-1.5 text-xs font-bold text-black dark:text-white hover:opacity-70 transition-opacity group cursor-pointer"
           >
-            <span>{t('navExplore')}</span>
+            <span>{t('navExplore')} ({availableListings.length})</span>
             <ArrowRight className={`w-4 h-4 group-hover:translate-x-0.5 transition-transform ${isRTL ? 'rotate-180' : ''}`} />
           </button>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {recentAvailableListings.length ? recentAvailableListings.map((listing) => (
+        {/* Barre ergonomique de filtres en 1 clic */}
+        <div className="flex items-center gap-2 overflow-x-auto pb-3 mb-5 scrollbar-none">
+          {categoryTabs.map((tab) => {
+            const isActive = quickFilter === tab.id;
+            return (
+              <button
+                key={tab.id}
+                type="button"
+                onClick={() => setQuickFilter(tab.id)}
+                className={`shrink-0 px-3.5 py-2 rounded-full text-xs font-bold border transition-colors cursor-pointer ${
+                  isActive
+                    ? 'bg-black text-white border-black dark:bg-white dark:text-black dark:border-white'
+                    : 'bg-white text-neutral-700 border-neutral-300 hover:border-black dark:bg-black dark:text-neutral-300 dark:border-neutral-700 dark:hover:border-white'
+                }`}
+              >
+                {tab.label}
+                {typeof tab.count === 'number' ? ` (${tab.count})` : ''}
+              </button>
+            );
+          })}
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
+          {filteredHomeListings.length ? filteredHomeListings.map((listing) => (
             <ListingCard
               key={listing.id}
               listing={listing}
               onClick={() => onSelectListing(listing)}
             />
           )) : (
-            <p className="col-span-full rounded-xl border border-dashed border-slate-300 p-8 text-center text-sm text-slate-600 dark:border-neutral-700 dark:text-neutral-300">
-              Les annonces seront affichées ici dès que les agences partenaires auront publié leurs biens.
+            <p className="col-span-full rounded-xl border border-dashed border-neutral-300 p-8 text-center text-sm text-neutral-600 dark:border-neutral-700 dark:text-neutral-300">
+              Aucun bien disponible pour cette catégorie pour le moment.
             </p>
           )}
         </div>
+
+        {availableListings.length > 0 && (
+          <div className="mt-8 text-center">
+            <button
+              type="button"
+              onClick={onExploreAll}
+              className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-black hover:bg-neutral-800 dark:bg-white dark:text-black dark:hover:bg-neutral-200 text-white text-xs sm:text-sm font-bold transition-colors cursor-pointer"
+            >
+              <span>Voir tout le catalogue ({availableListings.length} biens)</span>
+              <ArrowRight className={`w-4 h-4 ${isRTL ? 'rotate-180' : ''}`} />
+            </button>
+          </div>
+        )}
       </section>
 
       {/* 3. QUARTIERS POPULAIRES DE DAKAR */}
