@@ -250,55 +250,69 @@ export const HomeView: React.FC<HomeViewProps> = ({
         </div>
       </section>
 
-      {/* 4. ENGAGEMENT & PRINCIPE DE FONCTIONNEMENT */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="bg-neutral-50 dark:bg-black rounded-2xl text-black dark:text-white p-6 sm:p-10 lg:p-12 border border-neutral-200 dark:border-neutral-800 transition-colors">
-          <div className="max-w-3xl">
-            <div className="inline-flex items-center gap-2 bg-white dark:bg-neutral-900 border border-neutral-300 dark:border-neutral-700 text-black dark:text-white text-xs font-semibold px-3 py-1 rounded-md mb-4">
-              <ShieldCheck className="w-4 h-4" />
-              <span>{t('dakarSenegal')}</span>
+      {/* 4. ENGAGEMENT CITOYEN & PRINCIPE DE FONCTIONNEMENT */}
+      <section className="max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8">
+        <div className="bg-neutral-50 dark:bg-black rounded-2xl text-black dark:text-white p-5 sm:p-8 lg:p-10 border border-neutral-200 dark:border-neutral-800 transition-colors">
+          <div className="grid grid-cols-1 lg:grid-cols-[1.25fr_0.75fr] gap-8 items-center">
+            <div>
+              <div className="inline-flex items-center gap-2 bg-white dark:bg-neutral-900 border border-neutral-300 dark:border-neutral-700 text-black dark:text-white text-xs font-semibold px-3 py-1 rounded-md mb-4">
+                <ShieldCheck className="w-4 h-4" />
+                <span>Made in Senegal · {t('dakarSenegal')}</span>
+              </div>
+
+              <h2 className="text-xl sm:text-3xl font-extrabold tracking-tight text-black dark:text-white">
+                IMOVEX est là pour la population — vous aider à trouver un logement, toujours.
+              </h2>
+
+              <p className="text-sm text-neutral-700 dark:text-neutral-300 mt-3 leading-relaxed">
+                Conçue au Sénégal pour simplifier le quotidien des familles, étudiants et travailleurs, la plateforme IMOVEX s&apos;engage à vous accompagner à chaque étape pour trouver un logement fiable, transparent et adapté à votre budget à Dakar et partout au Sénégal.
+              </p>
+
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-5 mt-7">
+                <div className="space-y-1.5">
+                  <div className="w-8 h-8 rounded-lg bg-black dark:bg-white text-white dark:text-black flex items-center justify-center font-bold text-sm">
+                    1
+                  </div>
+                  <h4 className="text-sm font-bold text-black dark:text-white">{t('navExplore')}</h4>
+                  <p className="text-xs text-neutral-600 dark:text-neutral-400 leading-relaxed">
+                    {t('searchSearchPlaceholder')}
+                  </p>
+                </div>
+
+                <div className="space-y-1.5">
+                  <div className="w-8 h-8 rounded-lg bg-black dark:bg-white text-white dark:text-black flex items-center justify-center font-bold text-sm">
+                    2
+                  </div>
+                  <h4 className="text-sm font-bold text-black dark:text-white">{t('reqModalTitle')}</h4>
+                  <p className="text-xs text-neutral-600 dark:text-neutral-400 leading-relaxed">
+                    {t('reqModalSubtitle')}
+                  </p>
+                </div>
+
+                <div className="space-y-1.5">
+                  <div className="w-8 h-8 rounded-lg bg-black dark:bg-white text-white dark:text-black flex items-center justify-center font-bold text-sm">
+                    3
+                  </div>
+                  <h4 className="text-sm font-bold text-black dark:text-white">{t('detailAvailableNow')}</h4>
+                  <p className="text-xs text-neutral-600 dark:text-neutral-400 leading-relaxed">
+                    {t('confirmSuccessSubtitle')}
+                  </p>
+                </div>
+              </div>
             </div>
 
-            <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-black dark:text-white">
-              {t('detailPrivacyProtected')}
-            </h2>
-            
-            <p className="text-sm text-neutral-600 dark:text-neutral-300 mt-3 leading-relaxed">
-              {t('detailPrivacyProtectedDesc')}
-            </p>
-
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 mt-8">
-              <div className="space-y-2">
-                <div className="w-8 h-8 rounded-lg bg-black dark:bg-white text-white dark:text-black flex items-center justify-center font-bold text-sm">
-                  1
-                </div>
-                <h4 className="text-sm font-bold text-black dark:text-white">{t('navExplore')}</h4>
-                <p className="text-xs text-neutral-600 dark:text-neutral-400 leading-relaxed">
-                  {t('searchSearchPlaceholder')}
-                </p>
-              </div>
-
-              <div className="space-y-2">
-                <div className="w-8 h-8 rounded-lg bg-black dark:bg-white text-white dark:text-black flex items-center justify-center font-bold text-sm">
-                  2
-                </div>
-                <h4 className="text-sm font-bold text-black dark:text-white">{t('reqModalTitle')}</h4>
-                <p className="text-xs text-neutral-600 dark:text-neutral-400 leading-relaxed">
-                  {t('reqModalSubtitle')}
-                </p>
-              </div>
-
-              <div className="space-y-2">
-                <div className="w-8 h-8 rounded-lg bg-black dark:bg-white text-white dark:text-black flex items-center justify-center font-bold text-sm">
-                  3
-                </div>
-                <h4 className="text-sm font-bold text-black dark:text-white">{t('detailAvailableNow')}</h4>
-                <p className="text-xs text-neutral-600 dark:text-neutral-400 leading-relaxed">
-                  {t('confirmSuccessSubtitle')}
-                </p>
+            <div className="bg-white dark:bg-neutral-950 rounded-2xl border border-neutral-200 dark:border-neutral-800 p-3 shadow-xs">
+              <img
+                src="/assets/brand/made-in-senegal-imovex.jpg"
+                alt="Made in Senegal — IMOVEX Dakar (www.imovex.site)"
+                className="w-full h-auto rounded-xl object-cover"
+                loading="lazy"
+              />
+              <div className="pt-2.5 px-1 flex items-center justify-between text-[11px] font-bold text-neutral-700 dark:text-neutral-300">
+                <span>Made in Senegal · Dakar</span>
+                <span className="font-mono">imovex.site</span>
               </div>
             </div>
-
           </div>
         </div>
       </section>
