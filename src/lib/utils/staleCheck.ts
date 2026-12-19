@@ -136,7 +136,7 @@ export function buildAdminEmailPayload(params: {
   `.trim();
 
   return {
-    to: 'lmsite.creator@gmail.com',
+    to: 'contact@imovex.site',
     subject,
     html,
   };

@@ -102,7 +102,7 @@ test('buildAdminEmailPayload formats destination and subject as required', () =>
     adminDashboardUrl: 'https://imovex.sn/admin/demandes?id=req-123',
   });
 
-  assert.equal(email.to, 'lmsite.creator@gmail.com');
+  assert.equal(email.to, 'contact@imovex.site');
   assert.equal(email.subject, 'Nouvelle demande — Appartement F3 Almadies — Almadies');
   assert.ok(email.html.includes('Ibrahima Sow'));
   assert.ok(email.html.includes('+221 78 111 22 33'));
