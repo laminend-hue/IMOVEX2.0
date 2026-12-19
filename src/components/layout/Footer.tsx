@@ -122,7 +122,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenLegal, onNavigate, onOpenT
               </li>
               <li className="pt-2 text-neutral-700 dark:text-neutral-300 flex items-center gap-1.5">
                 <Mail className="w-3.5 h-3.5 text-black dark:text-white" />
-                <span className="font-mono text-[11px]">laminend2462@gmail.com</span>
+                <a href="mailto:contact@imovex.site" className="font-mono text-[11px] hover:underline">contact@imovex.site</a>
               </li>
             </ul>
           </div>

@@ -42,7 +42,7 @@ export const LegalModal: React.FC<LegalModalProps> = ({ type, onClose }) => {
               <h3 className="text-sm font-bold text-slate-900 dark:text-white">1. Éditeur de la plateforme</h3>
               <p>
                 Le site <strong>imovex</strong> est une plateforme de mise en relation immobilière opérant au Sénégal (Dakar).
-                Contact administratif et modération : <code>laminend2462@gmail.com</code> / <code>lmsite.creator@gmail.com</code>.
+                Contact administratif et modération : <code>contact@imovex.site</code>.
               </p>
               <h3 className="text-sm font-bold text-slate-900 dark:text-white mt-4">2. Hébergement &amp; Infrastructure</h3>
               <p>
@@ -97,7 +97,7 @@ export const LegalModal: React.FC<LegalModalProps> = ({ type, onClose }) => {
 
               <h3 className="text-sm font-bold text-slate-900 dark:text-white mt-4">4. Vos droits (Accès, Rectification, Suppression)</h3>
               <p>
-                Conformément à la Loi CDP n° 2008-12, vous bénéficiez à tout moment d'un droit d'accès, de rectification et de suppression définitive de vos données personnelles sur simple demande adressée à <code>laminend2462@gmail.com</code> ou <code>lmsite.creator@gmail.com</code>.
+                Conformément à la Loi CDP n° 2008-12, vous bénéficiez à tout moment d'un droit d'accès, de rectification et de suppression définitive de vos données personnelles sur simple demande adressée à <code>contact@imovex.site</code>.
               </p>
             </>
           )}

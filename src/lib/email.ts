@@ -8,7 +8,7 @@
 import { escapeHtml, sanitizePhone, sanitizeEmail } from './utils/sanitize.ts';
 import { supabase } from './supabase.ts';
 
-export const ADMIN_EMAIL = 'laminend2462@gmail.com';
+export const ADMIN_EMAIL = 'contact@imovex.site';
 
 export interface EmailVisitPayload {
   requestId: string;

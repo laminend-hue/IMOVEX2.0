@@ -643,7 +643,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     try {
       const result = await signInWithGoogle();
       const user = result?.user;
-      const allowedEmails = [ADMIN_EMAIL, 'lmsite.creator@gmail.com'];
+      const allowedEmails = [ADMIN_EMAIL, 'laminend2462@gmail.com', 'lmsite.creator@gmail.com'];
       if (!user || !user.emailVerified || !allowedEmails.includes(user.email || '')) {
         await signOutGoogle();
         setCurrentUser(null);
