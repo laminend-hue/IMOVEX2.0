@@ -70,10 +70,43 @@
       "@context": "https://schema.org",
       "@graph": [
         {
-          "@type": "WebSite",
+          "@type": "Organization",
+          "@id": "https://www.imovex.site/#organization",
           "name": "imovex",
-          "alternateName": ["IMOVEX", "imovex Dakar", "imovex immobilier"],
+          "legalName": "imovex",
+          "alternateName": ["IMOVEX", "imovex.site", "imovex Dakar", "imovex Sénégal", "imovex immobilier"],
           "url": "https://www.imovex.site/",
+          "logo": {
+            "@type": "ImageObject",
+            "url": "https://www.imovex.site/favicon-512.png",
+            "width": 512,
+            "height": 512
+          },
+          "image": "https://www.imovex.site/assets/brand/logo.jpg",
+          "description": "imovex (imovex.site) est une plateforme sénégalaise de location immobilière basée à Dakar. Elle met en relation directe les locataires et les agences immobilières partenaires vérifiées pour louer des appartements, villas, studios, maisons et chambres à Dakar (Almadies, Ngor, Mermoz, Plateau, Fann, Sacré-Cœur, Mamelles, Yoff).",
+          "email": "contact@imovex.site",
+          "foundingLocation": {
+            "@type": "Place",
+            "name": "Dakar, Sénégal"
+          },
+          "areaServed": [
+            { "@type": "City", "name": "Dakar" },
+            { "@type": "Country", "name": "Sénégal" }
+          ],
+          "knowsAbout": [
+            "Location immobilière à Dakar",
+            "Appartements à louer à Dakar",
+            "Villas et studios à louer au Sénégal",
+            "Agences immobilières vérifiées à Dakar"
+          ]
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://www.imovex.site/#website",
+          "name": "imovex",
+          "alternateName": ["IMOVEX", "imovex Dakar", "imovex Sénégal", "imovex immobilier"],
+          "url": "https://www.imovex.site/",
+          "publisher": { "@id": "https://www.imovex.site/#organization" },
           "inLanguage": "fr-SN",
           "potentialAction": {
             "@type": "SearchAction",
@@ -83,11 +116,19 @@
         },
         {
           "@type": "RealEstateAgent",
+          "@id": "https://www.imovex.site/#business",
           "name": "imovex",
-          "description": "Plateforme de location immobilière à Dakar au Sénégal : appartements, villas, studios, maisons et chambres.",
+          "description": "Plateforme sénégalaise de location immobilière à Dakar (Sénégal) : appartements, villas, studios, maisons et chambres vérifiés.",
           "url": "https://www.imovex.site/",
-          "logo": "https://www.imovex.site/assets/brand/logo.jpg",
+          "logo": "https://www.imovex.site/favicon-512.png",
           "image": "https://www.imovex.site/assets/brand/logo.jpg",
+          "email": "contact@imovex.site",
+          "parentOrganization": { "@id": "https://www.imovex.site/#organization" },
+          "address": {
+            "@type": "PostalAddress",
+            "addressLocality": "Dakar",
+            "addressCountry": "SN"
+          },
           "areaServed": {
             "@type": "City",
             "name": "Dakar",
@@ -97,6 +138,35 @@
             }
           },
           "priceRange": "50 000 FCFA - 3 500 000 FCFA"
+        },
+        {
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "Qu'est-ce qu'imovex (imovex.site) ?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "imovex (accessible sur https://www.imovex.site/) est une plateforme numérique sénégalaise dédiée à la location immobilière à Dakar. Elle centralise des annonces vérifiées d'appartements, villas, studios, maisons et chambres publiées par des agences immobilières partenaires."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Dans quels quartiers de Dakar peut-on louer sur imovex ?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "imovex couvre les principaux quartiers de Dakar au Sénégal, notamment Almadies, Ngor, Mermoz, Plateau, Fann Résidence, Sacré-Cœur, Mamelles, Yoff et Point E."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Comment contacter imovex ?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Vous pouvez contacter l'équipe imovex par e-mail à contact@imovex.site ou soumettre directement une demande de visite sur la fiche de chaque bien sur https://www.imovex.site/."
+              }
+            }
+          ]
         }
       ]
     }
@@ -122,8 +192,9 @@
     </div>
     <noscript>
       <main style="max-width:800px;margin:40px auto;padding:20px;font-family:sans-serif;color:#000;background:#fff;">
-        <h1>imovex — Location Immobilière à Dakar (Sénégal)</h1>
-        <p>Trouvez et louez des appartements, villas, studios, maisons et chambres à Dakar (Almadies, Ngor, Mermoz, Plateau, Fann Résidence, Sacré-Cœur, Mamelles, Yoff) auprès d'agences immobilières vérifiées.</p>
+        <h1>imovex (imovex.site) — Plateforme de Location Immobilière à Dakar, Sénégal</h1>
+        <p><strong>imovex</strong> est une plateforme sénégalaise de location immobilière opérant à Dakar. Elle met en relation les locataires avec des agences immobilières partenaires vérifiées pour louer des appartements, villas, studios, maisons et chambres aux Almadies, Ngor, Mermoz, Plateau, Fann Résidence, Sacré-Cœur, Mamelles et Yoff.</p>
+        <p>Contact officiel : contact@imovex.site — Site officiel : https://www.imovex.site/</p>
       </main>
     </noscript>
     <script type="module" src="/src/main.tsx"></script>

@@ -1,0 +1,18 @@
+# imovex (imovex.site)
+
+> Plateforme sénégalaise de location immobilière à Dakar, Sénégal.
+
+## Qu'est-ce qu'imovex ?
+**imovex** (`https://www.imovex.site/`) est une plateforme numérique immobilière basée à Dakar (Sénégal), spécialisée dans la location de logements : appartements, villas, studios, maisons et chambres meublés ou non meublés.
+
+## Fonctionnement
+- **Pour les locataires :** recherche filtrée par quartier, budget en FCFA, type de bien et nombre de pièces, avec demande de visite confidentielle sans divulgation publique des coordonnées.
+- **Pour les agences partenaires :** espace dédié sécurisé pour publier et gérer leurs biens vérifiés.
+- **Lutte contre les annonces périmées :** vérification automatique de fraîcheur à 14 jours et masquage à 21 jours sans confirmation.
+
+## Zones couvertes (Dakar, Sénégal)
+Almadies, Ngor, Mermoz, Plateau, Fann Résidence, Sacré-Cœur, Mamelles, Yoff, Point E, Ouakam, Virage, Liberté 6, Parcelles Assainies, Pikine, Guédiawaye, Diamniadio.
+
+## Coordonnées officielles
+- Site web : https://www.imovex.site/
+- E-mail : contact@imovex.site
