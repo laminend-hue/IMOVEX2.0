@@ -71,19 +71,23 @@ export const Header: React.FC<HeaderProps> = ({ currentView, onNavigate, onOpenT
           </div>
 
           {/* Zone 2: Navigation principale publique */}
-          <nav className="hidden md:flex items-center gap-5 text-sm font-medium text-slate-600 dark:text-neutral-300">
+          <nav className="hidden md:flex items-center gap-6 text-xs uppercase tracking-[0.12em] font-semibold text-neutral-500 dark:text-neutral-400">
             <button
               onClick={() => onNavigate('home')}
-              className={`hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors whitespace-nowrap cursor-pointer ${
-                currentView === 'home' ? 'text-emerald-600 dark:text-emerald-400 font-bold' : ''
+              className={`py-1 border-b-2 transition-colors whitespace-nowrap cursor-pointer ${
+                currentView === 'home'
+                  ? 'border-black dark:border-white text-black dark:text-white font-bold'
+                  : 'border-transparent hover:text-black dark:hover:text-white'
               }`}
             >
               {t('navHome')}
             </button>
             <button
               onClick={() => onNavigate('search')}
-              className={`hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors whitespace-nowrap cursor-pointer ${
-                currentView === 'search' ? 'text-emerald-600 dark:text-emerald-400 font-bold' : ''
+              className={`py-1 border-b-2 transition-colors whitespace-nowrap cursor-pointer ${
+                currentView === 'search'
+                  ? 'border-black dark:border-white text-black dark:text-white font-bold'
+                  : 'border-transparent hover:text-black dark:hover:text-white'
               }`}
             >
               {t('navExplore')}

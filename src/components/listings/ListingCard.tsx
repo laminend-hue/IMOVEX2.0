@@ -9,9 +9,10 @@ import { Camera, MapPin, Building, BedDouble, Bath, Maximize2, Heart } from 'luc
 interface ListingCardProps {
   listing: Listing;
   onClick: () => void;
+  index?: number;
 }
 
-export const ListingCard: React.FC<ListingCardProps> = ({ listing, onClick }) => {
+export const ListingCard: React.FC<ListingCardProps> = ({ listing, onClick, index }) => {
   const { t, language } = useThemeLanguage();
   const { isFavorite, toggleFavorite } = useApp();
   const liked = isFavorite(listing.id);
@@ -27,13 +28,23 @@ export const ListingCard: React.FC<ListingCardProps> = ({ listing, onClick }) =>
     : listing.propertyType === 'chambre' ? 'typeRoom'
     : 'typeApartment';
 
+  const indexLabel = typeof index === 'number' ? String(index + 1).padStart(2, '0') : null;
+
   return (
     <article
       onClick={onClick}
-      className="group bg-white dark:bg-black rounded-xl border border-slate-200/90 dark:border-neutral-800 overflow-hidden hover:shadow-md dark:hover:shadow-slate-950/50 transition-all duration-200 cursor-pointer flex flex-col h-full"
+      className="group bg-white dark:bg-black rounded-sm border border-black/20 dark:border-white/20 hover:border-black dark:hover:border-white hover:-translate-y-0.5 hover:shadow-[5px_5px_0px_0px_rgba(0,0,0,1)] dark:hover:shadow-[5px_5px_0px_0px_rgba(255,255,255,1)] overflow-hidden transition-all duration-200 cursor-pointer flex flex-col h-full"
     >
+      {/* Top Architectural Index Strip */}
+      <div className="px-3.5 py-2 border-b border-black/10 dark:border-white/15 flex items-center justify-between gap-2 bg-neutral-50/80 dark:bg-neutral-950 text-[10px] font-mono uppercase tracking-[0.14em] text-neutral-600 dark:text-neutral-400">
+        <span className="truncate font-semibold text-black dark:text-white">
+          {indexLabel ? `${indexLabel} // ` : ''}{t(typeKey as any)}
+        </span>
+        <span className="truncate">{listing.neighborhoodName}</span>
+      </div>
+
       {/* Photo Container */}
-      <div className="relative aspect-[4/3] w-full bg-slate-100 dark:bg-neutral-900 overflow-hidden">
+      <div className="relative aspect-[4/3] w-full bg-neutral-100 dark:bg-neutral-900 overflow-hidden border-b border-black/10 dark:border-white/15">
         {primaryPhoto ? (
           <img
             src={primaryPhoto}
@@ -110,52 +121,45 @@ export const ListingCard: React.FC<ListingCardProps> = ({ listing, onClick }) =>
       </div>
 
       {/* Content Details */}
-      <div className="p-4 flex flex-col flex-1 justify-between">
+      <div className="p-4 flex flex-col flex-1 justify-between gap-3">
         <div>
-          {/* Unboxed Metadata with Typographic Separator */}
-          <div className="flex items-center gap-1.5 text-xs text-slate-500 dark:text-neutral-400 mb-1.5 capitalize">
-            <span className="font-semibold text-slate-700 dark:text-neutral-200">{t(typeKey as any)}</span>
-            <span aria-hidden="true">·</span>
-            <span>{listing.neighborhoodName}</span>
-            {listing.surfaceArea && (
-              <>
-                <span aria-hidden="true">·</span>
-                <span>{listing.surfaceArea} m²</span>
-              </>
-            )}
-          </div>
-
           {/* Title */}
-          <h3 className="text-sm font-semibold text-slate-900 dark:text-white line-clamp-2 group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors mb-2">
+          <h3 className="font-display text-base font-bold leading-snug text-black dark:text-white line-clamp-2 group-hover:underline decoration-1 underline-offset-4 mb-3">
             {listing.title}
           </h3>
 
-          {/* Key Specs Icons */}
-          <div className="flex items-center gap-4 text-xs text-slate-600 dark:text-neutral-300 mb-3">
-            <span className="flex items-center gap-1">
-              <BedDouble className="w-3.5 h-3.5 text-slate-400" />
-              <span>{listing.bedrooms} {t('cardBedrooms')}</span>
-            </span>
-            <span className="flex items-center gap-1">
-              <Bath className="w-3.5 h-3.5 text-slate-400" />
-              <span>{listing.bathrooms} {t('cardBathrooms')}</span>
-            </span>
-            {listing.chargesIncluded && (
-              <span className="text-emerald-700 dark:text-emerald-400 font-medium">{t('cardChargesIncluded')}</span>
-            )}
+          {/* Key Specs Architectural Grid */}
+          <div className="grid grid-cols-3 border border-black/10 dark:border-white/15 divide-x divide-black/10 dark:divide-white/15 text-[11px] text-neutral-700 dark:text-neutral-300">
+            <div className="px-2 py-1.5 flex items-center justify-center gap-1 font-medium truncate">
+              <BedDouble className="w-3.5 h-3.5 text-black dark:text-white shrink-0" />
+              <span className="truncate">{listing.bedrooms} {t('cardBedrooms')}</span>
+            </div>
+            <div className="px-2 py-1.5 flex items-center justify-center gap-1 font-medium truncate">
+              <Bath className="w-3.5 h-3.5 text-black dark:text-white shrink-0" />
+              <span className="truncate">{listing.bathrooms} {t('cardBathrooms')}</span>
+            </div>
+            <div className="px-2 py-1.5 flex items-center justify-center gap-1 font-mono font-semibold truncate">
+              {listing.surfaceArea ? (
+                <span>{listing.surfaceArea} m²</span>
+              ) : listing.chargesIncluded ? (
+                <span className="truncate">{t('cardChargesIncluded')}</span>
+              ) : (
+                <span>Dakar</span>
+              )}
+            </div>
           </div>
         </div>
 
         {/* Footer: Price in FCFA and Call to Action */}
-        <div className="pt-3 border-t border-neutral-100 dark:border-neutral-800 flex items-center justify-between gap-2">
+        <div className="pt-3 border-t border-black/10 dark:border-white/15 flex items-center justify-between gap-2">
           <div>
-            <div className="text-[11px] text-neutral-500 dark:text-neutral-400 font-medium">{t('cardMonthlyRent')}</div>
-            <div className="text-base font-extrabold text-black dark:text-white tabular-nums">
+            <div className="text-[10px] font-mono uppercase tracking-wider text-neutral-500 dark:text-neutral-400">{t('cardMonthlyRent')}</div>
+            <div className="font-display text-base font-extrabold text-black dark:text-white tabular-nums">
               {formatFCFA(listing.monthlyRent, true)}
             </div>
           </div>
-          <span className="inline-flex items-center px-3 py-1.5 rounded-lg bg-black text-white dark:bg-white dark:text-black text-[11px] font-bold group-hover:opacity-85 transition-opacity shrink-0">
-            Voir &amp; visiter →
+          <span className="inline-flex items-center px-3 py-2 rounded-sm bg-black text-white dark:bg-white dark:text-black text-[11px] font-bold uppercase tracking-wider group-hover:opacity-85 transition-opacity shrink-0">
+            Visiter →
           </span>
         </div>
       </div>
