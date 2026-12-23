@@ -9,6 +9,7 @@ import { HomeView } from './components/home/HomeView.tsx';
 import { MobileNavBar } from './components/layout/MobileNavBar.tsx';
 import { TenantAuthModal } from './components/auth/TenantAuthModal.tsx';
 import { ImovexLoader } from './components/common/ImovexLogo.tsx';
+import { LuxuryIntroOverlay } from './components/common/LuxuryIntroOverlay.tsx';
 import { ErrorBoundary } from './components/common/ErrorBoundary.tsx';
 import { Listing } from './types/database.ts';
 
@@ -208,6 +209,7 @@ function MainApp() {
 
   return (
     <div className="min-h-screen w-full max-w-full overflow-x-hidden flex flex-col bg-white dark:bg-black text-black dark:text-white font-sans transition-colors">
+      {currentView === 'home' && <LuxuryIntroOverlay />}
       
       {/* Barre de navigation Top Bar avec connexion directe locataire & liens directs */}
       <Header 

@@ -57,17 +57,83 @@
   font-family: 'Space Grotesk', 'Plus Jakarta Sans', system-ui, sans-serif;
 }
 
+.font-luxury {
+  font-family: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+}
+
 .imovex-grid-bg {
   background-image:
-    linear-gradient(to right, rgba(0, 0, 0, 0.04) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(0, 0, 0, 0.04) 1px, transparent 1px);
-  background-size: 32px 32px;
+    linear-gradient(to right, rgba(0, 0, 0, 0.025) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 0, 0, 0.025) 1px, transparent 1px);
+  background-size: 40px 40px;
 }
 
 html.dark .imovex-grid-bg {
   background-image:
-    linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+    linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+}
+
+@keyframes luxuryRise {
+  0% {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes luxuryScaleIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes luxuryLineExpand {
+  0% {
+    transform: scaleX(0);
+  }
+  100% {
+    transform: scaleX(1);
+  }
+}
+
+.animate-luxury-rise {
+  animation: luxuryRise 0.85s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-luxury-rise-delay-1 {
+  animation: luxuryRise 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both;
+}
+
+.animate-luxury-rise-delay-2 {
+  animation: luxuryRise 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.24s both;
+}
+
+.animate-luxury-scale {
+  animation: luxuryScaleIn 1s cubic-bezier(0.22, 1, 0.36, 1) 0.16s both;
+}
+
+.animate-luxury-line {
+  transform-origin: center;
+  animation: luxuryLineExpand 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-luxury-rise,
+  .animate-luxury-rise-delay-1,
+  .animate-luxury-rise-delay-2,
+  .animate-luxury-scale,
+  .animate-luxury-line {
+    animation: none !important;
+  }
 }
 
 /* Hide scrollbars while preserving horizontal touch scroll */

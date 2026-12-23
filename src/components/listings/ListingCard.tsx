@@ -33,24 +33,24 @@ export const ListingCard: React.FC<ListingCardProps> = ({ listing, onClick, inde
   return (
     <article
       onClick={onClick}
-      className="group bg-white dark:bg-black rounded-sm border border-black/20 dark:border-white/20 hover:border-black dark:hover:border-white hover:-translate-y-0.5 hover:shadow-[5px_5px_0px_0px_rgba(0,0,0,1)] dark:hover:shadow-[5px_5px_0px_0px_rgba(255,255,255,1)] overflow-hidden transition-all duration-200 cursor-pointer flex flex-col h-full"
+      className="group bg-white dark:bg-neutral-950 rounded-sm border border-black/12 dark:border-white/15 hover:border-black/45 dark:hover:border-white/45 hover:-translate-y-1 hover:shadow-[0_22px_45px_-18px_rgba(0,0,0,0.16)] dark:hover:shadow-[0_22px_45px_-18px_rgba(255,255,255,0.08)] overflow-hidden transition-all duration-300 cursor-pointer flex flex-col h-full"
     >
-      {/* Top Architectural Index Strip */}
-      <div className="px-3.5 py-2 border-b border-black/10 dark:border-white/15 flex items-center justify-between gap-2 bg-neutral-50/80 dark:bg-neutral-950 text-[10px] font-mono uppercase tracking-[0.14em] text-neutral-600 dark:text-neutral-400">
+      {/* Top Noble Gallery Index Strip */}
+      <div className="px-4 py-2.5 border-b border-black/8 dark:border-white/10 flex items-center justify-between gap-2 bg-[#faf9f7] dark:bg-black text-[10px] font-mono uppercase tracking-[0.18em] text-neutral-500 dark:text-neutral-400">
         <span className="truncate font-semibold text-black dark:text-white">
-          {indexLabel ? `${indexLabel} // ` : ''}{t(typeKey as any)}
+          {indexLabel ? `N° ${indexLabel} · ` : ''}{t(typeKey as any)}
         </span>
         <span className="truncate">{listing.neighborhoodName}</span>
       </div>
 
       {/* Photo Container */}
-      <div className="relative aspect-[4/3] w-full bg-neutral-100 dark:bg-neutral-900 overflow-hidden border-b border-black/10 dark:border-white/15">
+      <div className="relative aspect-[4/3] w-full bg-neutral-100 dark:bg-neutral-900 overflow-hidden border-b border-black/8 dark:border-white/10">
         {primaryPhoto ? (
           <img
             src={primaryPhoto}
             alt={listing.title}
             referrerPolicy="no-referrer"
-            className={`w-full h-full object-cover group-hover:scale-105 transition-transform duration-300 ${
+            className={`w-full h-full object-cover group-hover:scale-[1.04] transition-transform duration-700 ease-out ${
               isRented ? 'grayscale opacity-75' : ''
             }`}
           />
@@ -121,24 +121,24 @@ export const ListingCard: React.FC<ListingCardProps> = ({ listing, onClick, inde
       </div>
 
       {/* Content Details */}
-      <div className="p-4 flex flex-col flex-1 justify-between gap-3">
+      <div className="p-4 sm:p-5 flex flex-col flex-1 justify-between gap-3.5">
         <div>
           {/* Title */}
-          <h3 className="font-display text-base font-bold leading-snug text-black dark:text-white line-clamp-2 group-hover:underline decoration-1 underline-offset-4 mb-3">
+          <h3 className="font-luxury text-xl font-semibold leading-snug text-black dark:text-white line-clamp-2 group-hover:opacity-80 transition-opacity mb-3">
             {listing.title}
           </h3>
 
           {/* Key Specs Architectural Grid */}
-          <div className="grid grid-cols-3 border border-black/10 dark:border-white/15 divide-x divide-black/10 dark:divide-white/15 text-[11px] text-neutral-700 dark:text-neutral-300">
-            <div className="px-2 py-1.5 flex items-center justify-center gap-1 font-medium truncate">
+          <div className="grid grid-cols-3 border border-black/10 dark:border-white/12 divide-x divide-black/10 dark:divide-white/12 text-[11px] text-neutral-600 dark:text-neutral-300 bg-[#faf9f7]/60 dark:bg-black/40">
+            <div className="px-2 py-2 flex items-center justify-center gap-1 font-medium truncate">
               <BedDouble className="w-3.5 h-3.5 text-black dark:text-white shrink-0" />
               <span className="truncate">{listing.bedrooms} {t('cardBedrooms')}</span>
             </div>
-            <div className="px-2 py-1.5 flex items-center justify-center gap-1 font-medium truncate">
+            <div className="px-2 py-2 flex items-center justify-center gap-1 font-medium truncate">
               <Bath className="w-3.5 h-3.5 text-black dark:text-white shrink-0" />
               <span className="truncate">{listing.bathrooms} {t('cardBathrooms')}</span>
             </div>
-            <div className="px-2 py-1.5 flex items-center justify-center gap-1 font-mono font-semibold truncate">
+            <div className="px-2 py-2 flex items-center justify-center gap-1 font-mono font-medium truncate">
               {listing.surfaceArea ? (
                 <span>{listing.surfaceArea} m²</span>
               ) : listing.chargesIncluded ? (
@@ -151,15 +151,15 @@ export const ListingCard: React.FC<ListingCardProps> = ({ listing, onClick, inde
         </div>
 
         {/* Footer: Price in FCFA and Call to Action */}
-        <div className="pt-3 border-t border-black/10 dark:border-white/15 flex items-center justify-between gap-2">
+        <div className="pt-3.5 border-t border-black/8 dark:border-white/10 flex items-center justify-between gap-2">
           <div>
-            <div className="text-[10px] font-mono uppercase tracking-wider text-neutral-500 dark:text-neutral-400">{t('cardMonthlyRent')}</div>
-            <div className="font-display text-base font-extrabold text-black dark:text-white tabular-nums">
+            <div className="text-[10px] font-mono uppercase tracking-[0.16em] text-neutral-500 dark:text-neutral-400">{t('cardMonthlyRent')}</div>
+            <div className="font-display text-base font-bold text-black dark:text-white tabular-nums mt-0.5">
               {formatFCFA(listing.monthlyRent, true)}
             </div>
           </div>
-          <span className="inline-flex items-center px-3 py-2 rounded-sm bg-black text-white dark:bg-white dark:text-black text-[11px] font-bold uppercase tracking-wider group-hover:opacity-85 transition-opacity shrink-0">
-            Visiter →
+          <span className="inline-flex items-center px-3.5 py-2 rounded-sm bg-black text-white dark:bg-white dark:text-black text-[10px] font-mono font-bold uppercase tracking-[0.14em] group-hover:opacity-85 transition-opacity shrink-0">
+            Découvrir →
           </span>
         </div>
       </div>

@@ -61,48 +61,48 @@ export const HomeView: React.FC<HomeViewProps> = ({
   return (
     <div className="w-full max-w-full overflow-x-hidden space-y-10 sm:space-y-16 pb-10 sm:pb-12 transition-colors">
       
-      {/* 1. Accueil architectural IMOVEX */}
-      <section className="w-full max-w-full overflow-hidden bg-white dark:bg-black text-black dark:text-white border-b border-black/15 dark:border-white/15 imovex-grid-bg">
+      {/* 1. Accueil noble & architectural IMOVEX */}
+      <section className="w-full max-w-full overflow-hidden bg-[#faf9f7] dark:bg-black text-black dark:text-white border-b border-black/10 dark:border-white/12 imovex-grid-bg">
         {/* Bandeau d'édition supérieur */}
-        <div className="border-b border-black/10 dark:border-white/15 bg-white/95 dark:bg-black/95">
-          <div className="mx-auto max-w-7xl px-3.5 sm:px-6 lg:px-8 py-2 flex items-center justify-between gap-4 text-[10px] font-mono uppercase tracking-[0.16em] text-neutral-600 dark:text-neutral-400">
-            <span className="flex items-center gap-2 font-bold text-black dark:text-white">
-              <span className="inline-block w-1.5 h-1.5 bg-black dark:bg-white" />
-              <span>IMOVEX // DAKAR · SÉNÉGAL</span>
+        <div className="border-b border-black/8 dark:border-white/10 bg-white/85 dark:bg-black/85 backdrop-blur-sm">
+          <div className="mx-auto max-w-7xl px-3.5 sm:px-6 lg:px-8 py-2.5 flex items-center justify-between gap-4 text-[10px] font-mono uppercase tracking-[0.2em] text-neutral-500 dark:text-neutral-400">
+            <span className="flex items-center gap-2 font-semibold text-black dark:text-white">
+              <span className="inline-block w-1.5 h-1.5 rounded-full bg-black dark:bg-white" />
+              <span>IMOVEX · DAKAR</span>
             </span>
-            <span className="hidden md:inline truncate">ALMADIES · NGOR · MERMOZ · PLATEAU · FANN · SACRÉ-CŒUR</span>
-            <span className="font-bold text-black dark:text-white shrink-0">
-              {availableListings.length} BIENS EN LIGNE
+            <span className="hidden md:inline truncate tracking-[0.22em]">ALMADIES · NGOR · MERMOZ · PLATEAU · FANN · SACRÉ-CŒUR</span>
+            <span className="font-semibold text-black dark:text-white shrink-0">
+              {availableListings.length} RÉSIDENCES VÉRIFIÉES
             </span>
           </div>
         </div>
 
-        <div className="mx-auto grid max-w-7xl items-center gap-6 sm:gap-8 px-3.5 pb-10 pt-7 sm:px-6 sm:pb-14 sm:pt-12 lg:grid-cols-[1.08fr_0.92fr] lg:gap-12 lg:px-8 lg:py-16">
+        <div className="mx-auto grid max-w-7xl items-center gap-8 sm:gap-10 px-3.5 pb-12 pt-8 sm:px-6 sm:pb-16 sm:pt-14 lg:grid-cols-[1.06fr_0.94fr] lg:gap-14 lg:px-8 lg:py-20">
           <div className="relative z-10 min-w-0">
-            <div className="mb-4 sm:mb-5 inline-flex items-center gap-2 border border-black dark:border-white bg-white dark:bg-black px-3 py-1 text-[11px] font-mono uppercase tracking-[0.14em] font-bold text-black dark:text-white">
-              <MapPin className="h-3.5 w-3.5" />
-              <span>00 // {t('dakarSenegal')}</span>
+            <div className="mb-5 inline-flex items-center gap-2 border border-black/15 dark:border-white/20 bg-white/90 dark:bg-neutral-950 px-3.5 py-1.5 text-[10px] font-mono uppercase tracking-[0.2em] font-semibold text-black dark:text-white animate-luxury-rise">
+              <MapPin className="h-3 w-3" />
+              <span>COLLECTION IMMOBILIÈRE · {t('dakarSenegal')}</span>
             </div>
-            <h1 className="font-display max-w-2xl text-3xl font-bold leading-[1.06] tracking-[-0.035em] text-black dark:text-white text-balance sm:text-4xl md:text-5xl lg:text-[3.5rem]">
+            <h1 className="font-luxury max-w-2xl text-4xl font-semibold leading-[1.02] tracking-[-0.02em] text-black dark:text-white text-balance sm:text-5xl md:text-6xl lg:text-[4.15rem] animate-luxury-rise">
               {t('heroTitle')}
             </h1>
-            <p className="mt-4 sm:mt-5 max-w-xl text-sm leading-6 sm:leading-7 text-neutral-700 dark:text-neutral-300 sm:text-base">
+            <p className="mt-4 sm:mt-6 max-w-xl text-sm leading-7 text-neutral-600 dark:text-neutral-300 sm:text-base animate-luxury-rise-delay-1">
               {t('heroSubtitle')}
             </p>
 
-            <div className="mt-6 sm:mt-8 max-w-2xl rounded-sm bg-white dark:bg-black p-2.5 text-black dark:text-white border border-black dark:border-white shadow-[5px_5px_0px_0px_rgba(0,0,0,1)] dark:shadow-[5px_5px_0px_0px_rgba(255,255,255,1)] sm:p-3">
+            <div className="mt-7 sm:mt-9 max-w-2xl rounded-sm bg-white dark:bg-neutral-950 p-2.5 text-black dark:text-white border border-black/15 dark:border-white/20 shadow-[0_24px_50px_-22px_rgba(0,0,0,0.16)] dark:shadow-[0_24px_50px_-22px_rgba(255,255,255,0.08)] sm:p-3 animate-luxury-rise-delay-2">
               <SearchBar onSearch={onSearch} />
             </div>
 
-            <div className="mt-6 flex flex-wrap items-center gap-2 text-xs text-neutral-600 dark:text-neutral-300">
-              <span className="font-mono text-[11px] uppercase tracking-wider font-bold text-black dark:text-white mr-1">
+            <div className="mt-6 flex flex-wrap items-center gap-2 text-xs text-neutral-600 dark:text-neutral-300 animate-luxury-rise-delay-2">
+              <span className="font-mono text-[10px] uppercase tracking-[0.18em] font-semibold text-neutral-500 dark:text-neutral-400 mr-1">
                 {t('heroPopularNeighborhoods')}
               </span>
               {popularNeighborhoods.slice(0, 5).map((n) => (
                 <button
                   key={n.id}
                   onClick={() => onSearch({ neighborhoodSlug: n.slug, propertyType: 'all', maxRent: '' })}
-                  className="rounded-sm border border-black/25 dark:border-white/25 bg-white dark:bg-black px-3 py-1.5 text-xs font-semibold text-black dark:text-white transition-colors hover:border-black hover:bg-black hover:text-white dark:hover:border-white dark:hover:bg-white dark:hover:text-black cursor-pointer"
+                  className="rounded-sm border border-black/15 dark:border-white/20 bg-white/90 dark:bg-neutral-950 px-3 py-1.5 text-xs font-medium text-black dark:text-white transition-all hover:border-black hover:bg-black hover:text-white dark:hover:border-white dark:hover:bg-white dark:hover:text-black cursor-pointer"
                 >
                   {n.name}
                 </button>
@@ -110,16 +110,16 @@ export const HomeView: React.FC<HomeViewProps> = ({
             </div>
           </div>
 
-          <div className="relative mx-auto w-full min-w-0 max-w-[560px] lg:max-w-none">
+          <div className="relative mx-auto w-full min-w-0 max-w-[560px] lg:max-w-none animate-luxury-scale">
             {featuredListing ? (
               <button
                 type="button"
                 onClick={() => onSelectListing(featuredListing)}
-                className="group relative block w-full text-left overflow-hidden rounded-sm border border-black dark:border-white bg-white dark:bg-black shadow-[7px_7px_0px_0px_rgba(0,0,0,1)] dark:shadow-[7px_7px_0px_0px_rgba(255,255,255,1)] cursor-pointer transition-transform duration-200 hover:-translate-y-0.5"
+                className="group relative block w-full text-left overflow-hidden rounded-sm border border-black/15 dark:border-white/20 bg-white dark:bg-neutral-950 shadow-[0_30px_65px_-25px_rgba(0,0,0,0.22)] dark:shadow-[0_30px_65px_-25px_rgba(255,255,255,0.08)] cursor-pointer transition-all duration-500 hover:-translate-y-1"
               >
-                <div className="px-4 py-2.5 border-b border-black/15 dark:border-white/15 bg-neutral-50 dark:bg-neutral-950 flex items-center justify-between gap-3 text-[10px] font-mono uppercase tracking-[0.15em]">
-                  <span className="font-bold text-black dark:text-white truncate">
-                    01 // À LA UNE · {featuredListing.neighborhoodName}
+                <div className="px-4 py-3 border-b border-black/10 dark:border-white/12 bg-[#faf9f7] dark:bg-black flex items-center justify-between gap-3 text-[10px] font-mono uppercase tracking-[0.18em]">
+                  <span className="font-semibold text-black dark:text-white truncate">
+                    N° 01 · SÉLECTION PRIVÉE · {featuredListing.neighborhoodName}
                   </span>
                   <span className="text-neutral-500 dark:text-neutral-400 shrink-0">
                     {featuredListing.propertyType}
@@ -129,21 +129,21 @@ export const HomeView: React.FC<HomeViewProps> = ({
                   <img
                     src={featuredListing.photos?.[0]?.publicUrl || '/assets/hero-dakar.svg'}
                     alt={featuredListing.title}
-                    className="aspect-[1.2/1] w-full object-cover group-hover:scale-105 transition-transform duration-500"
+                    className="aspect-[1.2/1] w-full object-cover group-hover:scale-[1.04] transition-transform duration-700 ease-out"
                     fetchPriority="high"
                   />
                 </div>
-                <div className="p-4 sm:p-5 border-t border-black/15 dark:border-white/15 bg-white dark:bg-black flex items-center justify-between gap-3">
+                <div className="p-4 sm:p-5 border-t border-black/10 dark:border-white/12 bg-white dark:bg-neutral-950 flex items-center justify-between gap-3">
                   <div className="min-w-0">
-                    <p className="font-display text-sm sm:text-base font-bold text-black dark:text-white truncate">
+                    <p className="font-luxury text-lg sm:text-xl font-semibold text-black dark:text-white truncate">
                       {featuredListing.title}
                     </p>
-                    <p className="mt-1 font-display text-sm sm:text-lg font-extrabold text-black dark:text-white tabular-nums">
+                    <p className="mt-0.5 font-display text-sm sm:text-base font-bold text-black dark:text-white tabular-nums">
                       {formatFCFA(featuredListing.monthlyRent, true)} <span className="text-xs font-normal text-neutral-500">/ mois</span>
                     </p>
                   </div>
-                  <span className="shrink-0 inline-flex items-center gap-1.5 rounded-sm bg-black dark:bg-white text-white dark:text-black px-3.5 py-2 text-xs font-bold uppercase tracking-wider group-hover:opacity-85 transition-opacity">
-                    <span>Visiter</span>
+                  <span className="shrink-0 inline-flex items-center gap-1.5 rounded-sm bg-black dark:bg-white text-white dark:text-black px-4 py-2.5 text-[10px] font-mono font-bold uppercase tracking-[0.16em] group-hover:opacity-85 transition-opacity">
+                    <span>Découvrir</span>
                     <ArrowRight className={`w-3.5 h-3.5 ${isRTL ? 'rotate-180' : ''}`} />
                   </span>
                 </div>
@@ -152,7 +152,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
               <img
                 src="/assets/hero-dakar.svg"
                 alt="Illustration des immeubles et du littoral de Dakar"
-                className="aspect-[1.13/1] w-full rounded-sm object-cover border border-black dark:border-white shadow-[7px_7px_0px_0px_rgba(0,0,0,1)] dark:shadow-[7px_7px_0px_0px_rgba(255,255,255,1)]"
+                className="aspect-[1.13/1] w-full rounded-sm object-cover border border-black/15 dark:border-white/20 shadow-[0_30px_65px_-25px_rgba(0,0,0,0.2)]"
                 fetchPriority="high"
               />
             )}
@@ -162,12 +162,12 @@ export const HomeView: React.FC<HomeViewProps> = ({
 
       {/* 2. ANNONCES RÉCENTES AVEC FILTRES INSTANTANÉS */}
       <section className="max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6 pb-4 border-b border-black/15 dark:border-white/15">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6 pb-4 border-b border-black/10 dark:border-white/12">
           <div>
-            <div className="text-[11px] font-mono font-bold uppercase tracking-[0.16em] text-neutral-500 dark:text-neutral-400">
+            <div className="text-[10px] font-mono font-semibold uppercase tracking-[0.2em] text-neutral-500 dark:text-neutral-400">
               01 // {t('cardAvailable')}
             </div>
-            <h2 className="font-display text-2xl sm:text-3xl font-bold text-black dark:text-white tracking-tight mt-1">
+            <h2 className="font-luxury text-3xl sm:text-4xl font-semibold text-black dark:text-white tracking-tight mt-1">
               {t('searchTitle')}
             </h2>
           </div>
@@ -233,23 +233,23 @@ export const HomeView: React.FC<HomeViewProps> = ({
       </section>
 
       {/* 3. MATRICE DES QUARTIERS POPULAIRES DE DAKAR */}
-      <section className="bg-neutral-50/70 dark:bg-black py-12 sm:py-16 border-y border-black/15 dark:border-white/15 transition-colors">
+      <section className="bg-[#faf9f7] dark:bg-black py-12 sm:py-16 border-y border-black/10 dark:border-white/12 transition-colors">
         <div className="max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-8">
             <div>
-              <div className="text-[11px] font-mono font-bold uppercase tracking-[0.16em] text-neutral-500 dark:text-neutral-400">
+              <div className="text-[10px] font-mono font-semibold uppercase tracking-[0.2em] text-neutral-500 dark:text-neutral-400">
                 02 // {t('dakarSenegal')}
               </div>
-              <h2 className="font-display text-2xl sm:text-3xl font-bold text-black dark:text-white tracking-tight mt-1">
+              <h2 className="font-luxury text-3xl sm:text-4xl font-semibold text-black dark:text-white tracking-tight mt-1">
                 {t('heroNeighborhoodLabel')}
               </h2>
             </div>
-            <p className="text-xs font-mono uppercase tracking-wider text-neutral-500 dark:text-neutral-400">
+            <p className="text-[11px] font-mono uppercase tracking-[0.16em] text-neutral-500 dark:text-neutral-400">
               {t('heroPopularNeighborhoods')}
             </p>
           </div>
 
-          <div className="grid grid-cols-2 sm:grid-cols-4 border-t border-l border-black/20 dark:border-white/20 bg-white dark:bg-black">
+          <div className="grid grid-cols-2 sm:grid-cols-4 border-t border-l border-black/12 dark:border-white/15 bg-white dark:bg-neutral-950">
             {popularNeighborhoods.map((neighborhood, idx) => {
               const count = listings.filter(
                 (l) => l.neighborhoodName.toLowerCase().includes(neighborhood.name.toLowerCase()) && l.status === 'disponible'
@@ -259,13 +259,13 @@ export const HomeView: React.FC<HomeViewProps> = ({
                 <button
                   key={neighborhood.id}
                   onClick={() => onSearch({ neighborhoodSlug: neighborhood.slug, propertyType: 'all', maxRent: '' })}
-                  className="p-4 sm:p-5 border-r border-b border-black/20 dark:border-white/20 hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black transition-colors text-left group cursor-pointer"
+                  className="p-4 sm:p-5 border-r border-b border-black/12 dark:border-white/15 hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black transition-colors duration-300 text-left group cursor-pointer"
                 >
-                  <div className="flex items-center justify-between text-[10px] font-mono uppercase tracking-[0.15em] text-neutral-500 dark:text-neutral-400 group-hover:text-neutral-300 dark:group-hover:text-neutral-600 mb-3">
+                  <div className="flex items-center justify-between text-[10px] font-mono uppercase tracking-[0.18em] text-neutral-400 dark:text-neutral-500 group-hover:text-neutral-300 dark:group-hover:text-neutral-600 mb-3">
                     <span>{String(idx + 1).padStart(2, '0')}</span>
                     <ArrowRight className={`w-3.5 h-3.5 opacity-60 group-hover:translate-x-0.5 transition-transform ${isRTL ? 'rotate-180' : ''}`} />
                   </div>
-                  <h3 className="font-display text-sm sm:text-base font-bold text-black dark:text-white group-hover:text-white dark:group-hover:text-black">
+                  <h3 className="font-luxury text-lg sm:text-xl font-semibold text-black dark:text-white group-hover:text-white dark:group-hover:text-black">
                     {neighborhood.name}
                   </h3>
                   <div className="text-[11px] font-mono text-neutral-500 dark:text-neutral-400 group-hover:text-neutral-300 dark:group-hover:text-neutral-600 mt-1">
@@ -280,15 +280,15 @@ export const HomeView: React.FC<HomeViewProps> = ({
 
       {/* 4. ENGAGEMENT CITOYEN & PRINCIPE DE FONCTIONNEMENT */}
       <section className="max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8">
-        <div className="bg-white dark:bg-black rounded-sm text-black dark:text-white p-5 sm:p-8 lg:p-10 border border-black dark:border-white shadow-[7px_7px_0px_0px_rgba(0,0,0,1)] dark:shadow-[7px_7px_0px_0px_rgba(255,255,255,1)] transition-colors">
+        <div className="bg-white dark:bg-neutral-950 rounded-sm text-black dark:text-white p-6 sm:p-10 lg:p-12 border border-black/15 dark:border-white/15 shadow-[0_24px_60px_-24px_rgba(0,0,0,0.12)] dark:shadow-[0_24px_60px_-24px_rgba(255,255,255,0.06)] transition-colors">
           <div className="grid grid-cols-1 lg:grid-cols-[1.25fr_0.75fr] gap-8 items-center">
             <div>
-              <div className="inline-flex items-center gap-2 bg-black dark:bg-white text-white dark:text-black text-[11px] font-mono uppercase tracking-[0.14em] font-bold px-3 py-1 rounded-sm mb-4">
+              <div className="inline-flex items-center gap-2 bg-black dark:bg-white text-white dark:text-black text-[10px] font-mono uppercase tracking-[0.18em] font-semibold px-3 py-1.5 rounded-sm mb-5">
                 <ShieldCheck className="w-3.5 h-3.5" />
                 <span>03 // Made in Senegal · {t('dakarSenegal')}</span>
               </div>
 
-              <h2 className="font-display text-xl sm:text-3xl font-bold tracking-tight text-black dark:text-white">
+              <h2 className="font-luxury text-2xl sm:text-4xl font-semibold tracking-tight text-black dark:text-white leading-tight">
                 IMOVEX est là pour la population — vous aider à trouver un logement, toujours.
               </h2>
 
