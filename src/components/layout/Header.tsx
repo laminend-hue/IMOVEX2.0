@@ -33,7 +33,7 @@ export const Header: React.FC<HeaderProps> = ({ currentView, onNavigate, onOpenT
   const isProView = currentView === 'agency_dashboard' || currentView === 'admin_dashboard';
 
   return (
-    <header className="sticky top-0 z-40 w-full max-w-full overflow-x-clip bg-white/95 dark:bg-black/95 backdrop-blur-md border-b border-slate-200 dark:border-neutral-800 transition-colors">
+    <header className="sticky top-0 z-40 w-full max-w-full overflow-x-clip bg-white/95 dark:bg-black/95 backdrop-blur-md border-b border-black/10 dark:border-white/12 transition-colors">
       <div className="max-w-7xl mx-auto px-2.5 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-14 sm:h-16 gap-2 sm:gap-4 min-w-0">
           
@@ -41,14 +41,14 @@ export const Header: React.FC<HeaderProps> = ({ currentView, onNavigate, onOpenT
           <div className="flex items-center gap-2 sm:gap-3 shrink-0 min-w-0">
             <button
               onClick={() => onNavigate('home')}
-              className="flex items-center gap-1.5 sm:gap-2 group text-left cursor-pointer focus:outline-none shrink-0"
+              className="flex items-center gap-2 sm:gap-2.5 group text-left cursor-pointer focus:outline-none shrink-0"
             >
-              <ImovexLogo size="sm" className="sm:w-10 sm:h-10 sm:rounded-xl group-hover:scale-105 transition-transform" />
+              <ImovexLogo size="sm" className="sm:w-10 sm:h-10 sm:rounded-sm group-hover:scale-105 transition-transform" />
               <div className="flex flex-col">
-                <span className="text-base sm:text-xl font-extrabold tracking-tight text-black dark:text-white group-hover:opacity-80 transition-opacity">
+                <span className="font-luxury text-xl sm:text-2xl font-semibold tracking-tight text-black dark:text-white group-hover:opacity-80 transition-opacity leading-none">
                   {t('brandName')}
                 </span>
-                <span className="text-[9px] sm:text-[10px] uppercase tracking-wider font-semibold text-neutral-500 dark:text-neutral-400 -mt-0.5 sm:-mt-1">
+                <span className="text-[9px] font-mono uppercase tracking-[0.2em] font-medium text-neutral-500 dark:text-neutral-400 mt-0.5">
                   {t('dakarSenegal')}
                 </span>
               </div>

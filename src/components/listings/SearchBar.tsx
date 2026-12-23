@@ -38,24 +38,24 @@ export const SearchBar: React.FC<SearchBarProps> = ({
   return (
     <form
       onSubmit={handleSubmit}
-      className={`bg-white dark:bg-black rounded-2xl shadow-lg border border-slate-200/80 dark:border-neutral-800 p-2.5 sm:p-3 transition-colors ${
+      className={`bg-white dark:bg-neutral-950 rounded-sm border border-black/10 dark:border-white/12 p-1.5 sm:p-2 transition-colors ${
         compact ? 'w-full' : 'max-w-4xl mx-auto'
       }`}
     >
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-7 gap-2 items-center">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-7 gap-1 lg:gap-0 lg:divide-x divide-black/10 dark:divide-white/12 items-center">
         
         {/* Champ 1: Quartier */}
-        <div className="lg:col-span-2 px-3 py-2 rounded-xl hover:bg-slate-50 dark:hover:bg-neutral-900/60 transition-colors border border-transparent hover:border-slate-200 dark:hover:border-slate-700 text-left">
-          <label htmlFor="search-neighborhood" className="block text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-neutral-400 mb-0.5">
+        <div className="lg:col-span-2 px-3 py-2 rounded-sm hover:bg-[#faf9f7] dark:hover:bg-black transition-colors text-left">
+          <label htmlFor="search-neighborhood" className="block text-[10px] font-mono font-semibold uppercase tracking-[0.16em] text-neutral-500 dark:text-neutral-400 mb-0.5">
             {t('heroNeighborhoodLabel')}
           </label>
           <div className="flex items-center gap-2">
-            <MapPin className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
+            <MapPin className="w-4 h-4 text-black dark:text-white shrink-0" />
             <select
               id="search-neighborhood"
               value={neighborhoodSlug}
               onChange={(e) => setNeighborhoodSlug(e.target.value)}
-              className="w-full text-sm font-medium text-slate-800 dark:text-white bg-transparent focus:outline-none cursor-pointer truncate"
+              className="w-full text-sm font-medium text-black dark:text-white bg-transparent focus:outline-none cursor-pointer truncate"
             >
               <option value="" className="dark:bg-black dark:text-white">{t('heroAllNeighborhoods')}</option>
               {neighborhoods
@@ -70,17 +70,17 @@ export const SearchBar: React.FC<SearchBarProps> = ({
         </div>
 
         {/* Champ 2: Type de bien */}
-        <div className="lg:col-span-2 px-3 py-2 rounded-xl hover:bg-slate-50 dark:hover:bg-neutral-900/60 transition-colors border border-transparent hover:border-slate-200 dark:hover:border-slate-700 text-left">
-          <label htmlFor="search-type" className="block text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-neutral-400 mb-0.5">
+        <div className="lg:col-span-2 px-3 py-2 rounded-sm hover:bg-[#faf9f7] dark:hover:bg-black transition-colors text-left">
+          <label htmlFor="search-type" className="block text-[10px] font-mono font-semibold uppercase tracking-[0.16em] text-neutral-500 dark:text-neutral-400 mb-0.5">
             {t('heroPropertyTypeLabel')}
           </label>
           <div className="flex items-center gap-2">
-            <Home className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
+            <Home className="w-4 h-4 text-black dark:text-white shrink-0" />
             <select
               id="search-type"
               value={propertyType}
               onChange={(e) => setPropertyType(e.target.value)}
-              className="w-full text-sm font-medium text-slate-800 dark:text-white bg-transparent focus:outline-none cursor-pointer capitalize"
+              className="w-full text-sm font-medium text-black dark:text-white bg-transparent focus:outline-none cursor-pointer capitalize"
             >
               <option value="all" className="dark:bg-black dark:text-white">{t('heroAllTypes')}</option>
               <option value="appartement" className="dark:bg-black dark:text-white">{t('typeApartment')}</option>
@@ -93,17 +93,17 @@ export const SearchBar: React.FC<SearchBarProps> = ({
         </div>
 
         {/* Champ 3: Budget Max */}
-        <div className="sm:col-span-2 lg:col-span-2 px-3 py-2 rounded-xl hover:bg-slate-50 dark:hover:bg-neutral-900/60 transition-colors border border-transparent hover:border-slate-200 dark:hover:border-slate-700 text-left">
-          <label htmlFor="search-budget" className="block text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-neutral-400 mb-0.5">
+        <div className="sm:col-span-2 lg:col-span-2 px-3 py-2 rounded-sm hover:bg-[#faf9f7] dark:hover:bg-black transition-colors text-left">
+          <label htmlFor="search-budget" className="block text-[10px] font-mono font-semibold uppercase tracking-[0.16em] text-neutral-500 dark:text-neutral-400 mb-0.5">
             {t('heroBudgetLabel')}
           </label>
           <div className="flex items-center gap-2">
-            <Banknote className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
+            <Banknote className="w-4 h-4 text-black dark:text-white shrink-0" />
             <select
               id="search-budget"
               value={maxRent === '' ? '' : String(maxRent)}
               onChange={(e) => setMaxRent(e.target.value === '' ? '' : Number(e.target.value))}
-              className="w-full text-sm font-medium text-slate-800 dark:text-white bg-transparent focus:outline-none cursor-pointer tabular-nums"
+              className="w-full text-sm font-medium text-black dark:text-white bg-transparent focus:outline-none cursor-pointer tabular-nums"
             >
               <option value="" className="dark:bg-black dark:text-white">{t('heroNoLimit')}</option>
               <option value="150000" className="dark:bg-black dark:text-white">150 000 FCFA</option>
@@ -118,10 +118,10 @@ export const SearchBar: React.FC<SearchBarProps> = ({
         </div>
 
         {/* Bouton Action */}
-        <div className="sm:col-span-2 lg:col-span-1 p-1">
+        <div className="sm:col-span-2 lg:col-span-1 p-1 lg:pl-2">
           <button
             type="submit"
-            className="w-full h-11 bg-black hover:bg-neutral-800 dark:bg-white dark:text-black dark:hover:bg-neutral-200 text-white rounded-xl font-semibold text-sm flex items-center justify-center gap-2 transition-colors focus:outline-none focus:ring-2 focus:ring-black cursor-pointer"
+            className="w-full h-11 bg-black hover:bg-neutral-800 dark:bg-white dark:text-black dark:hover:bg-neutral-200 text-white rounded-sm font-mono uppercase tracking-[0.14em] font-semibold text-xs flex items-center justify-center gap-2 transition-colors focus:outline-none focus:ring-1 focus:ring-black cursor-pointer"
           >
             <Search className="w-4 h-4" />
             <span className="sm:inline">{t('heroSearchButton')}</span>

@@ -61,6 +61,11 @@
   font-family: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
 }
 
+/* Fine architectural stroke weight for all Lucide icons */
+svg.lucide {
+  stroke-width: 1.4;
+}
+
 .imovex-grid-bg {
   background-image:
     linear-gradient(to right, rgba(0, 0, 0, 0.025) 1px, transparent 1px),

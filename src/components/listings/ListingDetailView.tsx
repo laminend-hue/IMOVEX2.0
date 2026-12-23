@@ -148,42 +148,42 @@ export const ListingDetailView: React.FC<ListingDetailViewProps> = ({
 
           {/* En-tête de l'annonce */}
           <div>
-            <div className="flex items-center gap-2 text-xs text-slate-500 dark:text-neutral-400 mb-2">
-              <span className="capitalize font-semibold text-emerald-700 dark:text-emerald-400">{t(typeKey as any)}</span>
+            <div className="flex items-center gap-2 text-[11px] font-mono uppercase tracking-[0.16em] text-neutral-500 dark:text-neutral-400 mb-2">
+              <span className="font-semibold text-black dark:text-white">{t(typeKey as any)}</span>
               <span aria-hidden="true">·</span>
-              <span className="flex items-center gap-1 font-medium text-slate-700 dark:text-neutral-300">
-                <MapPin className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
+              <span className="flex items-center gap-1 font-medium text-neutral-700 dark:text-neutral-300">
+                <MapPin className="w-3.5 h-3.5 text-black dark:text-white" />
                 {listing.neighborhoodName}, Dakar
               </span>
               <span aria-hidden="true">·</span>
               <span>{listing.isFurnished ? t('cardFurnished') : t('searchFilterNo')}</span>
             </div>
 
-            <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight leading-tight">
+            <h1 className="font-luxury text-3xl sm:text-4xl font-semibold text-black dark:text-white tracking-tight leading-tight">
               {listing.title}
             </h1>
 
             {/* Rangée métriques d'espace */}
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-5 p-3.5 bg-slate-50 dark:bg-black rounded-2xl border border-slate-200/80 dark:border-neutral-800 transition-colors">
-              <div>
-                <div className="text-[11px] text-slate-400 font-semibold uppercase">{t('cardBedrooms')}</div>
-                <div className="text-base font-bold text-slate-900 dark:text-white flex items-center gap-1.5 mt-0.5">
-                  <Bed className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
+            <div className="grid grid-cols-2 sm:grid-cols-4 mt-6 bg-[#faf9f7] dark:bg-neutral-950 rounded-sm border border-black/12 dark:border-white/15 divide-y sm:divide-y-0 sm:divide-x divide-black/10 dark:divide-white/12 transition-colors">
+              <div className="p-3.5">
+                <div className="text-[10px] font-mono text-neutral-500 dark:text-neutral-400 font-semibold uppercase tracking-[0.16em]">{t('cardBedrooms')}</div>
+                <div className="text-base font-bold text-black dark:text-white flex items-center gap-1.5 mt-1">
+                  <Bed className="w-4 h-4 text-black dark:text-white" />
                   <span>{listing.bedrooms}</span>
                 </div>
               </div>
-              <div>
-                <div className="text-[11px] text-slate-400 font-semibold uppercase">{t('cardBathrooms')}</div>
-                <div className="text-base font-bold text-slate-900 dark:text-white flex items-center gap-1.5 mt-0.5">
-                  <Bath className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
+              <div className="p-3.5">
+                <div className="text-[10px] font-mono text-neutral-500 dark:text-neutral-400 font-semibold uppercase tracking-[0.16em]">{t('cardBathrooms')}</div>
+                <div className="text-base font-bold text-black dark:text-white flex items-center gap-1.5 mt-1">
+                  <Bath className="w-4 h-4 text-black dark:text-white" />
                   <span>{listing.bathrooms}</span>
                 </div>
               </div>
               {listing.surfaceArea && (
-                <div>
-                  <div className="text-[11px] text-slate-400 font-semibold uppercase">{t('detailSurface')}</div>
-                  <div className="text-base font-bold text-slate-900 dark:text-white flex items-center gap-1.5 mt-0.5">
-                    <Maximize className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
+                <div className="p-3.5">
+                  <div className="text-[10px] font-mono text-neutral-500 dark:text-neutral-400 font-semibold uppercase tracking-[0.16em]">{t('detailSurface')}</div>
+                  <div className="text-base font-bold text-black dark:text-white flex items-center gap-1.5 mt-1">
+                    <Maximize className="w-4 h-4 text-black dark:text-white" />
                     <span>{listing.surfaceArea} m²</span>
                   </div>
                 </div>

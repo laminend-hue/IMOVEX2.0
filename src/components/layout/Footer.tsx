@@ -14,17 +14,17 @@ export const Footer: React.FC<FooterProps> = ({ onOpenLegal, onNavigate, onOpenT
   const { t, theme, isRTL } = useThemeLanguage();
 
   return (
-    <footer className="bg-white dark:bg-black text-neutral-600 dark:text-neutral-400 text-xs border-t border-neutral-200 dark:border-neutral-800 mt-20 transition-colors">
+    <footer className="bg-[#faf9f7] dark:bg-black text-neutral-600 dark:text-neutral-400 text-xs border-t border-black/10 dark:border-white/12 mt-20 transition-colors">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
         
         {/* Top bar with Theme and Language switcher quick access in footer */}
-        <div className="flex flex-col sm:flex-row items-center justify-between pb-8 mb-8 border-b border-neutral-200 dark:border-neutral-800/80 gap-4">
+        <div className="flex flex-col sm:flex-row items-center justify-between pb-8 mb-8 border-b border-black/10 dark:border-white/12 gap-4">
           <div className="flex items-center gap-3">
-            <ImovexLogo size="md" />
+            <ImovexLogo size="md" className="rounded-sm" />
             <div>
-              <span className="text-lg font-bold text-black dark:text-white tracking-tight">{t('brandName')}</span>
+              <span className="font-luxury text-2xl font-semibold text-black dark:text-white tracking-tight">{t('brandName')}</span>
               <span className="text-xs text-neutral-400 mx-2">·</span>
-              <span className="text-xs text-neutral-500 dark:text-neutral-400">{t('dakarSenegal')}</span>
+              <span className="text-[10px] font-mono uppercase tracking-[0.18em] text-neutral-500 dark:text-neutral-400">{t('dakarSenegal')}</span>
             </div>
           </div>
 
