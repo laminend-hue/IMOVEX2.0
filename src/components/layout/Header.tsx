@@ -115,10 +115,10 @@ export const Header: React.FC<HeaderProps> = ({ currentView, onNavigate, onOpenT
             {tenantProfile ? (
               <button
                 onClick={onOpenTenantAuth}
-                className="hidden sm:inline-flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-3 py-1.5 text-xs font-semibold text-emerald-900 dark:text-emerald-200 bg-emerald-50 dark:bg-emerald-950/60 hover:bg-emerald-100 dark:hover:bg-emerald-900/60 border border-emerald-200 dark:border-emerald-800 rounded-xl transition-all shadow-2xs cursor-pointer"
+                className="boing-btn hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 text-[11px] font-mono uppercase tracking-[0.1em] font-semibold text-black dark:text-white bg-[#faf9f7] dark:bg-neutral-950 hover:bg-neutral-100 dark:hover:bg-neutral-900 border border-black/15 dark:border-white/20 rounded-sm cursor-pointer"
                 title={t('tenantTabProfile')}
               >
-                <span className="w-2 h-2 rounded-full bg-emerald-500"></span>
+                <span className="w-1.5 h-1.5 rounded-full bg-black dark:bg-white"></span>
                 <span className="max-w-[100px] sm:max-w-[140px] truncate">
                   {tenantProfile.fullName.split(' ')[0]}
                 </span>
@@ -126,7 +126,7 @@ export const Header: React.FC<HeaderProps> = ({ currentView, onNavigate, onOpenT
             ) : (
               <button
                 onClick={onOpenTenantAuth}
-                className="hidden sm:inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 text-xs font-semibold text-black dark:text-neutral-200 bg-neutral-100 dark:bg-neutral-900 hover:bg-neutral-200 dark:hover:bg-neutral-800 border border-neutral-300 dark:border-neutral-700 rounded-xl transition-colors cursor-pointer"
+                className="boing-btn hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 text-[11px] font-medium text-black dark:text-white bg-white dark:bg-black hover:bg-[#faf9f7] dark:hover:bg-neutral-950 border border-black/15 dark:border-white/20 rounded-sm cursor-pointer"
                 title={t('tenantModalTitle')}
               >
                 <User className="w-3.5 h-3.5 text-black dark:text-white" />
@@ -138,51 +138,51 @@ export const Header: React.FC<HeaderProps> = ({ currentView, onNavigate, onOpenT
             <div className="relative">
               <button
                 onClick={() => setProDropdownOpen(!proDropdownOpen)}
-                className={`inline-flex items-center gap-1 px-2.5 py-1.5 text-xs font-semibold rounded-xl border transition-colors cursor-pointer ${
+                className={`boing-btn inline-flex items-center gap-1.5 px-3 py-1.5 text-[11px] font-medium rounded-sm border cursor-pointer ${
                   isProView 
-                    ? 'bg-slate-900 dark:bg-emerald-600 text-white border-slate-900 dark:border-emerald-600 shadow-xs' 
-                    : 'bg-white dark:bg-neutral-900 text-slate-700 dark:text-neutral-200 border-slate-200 dark:border-neutral-700 hover:bg-slate-50 dark:hover:bg-neutral-800'
+                    ? 'bg-black dark:bg-white text-white dark:text-black border-black dark:border-white' 
+                    : 'bg-white dark:bg-black text-black dark:text-white border-black/15 dark:border-white/20 hover:bg-[#faf9f7] dark:hover:bg-neutral-950'
                 }`}
                 title={t('proPortalsMenu')}
               >
                 <span className="hidden sm:inline">{t('navProPortals')}</span>
                 <span className="sm:hidden">Pro</span>
-                <ChevronDown className="w-3 h-3 opacity-70" />
+                <ChevronDown className="w-3 h-3 opacity-60" />
               </button>
 
               {proDropdownOpen && (
                 <div 
-                  className={`absolute mt-2 w-[calc(100vw-1.5rem)] max-w-72 rounded-2xl shadow-xl border p-2 z-50 animate-in fade-in zoom-in-95 duration-150 ${
+                  className={`absolute mt-2 w-[calc(100vw-1.5rem)] max-w-72 rounded-sm shadow-xl border p-2 z-50 animate-boing-pop ${
                     isRTL ? 'left-0' : 'right-0'
                   } ${
                     theme === 'dark'
-                      ? 'bg-slate-900 border-slate-700 text-slate-100 shadow-black/80'
-                      : 'bg-white border-slate-200 text-slate-900 shadow-slate-300/50'
+                      ? 'bg-black border-white/20 text-white shadow-black/80'
+                      : 'bg-white border-black/15 text-black shadow-black/10'
                   }`}
                   onClick={(e) => e.stopPropagation()}
                 >
-                  <div className="px-3 py-1.5 text-[10px] font-bold uppercase tracking-wider text-slate-400 border-b border-slate-100 dark:border-neutral-800">
+                  <div className="px-3 py-1.5 text-[10px] font-mono font-semibold uppercase tracking-[0.16em] text-neutral-400 border-b border-black/10 dark:border-white/12">
                     {t('proPortalsDirectTitle')}
                   </div>
 
                   {/* Lien Espace Agence */}
                   <div className="p-1">
-                    <div className="flex items-center justify-between p-2 rounded-xl hover:bg-slate-50 dark:hover:bg-neutral-900 transition-colors">
+                    <div className="flex items-center justify-between p-2 rounded-sm hover:bg-[#faf9f7] dark:hover:bg-neutral-950 transition-colors">
                       <button
                         onClick={() => {
                           setProDropdownOpen(false);
                           onNavigate('agency_dashboard');
                         }}
-                        className="flex items-center gap-2 text-left flex-1 cursor-pointer"
+                        className="flex items-center gap-2.5 text-left flex-1 cursor-pointer"
                       >
-                        <div className="w-7 h-7 rounded-lg bg-emerald-100 dark:bg-emerald-950/80 text-emerald-700 dark:text-emerald-400 flex items-center justify-center font-bold">
-                          <Building2 className="w-4 h-4" />
+                        <div className="w-7 h-7 rounded-sm border border-black/15 dark:border-white/20 bg-white dark:bg-black text-black dark:text-white flex items-center justify-center">
+                          <Building2 className="w-3.5 h-3.5" />
                         </div>
                         <div>
-                          <div className="text-xs font-bold text-slate-900 dark:text-white">
+                          <div className="text-xs font-semibold text-black dark:text-white">
                             {t('navAgencyPortal')}
                           </div>
-                          <div className="text-[10px] text-slate-500 dark:text-neutral-400 font-mono">
+                          <div className="text-[10px] text-neutral-500 dark:text-neutral-400 font-mono">
                             {t('proAgencyPath')}
                           </div>
                         </div>
@@ -191,10 +191,10 @@ export const Header: React.FC<HeaderProps> = ({ currentView, onNavigate, onOpenT
                       <button
                         onClick={() => copyDirectLink('/espace-agence', 'agence')}
                         title={t('navCopyDirectLink')}
-                        className="p-1.5 text-slate-400 hover:text-emerald-600 hover:bg-emerald-50 dark:hover:bg-emerald-950/50 rounded-lg transition-colors cursor-pointer"
+                        className="boing-btn p-1.5 text-neutral-400 hover:text-black dark:hover:text-white rounded-sm cursor-pointer"
                       >
                         {copiedLink === 'agence' ? (
-                          <Check className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
+                          <Check className="w-3.5 h-3.5 text-black dark:text-white" />
                         ) : (
                           <Link2 className="w-3.5 h-3.5" />
                         )}
@@ -203,7 +203,7 @@ export const Header: React.FC<HeaderProps> = ({ currentView, onNavigate, onOpenT
                   </div>
 
                   {copiedLink && (
-                    <div className="text-[10px] text-center py-1 text-emerald-700 dark:text-emerald-300 font-semibold bg-emerald-50 dark:bg-emerald-950/60 rounded-lg mx-1 mt-1">
+                    <div className="text-[10px] font-mono text-center py-1 text-black dark:text-white font-semibold bg-[#faf9f7] dark:bg-neutral-900 rounded-sm mx-1 mt-1">
                       {t('directLinkCopied')}
                     </div>
                   )}
@@ -220,7 +220,7 @@ export const Header: React.FC<HeaderProps> = ({ currentView, onNavigate, onOpenT
                   onNavigate('search');
                 }
               }}
-              className="hidden xl:inline-flex px-3 py-1.5 text-xs font-bold text-white bg-slate-900 dark:bg-emerald-600 hover:bg-slate-800 dark:hover:bg-emerald-500 rounded-xl transition-colors whitespace-nowrap cursor-pointer shadow-2xs items-center gap-1.5"
+              className="boing-btn hidden xl:inline-flex px-3.5 py-1.5 text-[11px] font-mono uppercase tracking-[0.12em] font-semibold text-white dark:text-black bg-black dark:bg-white hover:opacity-90 rounded-sm whitespace-nowrap cursor-pointer items-center gap-1.5"
             >
               {currentView === 'agency_dashboard' ? (
                 <>

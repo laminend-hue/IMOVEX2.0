@@ -121,7 +121,7 @@ export const SearchBar: React.FC<SearchBarProps> = ({
         <div className="sm:col-span-2 lg:col-span-1 p-1 lg:pl-2">
           <button
             type="submit"
-            className="w-full h-11 bg-black hover:bg-neutral-800 dark:bg-white dark:text-black dark:hover:bg-neutral-200 text-white rounded-sm font-mono uppercase tracking-[0.14em] font-semibold text-xs flex items-center justify-center gap-2 transition-colors focus:outline-none focus:ring-1 focus:ring-black cursor-pointer"
+            className="boing-btn w-full h-11 bg-black hover:bg-neutral-800 dark:bg-white dark:text-black dark:hover:bg-neutral-200 text-white rounded-sm font-mono uppercase tracking-[0.14em] font-semibold text-xs flex items-center justify-center gap-2 focus:outline-none focus:ring-1 focus:ring-black cursor-pointer"
           >
             <Search className="w-4 h-4" />
             <span className="sm:inline">{t('heroSearchButton')}</span>

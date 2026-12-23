@@ -102,7 +102,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
                 <button
                   key={n.id}
                   onClick={() => onSearch({ neighborhoodSlug: n.slug, propertyType: 'all', maxRent: '' })}
-                  className="rounded-sm border border-black/15 dark:border-white/20 bg-white/90 dark:bg-neutral-950 px-3 py-1.5 text-xs font-medium text-black dark:text-white transition-all hover:border-black hover:bg-black hover:text-white dark:hover:border-white dark:hover:bg-white dark:hover:text-black cursor-pointer"
+                  className="boing-btn rounded-sm border border-black/15 dark:border-white/20 bg-white/90 dark:bg-neutral-950 px-3 py-1.5 text-xs font-medium text-black dark:text-white hover:border-black hover:bg-black hover:text-white dark:hover:border-white dark:hover:bg-white dark:hover:text-black cursor-pointer"
                 >
                   {n.name}
                 </button>
@@ -115,7 +115,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
               <button
                 type="button"
                 onClick={() => onSelectListing(featuredListing)}
-                className="group relative block w-full text-left overflow-hidden rounded-sm border border-black/15 dark:border-white/20 bg-white dark:bg-neutral-950 shadow-[0_30px_65px_-25px_rgba(0,0,0,0.22)] dark:shadow-[0_30px_65px_-25px_rgba(255,255,255,0.08)] cursor-pointer transition-all duration-500 hover:-translate-y-1"
+                className="boing-card group relative block w-full text-left overflow-hidden rounded-sm border border-black/15 dark:border-white/20 bg-white dark:bg-neutral-950 shadow-[0_30px_65px_-25px_rgba(0,0,0,0.22)] dark:shadow-[0_30px_65px_-25px_rgba(255,255,255,0.08)] cursor-pointer"
               >
                 <div className="px-4 py-3 border-b border-black/10 dark:border-white/12 bg-[#faf9f7] dark:bg-black flex items-center justify-between gap-3 text-[10px] font-mono uppercase tracking-[0.18em]">
                   <span className="font-semibold text-black dark:text-white truncate">
@@ -190,7 +190,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
                 key={tab.id}
                 type="button"
                 onClick={() => setQuickFilter(tab.id)}
-                className={`shrink-0 px-3.5 py-2 rounded-sm text-xs font-bold uppercase tracking-wider border transition-colors cursor-pointer ${
+                className={`boing-btn shrink-0 px-3.5 py-2 rounded-sm text-xs font-bold uppercase tracking-wider border cursor-pointer ${
                   isActive
                     ? 'bg-black text-white border-black dark:bg-white dark:text-black dark:border-white'
                     : 'bg-white text-neutral-700 border-black/20 hover:border-black dark:bg-black dark:text-neutral-300 dark:border-white/20 dark:hover:border-white'
@@ -223,7 +223,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
             <button
               type="button"
               onClick={onExploreAll}
-              className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-sm bg-black hover:bg-neutral-800 dark:bg-white dark:text-black dark:hover:bg-neutral-200 text-white text-xs sm:text-sm font-bold uppercase tracking-wider shadow-[4px_4px_0px_0px_rgba(0,0,0,0.2)] dark:shadow-[4px_4px_0px_0px_rgba(255,255,255,0.25)] transition-colors cursor-pointer"
+              className="boing-btn inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-sm bg-black hover:bg-neutral-800 dark:bg-white dark:text-black dark:hover:bg-neutral-200 text-white text-xs sm:text-sm font-bold uppercase tracking-wider shadow-[4px_4px_0px_0px_rgba(0,0,0,0.2)] dark:shadow-[4px_4px_0px_0px_rgba(255,255,255,0.25)] cursor-pointer"
             >
               <span>Voir tout le catalogue ({availableListings.length} biens)</span>
               <ArrowRight className={`w-4 h-4 ${isRTL ? 'rotate-180' : ''}`} />

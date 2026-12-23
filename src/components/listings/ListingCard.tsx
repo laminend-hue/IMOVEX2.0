@@ -33,7 +33,7 @@ export const ListingCard: React.FC<ListingCardProps> = ({ listing, onClick, inde
   return (
     <article
       onClick={onClick}
-      className="group bg-white dark:bg-neutral-950 rounded-sm border border-black/12 dark:border-white/15 hover:border-black/45 dark:hover:border-white/45 hover:-translate-y-1 hover:shadow-[0_22px_45px_-18px_rgba(0,0,0,0.16)] dark:hover:shadow-[0_22px_45px_-18px_rgba(255,255,255,0.08)] overflow-hidden transition-all duration-300 cursor-pointer flex flex-col h-full"
+      className="boing-card animate-boing-pop group bg-white dark:bg-neutral-950 rounded-sm border border-black/12 dark:border-white/15 hover:border-black/45 dark:hover:border-white/45 hover:shadow-[0_22px_45px_-18px_rgba(0,0,0,0.16)] dark:hover:shadow-[0_22px_45px_-18px_rgba(255,255,255,0.08)] overflow-hidden cursor-pointer flex flex-col h-full"
     >
       {/* Top Noble Gallery Index Strip */}
       <div className="px-4 py-2.5 border-b border-black/8 dark:border-white/10 flex items-center justify-between gap-2 bg-[#faf9f7] dark:bg-black text-[10px] font-mono uppercase tracking-[0.18em] text-neutral-500 dark:text-neutral-400">

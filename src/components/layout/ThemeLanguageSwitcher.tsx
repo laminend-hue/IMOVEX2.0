@@ -34,23 +34,23 @@ export const ThemeLanguageSwitcher: React.FC<{ compact?: boolean }> = ({ compact
       {/* 1. SÉLECTEUR DE COULEUR (BLANC / NOIR) */}
       <button
         onClick={toggleTheme}
-        className={`inline-flex items-center gap-1.5 px-2 sm:px-2.5 py-1.5 rounded-xl border text-xs font-semibold transition-all cursor-pointer shadow-2xs ${
+        className={`boing-btn inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-sm border text-[11px] font-mono uppercase tracking-[0.12em] font-medium cursor-pointer ${
           theme === 'dark'
-            ? 'bg-neutral-900 hover:bg-neutral-800 text-amber-300 border-neutral-700'
-            : 'bg-white hover:bg-neutral-50 text-black border-neutral-300'
+            ? 'bg-black hover:bg-neutral-900 text-white border-white/20'
+            : 'bg-white hover:bg-[#faf9f7] text-black border-black/15'
         }`}
         title={theme === 'dark' ? `${t('themeWhite')} (Mode Clair)` : `${t('themeBlack')} (Mode Sombre)`}
         aria-label={t('themeToggle')}
       >
         {theme === 'dark' ? (
           <>
-            <Moon className="w-3.5 h-3.5 fill-amber-300 text-amber-300" />
-            {!compact && <span className="text-[11px] text-neutral-200 hidden sm:inline">{t('themeBlack')}</span>}
+            <Moon className="w-3.5 h-3.5 text-white" />
+            {!compact && <span className="hidden sm:inline">{t('themeBlack')}</span>}
           </>
         ) : (
           <>
-            <Sun className="w-3.5 h-3.5 text-amber-500 fill-amber-400" />
-            {!compact && <span className="text-[11px] text-black hidden sm:inline">{t('themeWhite')}</span>}
+            <Sun className="w-3.5 h-3.5 text-black" />
+            {!compact && <span className="hidden sm:inline">{t('themeWhite')}</span>}
           </>
         )}
       </button>
@@ -59,37 +59,33 @@ export const ThemeLanguageSwitcher: React.FC<{ compact?: boolean }> = ({ compact
       <div className="relative" ref={dropdownRef}>
         <button
           onClick={() => setIsLangOpen(!isLangOpen)}
-          className={`inline-flex items-center gap-1 sm:gap-1.5 px-2 sm:px-2.5 py-1.5 rounded-xl border text-xs font-semibold transition-all cursor-pointer shadow-2xs ${
+          className={`boing-btn inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-sm border text-[11px] font-mono uppercase tracking-[0.12em] font-medium cursor-pointer ${
             theme === 'dark'
-              ? 'bg-neutral-900 hover:bg-neutral-800 text-white border-neutral-700'
-              : 'bg-white hover:bg-neutral-50 text-black border-neutral-300'
+              ? 'bg-black hover:bg-neutral-900 text-white border-white/20'
+              : 'bg-white hover:bg-[#faf9f7] text-black border-black/15'
           }`}
           title={t('languageSelect')}
           aria-haspopup="true"
           aria-expanded={isLangOpen}
         >
-          <span className="text-sm leading-none hidden sm:inline" role="img" aria-label={currentLangObj.name}>
-            {currentLangObj.flag}
-          </span>
-          <span className="text-[11px] font-bold uppercase tracking-wide">
+          <Globe className="w-3.5 h-3.5 opacity-80" />
+          <span className="font-semibold">
             {currentLangObj.code}
           </span>
-          <ChevronDown className="w-3 h-3 opacity-60" />
+          <ChevronDown className="w-3 h-3 opacity-55" />
         </button>
 
         {isLangOpen && (
           <div
-            className={`absolute mt-2 w-48 rounded-2xl shadow-xl border p-1.5 z-50 animate-in fade-in zoom-in-95 duration-150 ${
+            className={`absolute mt-2 w-48 rounded-sm shadow-xl border p-1.5 z-50 animate-boing-pop ${
               isRTL ? 'left-0' : 'right-0'
             } ${
               theme === 'dark'
-                ? 'bg-black border-neutral-800 text-white shadow-black/80'
-                : 'bg-white border-neutral-200 text-black shadow-neutral-300/40'
+                ? 'bg-black border-white/20 text-white shadow-black/80'
+                : 'bg-white border-black/15 text-black shadow-black/10'
             }`}
           >
-            <div className={`px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider ${
-              theme === 'dark' ? 'text-slate-400' : 'text-slate-400'
-            }`}>
+            <div className="px-2.5 py-1 text-[10px] font-mono uppercase tracking-[0.16em] text-neutral-400">
               {t('languageSelect')}
             </div>
 
@@ -103,18 +99,18 @@ export const ThemeLanguageSwitcher: React.FC<{ compact?: boolean }> = ({ compact
                       setLanguage(lang.code);
                       setIsLangOpen(false);
                     }}
-                    className={`w-full flex items-center justify-between px-2.5 py-2 rounded-xl text-xs font-medium transition-colors cursor-pointer text-left ${
+                    className={`boing-btn w-full flex items-center justify-between px-2.5 py-2 rounded-sm text-xs font-medium cursor-pointer text-left ${
                       isSelected
                         ? theme === 'dark'
-                          ? 'bg-emerald-950/60 text-emerald-300 font-bold'
-                          : 'bg-emerald-50 text-emerald-800 font-bold'
+                          ? 'bg-white text-black font-semibold'
+                          : 'bg-black text-white font-semibold'
                         : theme === 'dark'
-                        ? 'hover:bg-slate-800 text-slate-300'
-                        : 'hover:bg-slate-100 text-slate-700'
+                        ? 'hover:bg-neutral-900 text-neutral-300'
+                        : 'hover:bg-[#faf9f7] text-neutral-700'
                     }`}
                   >
                     <div className="flex items-center gap-2">
-                      <span className="text-base">{lang.flag}</span>
+                      <span className="font-mono text-[10px] uppercase opacity-70 w-5">{lang.code}</span>
                       <div className="flex flex-col">
                         <span className="leading-tight">{lang.nativeName}</span>
                         {lang.name !== lang.nativeName && (

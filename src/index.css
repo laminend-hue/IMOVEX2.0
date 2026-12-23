@@ -131,13 +131,74 @@ html.dark .imovex-grid-bg {
   animation: luxuryLineExpand 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
+@keyframes boingPop {
+  0% {
+    opacity: 0;
+    transform: scale(0.92) translateY(14px);
+  }
+  55% {
+    opacity: 1;
+    transform: scale(1.03) translateY(-4px);
+  }
+  78% {
+    transform: scale(0.988) translateY(1px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.animate-boing-pop {
+  animation: boingPop 0.58s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+.boing-btn {
+  transition:
+    transform 260ms cubic-bezier(0.34, 1.56, 0.64, 1),
+    background-color 180ms ease,
+    color 180ms ease,
+    border-color 180ms ease,
+    box-shadow 220ms ease;
+}
+
+.boing-btn:hover {
+  transform: translateY(-2px) scale(1.03);
+}
+
+.boing-btn:active {
+  transform: translateY(0) scale(0.93);
+}
+
+.boing-card {
+  transition:
+    transform 300ms cubic-bezier(0.34, 1.56, 0.64, 1),
+    border-color 220ms ease,
+    box-shadow 260ms ease;
+}
+
+.boing-card:hover {
+  transform: translateY(-6px) scale(1.015);
+}
+
+.boing-card:active {
+  transform: translateY(-1px) scale(0.985);
+}
+
 @media (prefers-reduced-motion: reduce) {
   .animate-luxury-rise,
   .animate-luxury-rise-delay-1,
   .animate-luxury-rise-delay-2,
   .animate-luxury-scale,
-  .animate-luxury-line {
+  .animate-luxury-line,
+  .animate-boing-pop {
     animation: none !important;
+  }
+  .boing-btn:hover,
+  .boing-btn:active,
+  .boing-card:hover,
+  .boing-card:active {
+    transform: none !important;
   }
 }
 
