@@ -13,6 +13,9 @@ import { LuxuryIntroOverlay } from './components/common/LuxuryIntroOverlay.tsx';
 import { ErrorBoundary } from './components/common/ErrorBoundary.tsx';
 import { Listing } from './types/database.ts';
 
+// Mettre à false pour réactiver le site public IMOVEX
+const SITE_PAUSED = true;
+
 // Lazy-loaded views — only downloaded when actually visited
 const SearchResultsView = lazy(() =>
   import('./components/listings/SearchResultsView.tsx').then((m) => ({ default: m.SearchResultsView }))
@@ -206,6 +209,36 @@ function MainApp() {
     setLastRequestId(requestId);
     handleNavigate('confirmation');
   };
+
+  if (SITE_PAUSED && currentView !== 'admin_dashboard') {
+    return (
+      <div className="min-h-screen w-full bg-[#faf9f7] dark:bg-black text-black dark:text-white flex flex-col items-center justify-center px-6 py-12 text-center transition-colors">
+        <div className="max-w-lg w-full bg-white dark:bg-neutral-950 border border-black/15 dark:border-white/20 rounded-sm p-8 sm:p-12 shadow-[0_24px_60px_-24px_rgba(0,0,0,0.14)]">
+          <div className="w-16 h-16 mx-auto mb-6 rounded-sm overflow-hidden border border-black/15 dark:border-white/20">
+            <img src="/assets/brand/logo.jpg" alt="IMOVEX" className="w-full h-full object-cover" />
+          </div>
+
+          <div className="text-[10px] font-mono uppercase tracking-[0.24em] text-neutral-500 dark:text-neutral-400 mb-3">
+            IMOVEX · DAKAR · SÉNÉGAL
+          </div>
+
+          <h1 className="font-luxury text-3xl sm:text-4xl font-semibold tracking-tight text-black dark:text-white">
+            Site momentanément en pause
+          </h1>
+
+          <div className="w-16 h-px bg-black/20 dark:bg-white/25 mx-auto my-5" />
+
+          <p className="text-sm text-neutral-600 dark:text-neutral-300 leading-relaxed">
+            La plateforme <strong>IMOVEX</strong> est temporairement mise en pause pour maintenance et amélioration de nos services. Nous revenons très bientôt.
+          </p>
+
+          <div className="mt-8 pt-6 border-t border-black/10 dark:border-white/12 text-xs font-mono text-neutral-500 dark:text-neutral-400 space-y-1">
+            <div>Contact officiel : <a href="mailto:contact@imovex.site" className="text-black dark:text-white underline underline-offset-4">contact@imovex.site</a></div>
+          </div>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="min-h-screen w-full max-w-full overflow-x-hidden flex flex-col bg-white dark:bg-black text-black dark:text-white font-sans transition-colors">
