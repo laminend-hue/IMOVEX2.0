@@ -229,7 +229,7 @@ function MainApp() {
     handleNavigate('confirmation');
   };
 
-  if (SITE_PAUSED && currentView !== 'admin_dashboard') {
+  if (SITE_PAUSED && currentView !== 'admin_dashboard' && currentView !== 'agency_dashboard') {
     const units = [
       { label: 'Jours', value: countdown.days },
       { label: 'Heures', value: countdown.hours },
@@ -272,7 +272,26 @@ function MainApp() {
             ))}
           </div>
 
-          <div className="mt-8 pt-6 border-t border-black/10 dark:border-white/12 text-xs font-mono text-neutral-500 dark:text-neutral-400 space-y-1">
+          {/* Espace pré-inscription Agences Immobilières */}
+          <div className="mt-7 p-4 sm:p-5 rounded-sm border border-black/12 dark:border-white/15 bg-[#faf9f7] dark:bg-black text-left flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <div className="text-[10px] font-mono uppercase tracking-[0.18em] text-neutral-500 dark:text-neutral-400 font-semibold">
+                Agences immobilières
+              </div>
+              <p className="mt-1 text-xs sm:text-sm font-medium text-black dark:text-white">
+                Inscrivez votre agence dès maintenant pour l&apos;ouverture (20 000 FCFA/mois · 0 % commission).
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={() => handleNavigate('agency_dashboard')}
+              className="boing-btn shrink-0 px-4 py-2.5 rounded-sm bg-black text-white dark:bg-white dark:text-black text-[11px] font-mono font-bold uppercase tracking-[0.14em] cursor-pointer text-center"
+            >
+              Inscrire mon agence →
+            </button>
+          </div>
+
+          <div className="mt-7 pt-5 border-t border-black/10 dark:border-white/12 text-xs font-mono text-neutral-500 dark:text-neutral-400 space-y-1">
             <div>Contact officiel : <a href="mailto:contact@imovex.site" className="text-black dark:text-white underline underline-offset-4">contact@imovex.site</a></div>
           </div>
         </div>
