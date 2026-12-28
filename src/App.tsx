@@ -15,6 +15,16 @@ import { Listing } from './types/database.ts';
 
 // Mettre à false pour réactiver le site public IMOVEX
 const SITE_PAUSED = true;
+const REOPEN_TARGET_MS = new Date('2027-01-15T00:00:00Z').getTime();
+
+function getCountdownParts(targetMs: number) {
+  const diff = Math.max(0, targetMs - Date.now());
+  const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+  const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+  const minutes = Math.floor((diff / (1000 * 60)) % 60);
+  const seconds = Math.floor((diff / 1000) % 60);
+  return { days, hours, minutes, seconds, finished: diff === 0 };
+}
 
 // Lazy-loaded views — only downloaded when actually visited
 const SearchResultsView = lazy(() =>
@@ -98,6 +108,15 @@ function MainApp() {
   const [lastRequestId, setLastRequestId] = useState<string>('');
   const [legalModalType, setLegalModalType] = useState<'mentions' | 'cgu' | 'confidentialite' | null>(null);
   const [isTenantAuthModalOpen, setIsTenantAuthModalOpen] = useState(false);
+  const [countdown, setCountdown] = useState(() => getCountdownParts(REOPEN_TARGET_MS));
+
+  useEffect(() => {
+    if (!SITE_PAUSED) return;
+    const timer = window.setInterval(() => {
+      setCountdown(getCountdownParts(REOPEN_TARGET_MS));
+    }, 1000);
+    return () => window.clearInterval(timer);
+  }, []);
 
   // Search initial parameters
   const [searchParams, setSearchParams] = useState<{
@@ -211,9 +230,16 @@ function MainApp() {
   };
 
   if (SITE_PAUSED && currentView !== 'admin_dashboard') {
+    const units = [
+      { label: 'Jours', value: countdown.days },
+      { label: 'Heures', value: countdown.hours },
+      { label: 'Minutes', value: countdown.minutes },
+      { label: 'Secondes', value: countdown.seconds },
+    ];
+
     return (
-      <div className="min-h-screen w-full bg-[#faf9f7] dark:bg-black text-black dark:text-white flex flex-col items-center justify-center px-6 py-12 text-center transition-colors">
-        <div className="max-w-lg w-full bg-white dark:bg-neutral-950 border border-black/15 dark:border-white/20 rounded-sm p-8 sm:p-12 shadow-[0_24px_60px_-24px_rgba(0,0,0,0.14)]">
+      <div className="min-h-screen w-full bg-[#faf9f7] dark:bg-black text-black dark:text-white flex flex-col items-center justify-center px-4 sm:px-6 py-12 text-center transition-colors">
+        <div className="max-w-xl w-full bg-white dark:bg-neutral-950 border border-black/15 dark:border-white/20 rounded-sm p-6 sm:p-12 shadow-[0_24px_60px_-24px_rgba(0,0,0,0.14)] animate-boing-pop">
           <div className="w-16 h-16 mx-auto mb-6 rounded-sm overflow-hidden border border-black/15 dark:border-white/20">
             <img src="/assets/brand/logo.jpg" alt="IMOVEX" className="w-full h-full object-cover" />
           </div>
@@ -223,14 +249,28 @@ function MainApp() {
           </div>
 
           <h1 className="font-luxury text-3xl sm:text-4xl font-semibold tracking-tight text-black dark:text-white">
-            Site momentanément en pause
+            Bientôt l&apos;ouverture
           </h1>
 
           <div className="w-16 h-px bg-black/20 dark:bg-white/25 mx-auto my-5" />
 
-          <p className="text-sm text-neutral-600 dark:text-neutral-300 leading-relaxed">
-            La plateforme <strong>IMOVEX</strong> est temporairement mise en pause pour maintenance et amélioration de nos services. Nous revenons très bientôt.
+          <p className="text-sm text-neutral-600 dark:text-neutral-300 leading-relaxed max-w-md mx-auto">
+            La plateforme <strong>IMOVEX</strong> prépare son lancement officiel. Rendez-vous le <strong>15 janvier 2027</strong> pour découvrir les plus belles locations à Dakar.
           </p>
+
+          {/* Chronomètre jusqu'au 15 janvier 2027 */}
+          <div className="mt-7 grid grid-cols-4 border border-black/15 dark:border-white/20 divide-x divide-black/10 dark:divide-white/15 bg-[#faf9f7] dark:bg-black rounded-sm">
+            {units.map((unit) => (
+              <div key={unit.label} className="py-3.5 px-1 sm:px-3">
+                <div className="font-display text-2xl sm:text-3xl font-bold text-black dark:text-white tabular-nums leading-none">
+                  {String(unit.value).padStart(2, '0')}
+                </div>
+                <div className="mt-1.5 text-[9px] sm:text-[10px] font-mono uppercase tracking-[0.16em] text-neutral-500 dark:text-neutral-400">
+                  {unit.label}
+                </div>
+              </div>
+            ))}
+          </div>
 
           <div className="mt-8 pt-6 border-t border-black/10 dark:border-white/12 text-xs font-mono text-neutral-500 dark:text-neutral-400 space-y-1">
             <div>Contact officiel : <a href="mailto:contact@imovex.site" className="text-black dark:text-white underline underline-offset-4">contact@imovex.site</a></div>
