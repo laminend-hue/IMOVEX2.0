@@ -238,34 +238,56 @@ function MainApp() {
     ];
 
     return (
-      <div className="min-h-screen w-full bg-[#faf9f7] dark:bg-black text-black dark:text-white flex flex-col items-center justify-center px-4 sm:px-6 py-12 text-center transition-colors">
-        <div className="max-w-xl w-full bg-white dark:bg-neutral-950 border border-black/15 dark:border-white/20 rounded-sm p-6 sm:p-12 shadow-[0_24px_60px_-24px_rgba(0,0,0,0.14)] animate-boing-pop">
-          <div className="w-16 h-16 mx-auto mb-6 rounded-sm overflow-hidden border border-black/15 dark:border-white/20">
-            <img src="/assets/brand/logo.jpg" alt="IMOVEX" className="w-full h-full object-cover" />
+      <div className="relative min-h-screen w-full overflow-hidden bg-[#faf9f7] dark:bg-black text-black dark:text-white flex flex-col items-center justify-center px-4 sm:px-6 py-10 text-center transition-colors imovex-grid-bg">
+        {/* Halo futuriste sobre en arrière-plan */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[540px] h-[540px] rounded-full bg-radial from-black/[0.045] via-transparent to-transparent dark:from-white/[0.07] dark:via-transparent dark:to-transparent blur-2xl"
+        />
+
+        <div className="relative z-10 max-w-xl w-full bg-white/85 dark:bg-neutral-950/85 backdrop-blur-md border border-black/12 dark:border-white/15 rounded-sm p-6 sm:p-11 shadow-[0_32px_80px_-28px_rgba(0,0,0,0.16)] dark:shadow-[0_32px_80px_-28px_rgba(255,255,255,0.08)] animate-boing-pop">
+          {/* Repères architecturaux futuristes aux 4 coins */}
+          <span aria-hidden="true" className="absolute top-2.5 left-2.5 w-2.5 h-2.5 border-t border-l border-black/30 dark:border-white/35" />
+          <span aria-hidden="true" className="absolute top-2.5 right-2.5 w-2.5 h-2.5 border-t border-r border-black/30 dark:border-white/35" />
+          <span aria-hidden="true" className="absolute bottom-2.5 left-2.5 w-2.5 h-2.5 border-b border-l border-black/30 dark:border-white/35" />
+          <span aria-hidden="true" className="absolute bottom-2.5 right-2.5 w-2.5 h-2.5 border-b border-r border-black/30 dark:border-white/35" />
+
+          {/* Logo IMOVEX qui vole avec anneau orbital sobre */}
+          <div className="relative w-28 h-28 mx-auto mb-5 flex items-center justify-center">
+            <div
+              aria-hidden="true"
+              className="absolute inset-0 rounded-full border border-dashed border-black/20 dark:border-white/25 animate-slow-orbit"
+            />
+            <div className="relative w-18 h-18 rounded-xl overflow-hidden border border-black/15 dark:border-white/25 shadow-[0_18px_35px_-12px_rgba(0,0,0,0.35)] dark:shadow-[0_18px_35px_-12px_rgba(255,255,255,0.18)] animate-float-logo bg-black">
+              <img src="/assets/brand/logo.jpg" alt="IMOVEX" className="w-full h-full object-cover" />
+            </div>
+            <div
+              aria-hidden="true"
+              className="absolute -bottom-1 w-12 h-1.5 rounded-full bg-black dark:bg-white blur-[3px] animate-float-shadow"
+            />
           </div>
 
-          <div className="text-[10px] font-mono uppercase tracking-[0.24em] text-neutral-500 dark:text-neutral-400 mb-3">
-            IMOVEX · DAKAR · SÉNÉGAL
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-black/12 dark:border-white/15 bg-white/80 dark:bg-black/60 text-[10px] font-mono uppercase tracking-[0.22em] text-neutral-600 dark:text-neutral-300 mb-4">
+            <span className="w-1.5 h-1.5 rounded-full bg-black dark:bg-white animate-pulse" />
+            <span>IMOVEX · DAKAR · 15 JANVIER 2027</span>
           </div>
 
-          <h1 className="font-luxury text-3xl sm:text-4xl font-semibold tracking-tight text-black dark:text-white">
+          <h1 className="font-luxury text-3xl sm:text-5xl font-semibold tracking-tight text-black dark:text-white leading-[1.05]">
             Bientôt l&apos;ouverture
           </h1>
 
-          <div className="w-16 h-px bg-black/20 dark:bg-white/25 mx-auto my-5" />
-
-          <p className="text-sm text-neutral-600 dark:text-neutral-300 leading-relaxed max-w-md mx-auto">
-            La plateforme <strong>IMOVEX</strong> prépare son lancement officiel. Rendez-vous le <strong>15 janvier 2027</strong> pour découvrir les plus belles locations à Dakar.
+          <p className="mt-3.5 text-xs sm:text-sm text-neutral-600 dark:text-neutral-300 leading-relaxed max-w-md mx-auto">
+            La nouvelle expérience de location immobilière à Dakar se prépare. Rendez-vous le <strong>15 janvier 2027</strong>.
           </p>
 
-          {/* Chronomètre jusqu'au 15 janvier 2027 */}
-          <div className="mt-7 grid grid-cols-4 border border-black/15 dark:border-white/20 divide-x divide-black/10 dark:divide-white/15 bg-[#faf9f7] dark:bg-black rounded-sm">
+          {/* Chronomètre futuriste sobre */}
+          <div className="mt-7 grid grid-cols-4 border border-black/12 dark:border-white/15 divide-x divide-black/10 dark:divide-white/12 bg-[#faf9f7]/80 dark:bg-black/70 rounded-sm overflow-hidden">
             {units.map((unit) => (
-              <div key={unit.label} className="py-3.5 px-1 sm:px-3">
-                <div className="font-display text-2xl sm:text-3xl font-bold text-black dark:text-white tabular-nums leading-none">
+              <div key={unit.label} className="py-4 px-1 sm:px-3 transition-colors hover:bg-white dark:hover:bg-neutral-900/70">
+                <div className="font-display text-2xl sm:text-4xl font-bold text-black dark:text-white tabular-nums leading-none">
                   {String(unit.value).padStart(2, '0')}
                 </div>
-                <div className="mt-1.5 text-[9px] sm:text-[10px] font-mono uppercase tracking-[0.16em] text-neutral-500 dark:text-neutral-400">
+                <div className="mt-2 text-[9px] sm:text-[10px] font-mono uppercase tracking-[0.18em] text-neutral-500 dark:text-neutral-400">
                   {unit.label}
                 </div>
               </div>
@@ -273,26 +295,29 @@ function MainApp() {
           </div>
 
           {/* Espace pré-inscription Agences Immobilières */}
-          <div className="mt-7 p-4 sm:p-5 rounded-sm border border-black/12 dark:border-white/15 bg-[#faf9f7] dark:bg-black text-left flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div className="mt-6 p-4 sm:p-5 rounded-sm border border-black/12 dark:border-white/15 bg-white/70 dark:bg-black/60 text-left flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
               <div className="text-[10px] font-mono uppercase tracking-[0.18em] text-neutral-500 dark:text-neutral-400 font-semibold">
-                Agences immobilières
+                Espace Partenaires · Agences
               </div>
-              <p className="mt-1 text-xs sm:text-sm font-medium text-black dark:text-white">
-                Inscrivez votre agence dès maintenant pour l&apos;ouverture (20 000 FCFA/mois · 0 % commission).
+              <p className="mt-1 text-xs text-neutral-700 dark:text-neutral-200 leading-relaxed">
+                Rejoignez le réseau IMOVEX dès maintenant (20 000 FCFA/mois · 0 % commission).
               </p>
             </div>
             <button
               type="button"
               onClick={() => handleNavigate('agency_dashboard')}
-              className="boing-btn shrink-0 px-4 py-2.5 rounded-sm bg-black text-white dark:bg-white dark:text-black text-[11px] font-mono font-bold uppercase tracking-[0.14em] cursor-pointer text-center"
+              className="boing-btn shrink-0 px-4 py-2.5 rounded-sm bg-black text-white dark:bg-white dark:text-black text-[10px] font-mono font-bold uppercase tracking-[0.16em] cursor-pointer text-center"
             >
               Inscrire mon agence →
             </button>
           </div>
 
-          <div className="mt-7 pt-5 border-t border-black/10 dark:border-white/12 text-xs font-mono text-neutral-500 dark:text-neutral-400 space-y-1">
-            <div>Contact officiel : <a href="mailto:contact@imovex.site" className="text-black dark:text-white underline underline-offset-4">contact@imovex.site</a></div>
+          <div className="mt-7 pt-5 border-t border-black/8 dark:border-white/10 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] font-mono text-neutral-500 dark:text-neutral-400">
+            <span>L&apos;art d&apos;habiter Dakar</span>
+            <a href="mailto:contact@imovex.site" className="text-black dark:text-white hover:underline underline-offset-4">
+              contact@imovex.site
+            </a>
           </div>
         </div>
       </div>
